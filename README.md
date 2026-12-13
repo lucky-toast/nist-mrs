@@ -89,7 +89,8 @@ family than the author review first, and a person signs off, using
 | `mrs render <spec dir> -o <review.html>` | Review page |
 | `mrs build <spec dir>` | All of the above |
 
-See [docs/AUTHORING.md](docs/AUTHORING.md) for how records are written and
+See [docs/PROJECT-SPEC.md](docs/PROJECT-SPEC.md) for what this project is meant to be,
+[docs/AUTHORING.md](docs/AUTHORING.md) for how records are written, and
 [docs/PLAN.md](docs/PLAN.md) for how each stage maps to the NIST process.
 
 ## Test subjects
