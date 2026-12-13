@@ -1,0 +1,2868 @@
+{
+  "id": "css",
+  "title": [
+    "CSS"
+  ],
+  "number": "3",
+  "content": [],
+  "sections": [
+    {
+      "id": "the-hashless-hex-color-quirk",
+      "title": [
+        "The hashless hex color quirk"
+      ],
+      "number": "3.1",
+      "algorithm": "The hashless hex color quirk",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "See ",
+            {
+              "kind": "link",
+              "href": "https://drafts.csswg.org/css-color-4/#quirky-color",
+              "content": [
+                {
+                  "kind": "cite",
+                  "content": [
+                    "CSS Color 4"
+                  ]
+                },
+                " § B Deprecated Quirky Hex Colors"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-unitless-length-quirk",
+      "title": [
+        "The unitless length quirk"
+      ],
+      "number": "3.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "See ",
+            {
+              "kind": "link",
+              "href": "https://drafts.csswg.org/css-values-4/#deprecated-quirky-length",
+              "content": [
+                {
+                  "kind": "cite",
+                  "content": [
+                    "CSS Values 4"
+                  ]
+                },
+                " § C Quirky Lengths"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-line-height-calculation-quirk",
+      "title": [
+        "The line height calculation quirk"
+      ],
+      "number": "3.3",
+      "algorithm": "The line height calculation quirk",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-limited-quirks",
+              "linkType": "dfn",
+              "content": [
+                "limited-quirks mode"
+              ]
+            },
+            ", an inline box that matches all of the following conditions, must, for the purpose of line height calculation, act as if the box had a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css2/#propdef-line-height",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "line-height"
+              ]
+            },
+            " of zero."
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-top-width",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "border-top-width"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-bottom-width",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "border-bottom-width"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-top",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "padding-top"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-bottom",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "padding-bottom"
+                      ]
+                    },
+                    " properties have a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "used value"
+                      ]
+                    },
+                    " of zero and the box has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode",
+                      "linkType": "dfn",
+                      "content": [
+                        "vertical writing mode"
+                      ]
+                    },
+                    ", or the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-right-width",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "border-right-width"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-left-width",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "border-left-width"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-right",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "padding-right"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-left",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "padding-left"
+                      ]
+                    },
+                    " properties have a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "used value"
+                      ]
+                    },
+                    " of zero and the box has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#horizontal-writing-mode",
+                      "linkType": "dfn",
+                      "content": [
+                        "horizontal writing mode"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "It either contains no text or it contains only collapsed whitespace."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-blocks-ignore-line-height-quirk",
+      "title": [
+        "The blocks ignore line-height quirk"
+      ],
+      "number": "3.4",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-limited-quirks",
+              "linkType": "dfn",
+              "content": [
+                "limited-quirks mode"
+              ]
+            },
+            ", for a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css2/visuren.html#block-container-element",
+              "linkType": "dfn",
+              "content": [
+                "block container element"
+              ]
+            },
+            " whose content is composed of ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#inline-level",
+              "linkType": "dfn",
+              "content": [
+                "inline-level"
+              ]
+            },
+            " elements, the element’s ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css2/#propdef-line-height",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "line-height"
+              ]
+            },
+            " must be ignored for the purpose of calculating the minimal height of line boxes within the element."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "variant": "note",
+          "content": [
+            "This means that the \"strut\" is not created."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-percentage-height-calculation-quirk",
+      "title": [
+        "The percentage height calculation quirk"
+      ],
+      "number": "3.5",
+      "algorithm": "The percentage height calculation quirk",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", for the purpose of calculating the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "height"
+              ]
+            },
+            " of an element ",
+            {
+              "kind": "var",
+              "content": [
+                "element"
+              ]
+            },
+            ", if the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+              "linkType": "dfn",
+              "content": [
+                "computed value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-position-3/#propdef-position",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "position"
+              ]
+            },
+            " property of ",
+            {
+              "kind": "var",
+              "content": [
+                "element"
+              ]
+            },
+            " is ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-position-3/#valdef-position-relative",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "relative"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-position-3/#valdef-position-static",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "static"
+              ]
+            },
+            ", or ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-position-3/#valdef-position-sticky",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "sticky"
+              ]
+            },
+            ", the specified value for the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "height"
+              ]
+            },
+            " property of ",
+            {
+              "kind": "var",
+              "content": [
+                "element"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-values-4/#percentage-value",
+              "linkType": "type",
+              "class": "css production",
+              "content": [
+                "<percentage>"
+              ]
+            },
+            ", and ",
+            {
+              "kind": "var",
+              "content": [
+                "element"
+              ]
+            },
+            " does not have a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+              "linkType": "dfn",
+              "content": [
+                "computed value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#propdef-display",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "display"
+              ]
+            },
+            " property that is ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-row",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "table-row"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-row-group",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "table-row-group"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-header-group",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "table-header-group"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-footer-group",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "table-footer-group"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-cell",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "table-cell"
+              ]
+            },
+            " or ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-caption",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "table-caption"
+              ]
+            },
+            ", the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#containing-block",
+              "linkType": "dfn",
+              "content": [
+                "containing block"
+              ]
+            },
+            " of ",
+            {
+              "kind": "var",
+              "content": [
+                "element"
+              ]
+            },
+            " must be calculated using the following algorithm, aborting on the first step that returns a value:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " be the nearest ancestor ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#containing-block",
+                      "linkType": "dfn",
+                      "content": [
+                        "containing block"
+                      ]
+                    },
+                    " of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    ", if there is one. Otherwise, return the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#initial-containing-block",
+                      "linkType": "dfn",
+                      "content": [
+                        "initial containing block"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#propdef-display",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "display"
+                      ]
+                    },
+                    " property that is ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-cell",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "table-cell"
+                      ]
+                    },
+                    ", then return a UA-defined value."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "height"
+                      ]
+                    },
+                    " property that is not ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "auto"
+                      ]
+                    },
+                    ", then return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-position-3/#propdef-position",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "position"
+                      ]
+                    },
+                    " property that is ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-absolute",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "absolute"
+                      ]
+                    },
+                    ", or if ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " is a not a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#block-container",
+                      "linkType": "dfn",
+                      "content": [
+                        "block container"
+                      ]
+                    },
+                    " or a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-tables-3/#table-wrapper-box",
+                      "linkType": "dfn",
+                      "content": [
+                        "table wrapper box"
+                      ]
+                    },
+                    ", then return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Jump to the first step."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "variant": "note",
+          "content": [
+            "It is at the time of writing undefined how percentage heights inside tables work in CSS. This specification does not try to specify what to use as the containing block for calculating percentage heights in tables. Godspeed!"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "variant": "big-issue",
+          "content": [
+            "This quirk needs to take writing modes into account."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-html-element-fills-the-viewport-quirk",
+      "title": [
+        "The ",
+        {
+          "kind": "code",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/semantics.html#the-html-element",
+              "linkType": "element",
+              "content": [
+                "html"
+              ]
+            }
+          ]
+        },
+        " element fills the viewport quirk"
+      ],
+      "number": "3.6",
+      "algorithm": "The html element fills the viewport quirk",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", if the ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#document-element",
+              "linkType": "dfn",
+              "content": [
+                "document element"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "element"
+              ]
+            },
+            " matches all of the following conditions:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " is an ",
+                    {
+                      "kind": "code",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/semantics.html#the-html-element",
+                          "linkType": "element",
+                          "content": [
+                            "html"
+                          ]
+                        }
+                      ]
+                    },
+                    " element."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-width",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "width"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "auto"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode",
+                      "linkType": "dfn",
+                      "content": [
+                        "vertical writing mode"
+                      ]
+                    },
+                    ", or the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "height"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "auto"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#horizontal-writing-mode",
+                      "linkType": "dfn",
+                      "content": [
+                        "horizontal writing mode"
+                      ]
+                    },
+                    ". ",
+                    {
+                      "kind": "biblioRef",
+                      "key": "CSS-WRITING-MODES-3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "...then ",
+            {
+              "kind": "var",
+              "content": [
+                "element"
+              ]
+            },
+            " must have its ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css2/box.html#border-edge",
+              "linkType": "dfn",
+              "content": [
+                "border box"
+              ]
+            },
+            " size in the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-writing-modes-4/#block-flow-direction",
+              "linkType": "dfn",
+              "content": [
+                "block flow direction"
+              ]
+            },
+            " set using the following algorithm:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "margins"
+                      ]
+                    },
+                    " be sum of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "used values"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-left",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "margin-left"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-right",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "margin-right"
+                      ]
+                    },
+                    " properties of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " if ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode",
+                      "linkType": "dfn",
+                      "content": [
+                        "vertical writing mode"
+                      ]
+                    },
+                    ", otherwise let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "margins"
+                      ]
+                    },
+                    " be the sum of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "used values"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-top",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "margin-top"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-bottom",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "margin-bottom"
+                      ]
+                    },
+                    " properties of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "size"
+                      ]
+                    },
+                    " be the size of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#initial-containing-block",
+                      "linkType": "dfn",
+                      "content": [
+                        "initial containing block"
+                      ]
+                    },
+                    " in the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#block-flow-direction",
+                      "linkType": "dfn",
+                      "content": [
+                        "block flow direction"
+                      ]
+                    },
+                    " minus ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "margins"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return the bigger value of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "size"
+                      ]
+                    },
+                    " and the normal ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css2/box.html#border-edge",
+                      "linkType": "dfn",
+                      "content": [
+                        "border box"
+                      ]
+                    },
+                    " size the element would have according to the CSS specification."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-body-element-fills-the-html-element-quirk",
+      "title": [
+        "The ",
+        {
+          "kind": "code",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/sections.html#the-body-element",
+              "linkType": "element",
+              "content": [
+                "body"
+              ]
+            }
+          ]
+        },
+        " element fills the ",
+        {
+          "kind": "code",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/semantics.html#the-html-element",
+              "linkType": "element",
+              "content": [
+                "html"
+              ]
+            }
+          ]
+        },
+        " element quirk"
+      ],
+      "number": "3.7",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", if the ",
+            {
+              "kind": "xref",
+              "href": "#documents-body-element",
+              "linkType": "dfn",
+              "content": [
+                "document’s body element"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "body"
+              ]
+            },
+            " is not null and if it matches all of the following conditions:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-width",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "width"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "auto"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode",
+                      "linkType": "dfn",
+                      "content": [
+                        "vertical writing mode"
+                      ]
+                    },
+                    ", or the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "height"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "auto"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#horizontal-writing-mode",
+                      "linkType": "dfn",
+                      "content": [
+                        "horizontal writing mode"
+                      ]
+                    },
+                    ". ",
+                    {
+                      "kind": "biblioRef",
+                      "key": "CSS-WRITING-MODES-3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-position-3/#propdef-position",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "position"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " is not ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-absolute",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "absolute"
+                      ]
+                    },
+                    " or ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-fixed",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "fixed"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css2/#propdef-float",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "float"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-page-floats-3/#valdef-float-none",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "none"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " is not an ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#inline-level",
+                      "linkType": "dfn",
+                      "content": [
+                        "inline-level"
+                      ]
+                    },
+                    " element."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " is not a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-multicol-2/#multi-column-spanning-element",
+                      "linkType": "dfn",
+                      "content": [
+                        "multi-column spanning element"
+                      ]
+                    },
+                    ". ",
+                    {
+                      "kind": "biblioRef",
+                      "key": "CSS3-MULTICOL"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "...then ",
+            {
+              "kind": "var",
+              "content": [
+                "body"
+              ]
+            },
+            " must have its ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css2/box.html#border-edge",
+              "linkType": "dfn",
+              "content": [
+                "border box"
+              ]
+            },
+            " size in the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-writing-modes-4/#block-flow-direction",
+              "linkType": "dfn",
+              "content": [
+                "block flow direction"
+              ]
+            },
+            " set using the following algorithm:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "margins"
+                      ]
+                    },
+                    " be the sum of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "used values"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-left",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "margin-left"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-right",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "margin-right"
+                      ]
+                    },
+                    " properties of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " if ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode",
+                      "linkType": "dfn",
+                      "content": [
+                        "vertical writing mode"
+                      ]
+                    },
+                    ", otherwise let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "margins"
+                      ]
+                    },
+                    " be the sum of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "used values"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-top",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "margin-top"
+                      ]
+                    },
+                    " and ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-bottom",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "margin-bottom"
+                      ]
+                    },
+                    " properties of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "size"
+                      ]
+                    },
+                    " be the size of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "body"
+                      ]
+                    },
+                    "’s parent element’s ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css2/box.html#content-edge",
+                      "linkType": "dfn",
+                      "content": [
+                        "content box"
+                      ]
+                    },
+                    " in the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-writing-modes-4/#block-flow-direction",
+                      "linkType": "dfn",
+                      "content": [
+                        "block flow direction"
+                      ]
+                    },
+                    " minus ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "margins"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return the bigger value of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "size"
+                      ]
+                    },
+                    " and the normal ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css2/box.html#border-edge",
+                      "linkType": "dfn",
+                      "content": [
+                        "border box"
+                      ]
+                    },
+                    " size the element would have according to the CSS specification."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "variant": "big-issue",
+          "content": [
+            "What should happen if the ",
+            {
+              "kind": "code",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/semantics.html#the-html-element",
+                  "linkType": "element",
+                  "content": [
+                    "html"
+                  ]
+                }
+              ]
+            },
+            " and the ",
+            {
+              "kind": "code",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/sections.html#the-body-element",
+                  "linkType": "element",
+                  "content": [
+                    "body"
+                  ]
+                }
+              ]
+            },
+            " have different writing modes?"
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-table-cell-width-calculation-quirk",
+      "title": [
+        "The table cell width calculation quirk"
+      ],
+      "number": "3.8",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", for the purpose of calculating the ",
+            {
+              "kind": "xref",
+              "href": "https://dbaron.org/css/intrinsic/#inline-intrinsic-min",
+              "linkType": "dfn",
+              "content": [
+                "min-content width of an inline formatting context"
+              ]
+            },
+            " for which a table cell ",
+            {
+              "kind": "var",
+              "content": [
+                "cell"
+              ]
+            },
+            " is the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#containing-block",
+              "linkType": "dfn",
+              "content": [
+                "containing block"
+              ]
+            },
+            ", if ",
+            {
+              "kind": "var",
+              "content": [
+                "cell"
+              ]
+            },
+            " has a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+              "linkType": "dfn",
+              "content": [
+                "computed value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-width",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "width"
+              ]
+            },
+            " property that is ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "auto"
+              ]
+            },
+            ", ",
+            {
+              "kind": "code",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element",
+                  "linkType": "element",
+                  "content": [
+                    "img"
+                  ]
+                }
+              ]
+            },
+            " elements that are ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#inline-level",
+              "linkType": "dfn",
+              "content": [
+                "inline-level"
+              ]
+            },
+            " ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css2/conform.html#replaced-element",
+              "linkType": "dfn",
+              "content": [
+                "replaced elements"
+              ]
+            },
+            " in that ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#inline-formatting-context",
+              "linkType": "dfn",
+              "content": [
+                "inline formatting context"
+              ]
+            },
+            " must not have a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-text-4/#soft-wrap-opportunity",
+              "linkType": "dfn",
+              "content": [
+                "soft wrap opportunity"
+              ]
+            },
+            " before or after them. ",
+            {
+              "kind": "biblioRef",
+              "key": "CSS-TEXT-3"
+            },
+            " ",
+            {
+              "kind": "biblioRef",
+              "key": "INTRINSIC"
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-table-cell-nowrap-minimum-width-calculation-quirk",
+      "title": [
+        "The table cell nowrap minimum width calculation quirk"
+      ],
+      "number": "3.9",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", an element ",
+            {
+              "kind": "var",
+              "content": [
+                "cell"
+              ]
+            },
+            " that matches all of the following conditions must act as if it had an ",
+            {
+              "kind": "xref",
+              "href": "https://dbaron.org/css/intrinsic/#autotable",
+              "linkType": "dfn",
+              "content": [
+                "outer min-content width of a table cell"
+              ]
+            },
+            " in the automatic table layout algorithm that is the bigger value of ",
+            {
+              "kind": "var",
+              "content": [
+                "cell"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+              "linkType": "dfn",
+              "content": [
+                "computed value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-width",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "width"
+              ]
+            },
+            " property and the ",
+            {
+              "kind": "xref",
+              "href": "https://dbaron.org/css/intrinsic/#autotable",
+              "linkType": "dfn",
+              "content": [
+                "outer min-content width of a table cell"
+              ]
+            },
+            ". ",
+            {
+              "kind": "biblioRef",
+              "key": "INTRINSIC"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "cell"
+                      ]
+                    },
+                    " is a ",
+                    {
+                      "kind": "code",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/tables.html#the-td-element",
+                          "linkType": "element",
+                          "content": [
+                            "td"
+                          ]
+                        }
+                      ]
+                    },
+                    " element or a ",
+                    {
+                      "kind": "code",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/tables.html#the-th-element",
+                          "linkType": "element",
+                          "content": [
+                            "th"
+                          ]
+                        }
+                      ]
+                    },
+                    " element."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "cell"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "nowrap"
+                      ]
+                    },
+                    " attribute."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-width",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "width"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "cell"
+                      ]
+                    },
+                    " is a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-values-4/#length-value",
+                      "linkType": "type",
+                      "class": "css production",
+                      "content": [
+                        "<length>"
+                      ]
+                    },
+                    " that is not zero."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-collapsing-table-quirk",
+      "title": [
+        "The collapsing table quirk"
+      ],
+      "number": "3.10",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", an element ",
+            {
+              "kind": "var",
+              "content": [
+                "table"
+              ]
+            },
+            " that matches all of the following conditions must have a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+              "linkType": "dfn",
+              "content": [
+                "used value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "height"
+              ]
+            },
+            " property of ",
+            {
+              "kind": "span",
+              "attrs": {
+                "class": "css"
+              },
+              "content": [
+                "0"
+              ]
+            },
+            " and a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+              "linkType": "dfn",
+              "content": [
+                "used value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-style",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "border-style"
+              ]
+            },
+            " property of ",
+            {
+              "kind": "u",
+              "attrs": {
+                "class": "css link-error",
+                "title": "LINK ERROR: No 'value' refs found for 'none' with for='['border-style']' in spec 'css-page-floats-3'."
+              },
+              "content": [
+                "none"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "table"
+                      ]
+                    },
+                    " has a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#propdef-display",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "display"
+                      ]
+                    },
+                    " property that is ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "table"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "table"
+                      ]
+                    },
+                    " has no child ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-row-group",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "table-row-group"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-header-group",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "table-header-group"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-footer-group",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "table-footer-group"
+                      ]
+                    },
+                    " or ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-caption",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "table-caption"
+                      ]
+                    },
+                    " box."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "table"
+                      ]
+                    },
+                    " has no child ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-column-group",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "table-column-group"
+                      ]
+                    },
+                    " box that itself has a child ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-column",
+                      "linkType": "maybe",
+                      "class": "css",
+                      "content": [
+                        "table-column"
+                      ]
+                    },
+                    " box."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-text-decoration-doesnt-propagate-into-tables-quirk",
+      "title": [
+        "The text decoration doesn’t propagate into tables quirk"
+      ],
+      "number": "3.11",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", text decoration must not propagate into ",
+            {
+              "kind": "code",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/tables.html#the-table-element",
+                  "linkType": "element",
+                  "content": [
+                    "table"
+                  ]
+                }
+              ]
+            },
+            " elements."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-tables-inherit-color-from-body-quirk",
+      "title": [
+        "The tables inherit color from body quirk"
+      ],
+      "number": "3.12",
+      "algorithm": "The tables inherit color from body quirk",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", the initial value of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "color"
+              ]
+            },
+            " property must be ",
+            {
+              "kind": "span",
+              "attrs": {
+                "class": "css"
+              },
+              "content": [
+                "quirk-inherit"
+              ]
+            },
+            ", a special value that has no keyword mapping to it."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+              "linkType": "dfn",
+              "content": [
+                "computed value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "color"
+              ]
+            },
+            " property of an element ",
+            {
+              "kind": "var",
+              "content": [
+                "element"
+              ]
+            },
+            " must be calculated using the following algorithm:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If the specified value of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "color"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " is not ",
+                    {
+                      "kind": "span",
+                      "attrs": {
+                        "class": "css"
+                      },
+                      "content": [
+                        "quirk-inherit"
+                      ]
+                    },
+                    ", jump to the last step."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " is not a ",
+                    {
+                      "kind": "code",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/tables.html#the-table-element",
+                          "linkType": "element",
+                          "content": [
+                            "table"
+                          ]
+                        }
+                      ]
+                    },
+                    " element, jump to the last step."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#documents-body-element",
+                      "linkType": "dfn",
+                      "content": [
+                        "document’s body element"
+                      ]
+                    },
+                    " is null, jump to the last step."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "used value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "color"
+                      ]
+                    },
+                    " property of the ",
+                    {
+                      "kind": "xref",
+                      "href": "#documents-body-element",
+                      "linkType": "dfn",
+                      "content": [
+                        "document’s body element"
+                      ]
+                    },
+                    ". Abort these steps."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If the specified value of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "color"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "span",
+                      "attrs": {
+                        "class": "css"
+                      },
+                      "content": [
+                        "quirk-inherit"
+                      ]
+                    },
+                    ", let the specified value of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "color"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " be the initial value of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "color"
+                      ]
+                    },
+                    " property according to the CSS specification. Return the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed value"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+                      "linkType": "property",
+                      "class": "css property",
+                      "content": [
+                        "color"
+                      ]
+                    },
+                    " property of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "element"
+                      ]
+                    },
+                    " as specified in the CSS specification."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "the-table-cell-height-box-sizing-quirk",
+      "title": [
+        "The table cell height box sizing quirk"
+      ],
+      "number": "3.13",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In ",
+            {
+              "kind": "xref",
+              "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+              "linkType": "dfn",
+              "content": [
+                "quirks mode"
+              ]
+            },
+            ", elements that have a ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+              "linkType": "dfn",
+              "content": [
+                "computed value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#propdef-display",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "display"
+              ]
+            },
+            " property of ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-cell",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "table-cell"
+              ]
+            },
+            " must act as they have ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+              "linkType": "dfn",
+              "content": [
+                "used value"
+              ]
+            },
+            " of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-box-sizing",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "box-sizing"
+              ]
+            },
+            " property of ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#valdef-box-sizing-border-box",
+              "linkType": "maybe",
+              "class": "css",
+              "content": [
+                "border-box"
+              ]
+            },
+            ", but only for the purpose of the ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "height"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-min-height",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "min-height"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "https://drafts.csswg.org/css-sizing-3/#propdef-max-height",
+              "linkType": "property",
+              "class": "css property",
+              "content": [
+                "max-height"
+              ]
+            },
+            " properties."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

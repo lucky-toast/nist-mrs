@@ -1,0 +1,606 @@
+{
+  "crossReferences": [
+    {
+      "href": "https://dbaron.org/css/intrinsic/#autotable",
+      "term": "outer min-content width of a table cell",
+      "type": "dfn",
+      "spec": "",
+      "biblioKey": ""
+    },
+    {
+      "href": "https://dbaron.org/css/intrinsic/#inline-intrinsic-min",
+      "term": "min-content width of an inline formatting context",
+      "type": "dfn",
+      "spec": "",
+      "biblioKey": ""
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-document-limited-quirks",
+      "term": "limited-quirks mode",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-document-no-quirks",
+      "term": "no-quirks mode",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+      "term": "quirks mode",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-tree-child",
+      "term": "child",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#document-element",
+      "term": "document element",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-bottom-width",
+      "term": "border-bottom-width",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-left-width",
+      "term": "border-left-width",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-right-width",
+      "term": "border-right-width",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-style",
+      "term": "border-style",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-top-width",
+      "term": "border-top-width",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-bottom",
+      "term": "margin-bottom",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-left",
+      "term": "margin-left",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-right",
+      "term": "margin-right",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-top",
+      "term": "margin-top",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-bottom",
+      "term": "padding-bottom",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-left",
+      "term": "padding-left",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-right",
+      "term": "padding-right",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-top",
+      "term": "padding-top",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+      "term": "computed value",
+      "type": "dfn",
+      "spec": "css-cascade-5",
+      "biblioKey": "CSS-CASCADE-5"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+      "term": "used value",
+      "type": "dfn",
+      "spec": "css-cascade-5",
+      "biblioKey": "CSS-CASCADE-5"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+      "term": "color",
+      "type": "property",
+      "spec": "css-color-4",
+      "biblioKey": "CSS-COLOR-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#block-container",
+      "term": "block container",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#containing-block",
+      "term": "containing block",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#initial-containing-block",
+      "term": "initial containing block",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#inline-formatting-context",
+      "term": "inline formatting context",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#inline-level",
+      "term": "inline-level",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#propdef-display",
+      "term": "display",
+      "type": "property",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table",
+      "term": "table",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-caption",
+      "term": "table-caption",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-cell",
+      "term": "table-cell",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-column",
+      "term": "table-column",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-column-group",
+      "term": "table-column-group",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-footer-group",
+      "term": "table-footer-group",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-header-group",
+      "term": "table-header-group",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-row",
+      "term": "table-row",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-row-group",
+      "term": "table-row-group",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-multicol-2/#multi-column-spanning-element",
+      "term": "multi-column spanning element",
+      "type": "dfn",
+      "spec": "css-multicol-2",
+      "biblioKey": "CSS-MULTICOL-2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-page-floats-3/#valdef-float-none",
+      "term": "none",
+      "type": "value",
+      "spec": "css-page-floats-3",
+      "biblioKey": "CSS-PAGE-FLOATS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#propdef-position",
+      "term": "position",
+      "type": "property",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-absolute",
+      "term": "absolute",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-fixed",
+      "term": "fixed",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-relative",
+      "term": "relative",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-static",
+      "term": "static",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-sticky",
+      "term": "sticky",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-box-sizing",
+      "term": "box-sizing",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+      "term": "height",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-max-height",
+      "term": "max-height",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-min-height",
+      "term": "min-height",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-width",
+      "term": "width",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-box-sizing-border-box",
+      "term": "border-box",
+      "type": "value",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+      "term": "auto",
+      "type": "value",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-tables-3/#table-wrapper-box",
+      "term": "table wrapper box",
+      "type": "dfn",
+      "spec": "css-tables-3",
+      "biblioKey": "CSS-TABLES-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-text-4/#soft-wrap-opportunity",
+      "term": "soft wrap opportunity",
+      "type": "dfn",
+      "spec": "css-text-4",
+      "biblioKey": "CSS-TEXT-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-values-4/#length-value",
+      "term": "<length>",
+      "type": "type",
+      "spec": "css-values-4",
+      "biblioKey": "CSS-VALUES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-values-4/#percentage-value",
+      "term": "<percentage>",
+      "type": "type",
+      "spec": "css-values-4",
+      "biblioKey": "CSS-VALUES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-writing-modes-4/#block-flow-direction",
+      "term": "block flow direction",
+      "type": "dfn",
+      "spec": "css-writing-modes-4",
+      "biblioKey": "CSS-WRITING-MODES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-writing-modes-4/#horizontal-writing-mode",
+      "term": "horizontal writing mode",
+      "type": "dfn",
+      "spec": "css-writing-modes-4",
+      "biblioKey": "CSS-WRITING-MODES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode",
+      "term": "vertical writing mode",
+      "type": "dfn",
+      "spec": "css-writing-modes-4",
+      "biblioKey": "CSS-WRITING-MODES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/#propdef-float",
+      "term": "float",
+      "type": "property",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/#propdef-line-height",
+      "term": "line-height",
+      "type": "property",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/box.html#border-edge",
+      "term": "border box",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/box.html#content-edge",
+      "term": "content box",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/conform.html#replaced-element",
+      "term": "replaced element",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/visuren.html#block-container-element",
+      "term": "block container element",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#active-pseudo",
+      "term": ":active",
+      "type": "selector",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#any-link-pseudo",
+      "term": ":any-link",
+      "type": "selector",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#attribute-selector",
+      "term": "attribute selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#class-selector",
+      "term": "class selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#compound",
+      "term": "compound selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#functional-pseudo-class",
+      "term": "functional pseudo-class",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#hover-pseudo",
+      "term": ":hover",
+      "type": "selector",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#id-selector",
+      "term": "ID selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#pseudo-class",
+      "term": "pseudo-class",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#pseudo-element",
+      "term": "pseudo-elements",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#type-selector",
+      "term": "type selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/dom.html#the-body-element-2",
+      "term": "the body element",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element",
+      "term": "img",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/obsolete.html#frameset",
+      "term": "frameset",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/sections.html#the-body-element",
+      "term": "body",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/semantics.html#the-html-element",
+      "term": "html",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/tables.html#the-table-element",
+      "term": "table",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/tables.html#the-td-element",
+      "term": "td",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/tables.html#the-th-element",
+      "term": "th",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://www.w3.org/TR/CSS2/selector.html#x23",
+      "term": "pseudo-classes",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    }
+  ]
+}

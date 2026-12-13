@@ -1,0 +1,18 @@
+{
+  "id": "security-privacy",
+  "title": [
+    "Security and Privacy Considerations"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "There are no known security or privacy impacts in this specification."
+      ]
+    }
+  ],
+  "sections": []
+}

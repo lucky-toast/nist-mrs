@@ -1,0 +1,230 @@
+{
+  "id": "introduction",
+  "title": [
+    "Introduction"
+  ],
+  "number": "1",
+  "content": [],
+  "sections": [
+    {
+      "id": "history",
+      "title": [
+        "History"
+      ],
+      "number": "1.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Browsers have several rendering modes to render HTML documents. The reason for this is basically a historical accident. The CSS specification was incompatible with the behavior of existing browsers which existing Web content relied on. In order to comply with the specification while not breaking existing content, browsers introduced a new rendering mode (no-quirks mode). Some browsers still had the shrink-wrapping behavior for images in table cells in their no-quirks mode, and sites started relying on that, so browsers that implemented the specification’s behavior introduced a third mode (limited-quirks mode). In hindsight, it would have been better to make the default CSS behavior be compatible with what the existing content relied on and providing opt-ins to different behavior. The different modes have since gained a few differences outside of CSS."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "goals",
+      "title": [
+        "Goals"
+      ],
+      "number": "1.2",
+      "content": [
+        {
+          "kind": "list",
+          "ordered": false,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Create a specification for rendering old (or indeed new, if they happen to have a particular pragma) HTML documents."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "variant": "note",
+                  "content": [
+                    "The HTML specification ",
+                    {
+                      "kind": "link",
+                      "href": "https://html.spec.whatwg.org/multipage/syntax.html#the-initial-insertion-mode",
+                      "content": [
+                        "defines"
+                      ]
+                    },
+                    " when a document is set to ",
+                    {
+                      "kind": "xref",
+                      "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+                      "linkType": "dfn",
+                      "content": [
+                        "quirks mode"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://dom.spec.whatwg.org/#concept-document-limited-quirks",
+                      "linkType": "dfn",
+                      "content": [
+                        "limited-quirks mode"
+                      ]
+                    },
+                    " or ",
+                    {
+                      "kind": "xref",
+                      "href": "https://dom.spec.whatwg.org/#concept-document-no-quirks",
+                      "linkType": "dfn",
+                      "content": [
+                        "no-quirks mode"
+                      ]
+                    },
+                    ". ",
+                    {
+                      "kind": "biblioRef",
+                      "key": "HTML"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Remove quirks from implementations that are not needed for Web compatibility."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "variant": "example",
+                  "id": "example-removed-quirks",
+                  "content": [
+                    "For example, ",
+                    {
+                      "kind": "link",
+                      "href": "https://bugzilla.mozilla.org/show_bug.cgi?id=648331",
+                      "content": [
+                        "Gecko has removed a quirk about list item bullet size"
+                      ]
+                    },
+                    ", and ",
+                    {
+                      "kind": "link",
+                      "href": "https://bugs.chromium.org/p/chromium/issues/detail?id=369979",
+                      "content": [
+                        "Chromium has removed a quirk where display was forced to table or inline-table on ",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "table"
+                          ]
+                        },
+                        " elements"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Get interoperability on quirks that ",
+                    {
+                      "kind": "em",
+                      "content": [
+                        "are"
+                      ]
+                    },
+                    " needed for Web compatibility."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "variant": "example",
+                  "id": "example-interop-quirks",
+                  "content": [
+                    "For example, ",
+                    {
+                      "kind": "link",
+                      "href": "https://bugzilla.mozilla.org/show_bug.cgi?id=783213",
+                      "content": [
+                        "Gecko aligned their implementation of the :active and :hover quirk"
+                      ]
+                    },
+                    " with this specification and thereby achieved closer interoperability with other browsers."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Where possible, limit quirks to a fixed set of legacy features so they don’t propagate into new features."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "variant": "example",
+                  "id": "example-limit-quirks",
+                  "content": [
+                    "For example, ",
+                    {
+                      "kind": "sectionRef",
+                      "target": "the-hashless-hex-color-quirk"
+                    },
+                    " is limited to a fixed set of CSS properties so that the quirk does not apply in SVG features that also accept colors, or in ",
+                    {
+                      "kind": "link",
+                      "href": "https://bugs.webkit.org/show_bug.cgi?id=153730",
+                      "content": [
+                        "CSS gradients where the grammar could otherwise become ambiguous"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "variant": "note",
+          "content": [
+            "This specification does not enumerate all quirks that currently exist in browsers. A number of quirks are specified in HTML, DOM, CSSOM and CSSOM View. ",
+            {
+              "kind": "biblioRef",
+              "key": "HTML"
+            },
+            " ",
+            {
+              "kind": "biblioRef",
+              "key": "DOM"
+            },
+            " ",
+            {
+              "kind": "biblioRef",
+              "key": "CSSOM"
+            },
+            " ",
+            {
+              "kind": "biblioRef",
+              "key": "CSSOM-VIEW"
+            },
+            " If a quirk is not specified anywhere, it is probably due to the second bullet point above."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}
