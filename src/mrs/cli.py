@@ -55,9 +55,7 @@ def command_verify(arguments) -> int:
 def command_build(arguments) -> int:
     root = Path(arguments.spec_dir)
     result = run_build(SpecLayout(root.name, root), Path(arguments.build_dir))
-    if not result.succeeded:
-        return 1
-    return 0 if result.report.is_exact or not arguments.strict else 1
+    return 0 if result.succeeded else 1
 
 
 def parser() -> argparse.ArgumentParser:
@@ -90,10 +88,9 @@ def parser() -> argparse.ArgumentParser:
     verify.add_argument("--strict", action="store_true", help="Fail unless the match is exact")
     verify.set_defaults(handler=command_verify)
 
-    build = commands.add_parser("build", help="Run combine, validate, render, post-process, and verify")
+    build = commands.add_parser("build", help="Combine, validate, derive the requirements model, render its view, and measure coverage")
     build.add_argument("spec_dir")
     build.add_argument("--build-dir", default="build")
-    build.add_argument("--strict", action="store_true", help="Fail unless the match is exact")
     build.set_defaults(handler=command_build)
     return root
 

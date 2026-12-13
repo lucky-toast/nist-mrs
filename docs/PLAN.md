@@ -18,6 +18,11 @@ NIST IR 8616 describes a machine-readable specification (MRS) for ANSI/NIST-ITL 
    the JSON, a faithful reconstruction proves the JSON captured the requirements.
    NIST compares the generated HTML with the original by eye.
 
+> **Update.** The goal is capturing requirements as data, not regenerating page markup.
+> The pipeline below now ends in a requirements model and a coverage check; the markup
+> round-trip survives only as a check on extraction. See
+> [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md).
+
 ## What this repository does
 
 The same pipeline, applied to WHATWG specifications instead of ANSI/NIST-ITL, with

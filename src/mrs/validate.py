@@ -19,12 +19,17 @@ class Violation:
 
 
 @cache
-def schema() -> dict:
-    return json.loads(resources.files("mrs.schema").joinpath("mrs.schema.json").read_text(encoding="utf-8"))
+def schema(name: str = "mrs.schema.json") -> dict:
+    return json.loads(resources.files("mrs.schema").joinpath(name).read_text(encoding="utf-8"))
 
 
-def validator() -> Draft202012Validator:
-    return Draft202012Validator(schema(), format_checker=FormatChecker())
+def validator(name: str = "mrs.schema.json") -> Draft202012Validator:
+    return Draft202012Validator(schema(name), format_checker=FormatChecker())
+
+
+def validate_model(model: dict) -> list[Violation]:
+    errors = sorted(validator("requirements.schema.json").iter_errors(model), key=lambda error: list(error.absolute_path))
+    return [Violation("/".join(str(step) for step in error.absolute_path) or "model", error.message[:200]) for error in errors]
 
 
 def friendly_path(document, path) -> str:
