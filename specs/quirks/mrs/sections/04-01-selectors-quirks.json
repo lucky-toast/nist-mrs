@@ -1,0 +1,113 @@
+{
+  "section": "the-active-and-hover-quirk",
+  "concepts": [
+    {
+      "id": "the-active-and-hover-quirk",
+      "name": ":active and :hover quirk",
+      "kind": "behavior",
+      "anchor": "the-active-and-hover-quirk",
+      "description": "Bare :active and :hover selectors only match links."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "active-and-hover.links-only",
+      "subject": "the-active-and-hover-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST NOT",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode, and the compound selector uses :active or :hover with no type, attribute, ID, class, other pseudo-class, or pseudo-element selector, and is not an argument to a functional pseudo-class or pseudo-element.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "quirks",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "usesPseudoClass",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "selector"
+                },
+                {
+                  "kind": "literal",
+                  "value": [
+                    ":active",
+                    ":hover"
+                  ],
+                  "valueType": "list"
+                }
+              ]
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "usesSimpleSelectorOtherThan",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "selector"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": [
+                        ":active",
+                        ":hover"
+                      ],
+                      "valueType": "list"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "isFunctionalArgument",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "selector"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The selector does not match elements that would not also match :any-link."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode, a compound selector selector that matches all of the following conditions must not match elements that would not also match the :any-link selector",
+          "anchor": "the-active-and-hover-quirk"
+        }
+      ]
+    }
+  ]
+}

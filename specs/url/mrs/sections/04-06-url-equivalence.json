@@ -1,0 +1,400 @@
+{
+  "section": "url-equivalence",
+  "concepts": [
+    {
+      "id": "concept-url-equals",
+      "name": "URL equals",
+      "kind": "algorithm",
+      "anchor": "concept-url-equals",
+      "description": "Determines whether two URLs are equal by comparing their serializations.",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "URL"
+        },
+        {
+          "name": "B",
+          "type": "URL"
+        },
+        {
+          "name": "exclude fragments",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "output": "boolean"
+    },
+    {
+      "id": "url-equals-exclude-fragments",
+      "name": "exclude fragments",
+      "kind": "term",
+      "anchor": "url-equals-exclude-fragments",
+      "description": "Boolean parameter, default false, passed as the serializer's exclude fragment."
+    },
+    {
+      "id": "url-path-equal",
+      "name": "URL path equals",
+      "kind": "algorithm",
+      "anchor": "url-path-equal",
+      "description": "Two URL paths are equal when they are equal as paths (not by serialization).",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "URL path"
+        },
+        {
+          "name": "B",
+          "type": "URL path"
+        }
+      ],
+      "output": "boolean"
+    },
+    {
+      "id": "url-path-start-with",
+      "name": "URL path starts with",
+      "kind": "algorithm",
+      "anchor": "url-path-start-with",
+      "description": "Whether path A starts with path B, segment-wise.",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "URL path"
+        },
+        {
+          "name": "B",
+          "type": "URL path"
+        }
+      ],
+      "output": "boolean"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-equivalence.serialize-a",
+      "subject": "concept-url-equals",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "serializedA is the URL serialization of A, excluding the fragment when exclude fragments is true.",
+          "target": "serializedA",
+          "value": {
+            "kind": "call",
+            "function": "urlSerializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "A"
+              },
+              {
+                "kind": "literal",
+                "value": false,
+                "valueType": "boolean"
+              },
+              {
+                "kind": "ref",
+                "path": "excludeFragments"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let serializedA be the result of serializing A, with exclude fragment set to exclude fragments",
+          "anchor": "concept-url-equals",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-equivalence.serialize-b",
+      "subject": "concept-url-equals",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "serializedB is the URL serialization of B, excluding the fragment when exclude fragments is true.",
+          "target": "serializedB",
+          "value": {
+            "kind": "call",
+            "function": "urlSerializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "B"
+              },
+              {
+                "kind": "literal",
+                "value": false,
+                "valueType": "boolean"
+              },
+              {
+                "kind": "ref",
+                "path": "excludeFragments"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let serializedB be the result of serializing B, with exclude fragment set to exclude fragments",
+          "anchor": "concept-url-equals",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-equivalence.compare",
+      "subject": "concept-url-equals",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "True if the two serializations are identical, else false.",
+          "value": {
+            "kind": "comparison",
+            "op": "eq",
+            "left": {
+              "kind": "ref",
+              "path": "serializedA"
+            },
+            "right": {
+              "kind": "ref",
+              "path": "serializedB"
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return true if serializedA is serializedB; otherwise false",
+          "anchor": "concept-url-equals",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-equivalence.path-equal",
+      "subject": "url-path-equal",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "True if the two paths are equal, else false.",
+          "value": {
+            "kind": "comparison",
+            "op": "eq",
+            "left": {
+              "kind": "ref",
+              "path": "A"
+            },
+            "right": {
+              "kind": "ref",
+              "path": "B"
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "To determine whether A (a URL path) equals B (a URL path), return true if A and B are equal; otherwise false",
+          "anchor": "url-path-equal"
+        }
+      ]
+    },
+    {
+      "id": "url-equivalence.starts-with.opaque",
+      "subject": "url-path-start-with",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "A or B is an opaque path",
+        "expression": {
+          "kind": "logical",
+          "op": "or",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isA",
+              "left": {
+                "kind": "ref",
+                "path": "A"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "URL path segment",
+                "valueType": "string"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "isA",
+              "left": {
+                "kind": "ref",
+                "path": "B"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "URL path segment",
+                "valueType": "string"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "False.",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If A is a URL path segment or B is a URL path segment, then return false",
+          "anchor": "url-path-start-with",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-equivalence.starts-with.longer",
+      "subject": "url-path-start-with",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "B has more segments than A",
+        "expression": {
+          "kind": "comparison",
+          "op": "gt",
+          "left": {
+            "kind": "ref",
+            "path": "B.size"
+          },
+          "right": {
+            "kind": "ref",
+            "path": "A.size"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "False.",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If B's size is greater than A's size, then return false",
+          "anchor": "url-path-start-with",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-equivalence.starts-with.mismatch",
+      "subject": "url-path-start-with",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "A segment at some index of B differs in A",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "A.index"
+          },
+          "right": {
+            "kind": "ref",
+            "path": "B.index"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "False as soon as some segment of A differs from the segment of B at the same index.",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "For each index of B's indices: if A[index] is not B[index], then return false",
+          "anchor": "url-path-start-with",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-equivalence.starts-with.true",
+      "subject": "url-path-start-with",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "True.",
+          "value": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return true",
+          "anchor": "url-path-start-with",
+          "step": "4"
+        }
+      ]
+    },
+    {
+      "id": "url-equivalence.prefer-origin",
+      "subject": "concept-url-equals",
+      "conformanceClass": "specification",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Specifications prefer the origin concept for security decisions rather than path-based containment of URL paths."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Specifications should prefer the origin concept for security decisions. Treating a URL path as covering the URL paths it contains is a form of path-based authority that is discordant with the rest of the web platform. It is needed for legacy features, such as cookies, and is best avoided elsewhere",
+          "anchor": "url-equivalence"
+        }
+      ]
+    }
+  ]
+}

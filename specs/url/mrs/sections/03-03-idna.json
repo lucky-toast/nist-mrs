@@ -1,0 +1,605 @@
+{
+  "section": "idna",
+  "concepts": [
+    {
+      "id": "concept-domain-to-ascii",
+      "name": "domain parser",
+      "kind": "algorithm",
+      "anchor": "concept-domain-to-ascii",
+      "description": "Given a scalar value string and beStrict, returns failure or a domain; applies IDNA Compatibility Processing with web-compatibility fallbacks.",
+      "inputs": [
+        {
+          "name": "domain",
+          "type": "scalar value string"
+        },
+        {
+          "name": "beStrict",
+          "type": "boolean"
+        }
+      ],
+      "output": "failure or domain"
+    },
+    {
+      "id": "domain-parser-toascii",
+      "name": "domain parser ToASCII",
+      "kind": "algorithm",
+      "anchor": "domain-parser-toascii",
+      "description": "Runs Unicode ToASCII with options derived from beStrict.",
+      "inputs": [
+        {
+          "name": "domain",
+          "type": "scalar value string"
+        },
+        {
+          "name": "beStrict",
+          "type": "boolean"
+        }
+      ],
+      "output": "string or failure"
+    },
+    {
+      "id": "concept-domain-to-unicode",
+      "name": "domain to Unicode",
+      "kind": "algorithm",
+      "anchor": "concept-domain-to-unicode",
+      "description": "Converts a domain to Unicode via Unicode ToUnicode, returning the domain unchanged on error.",
+      "inputs": [
+        {
+          "name": "domain",
+          "type": "domain"
+        }
+      ],
+      "output": "string"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "host.domain-parser.strict-result",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "strictResult is domain parser ToASCII of domain with beStrict true.",
+          "target": "strictResult",
+          "value": {
+            "kind": "call",
+            "function": "domain parser ToASCII",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "domain"
+              },
+              {
+                "kind": "literal",
+                "value": true,
+                "valueType": "boolean"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let strictResult be the result of running domain parser ToASCII with domain and true",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.strict-error",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "strictResult is failure.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "strictResult"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report a domain-to-ASCII validation error; this step does not return.",
+          "error": "domain-to-ASCII"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If strictResult is a failure value, domain-to-ASCII validation error. This step does not return",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.strict-fail",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "beStrict is true and strictResult is failure.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "beStrict"
+              },
+              "right": {
+                "kind": "literal",
+                "value": true,
+                "valueType": "boolean"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "strictResult"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "failure",
+                "valueType": "failure"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If beStrict is true",
+          "anchor": "concept-domain-to-ascii"
+        },
+        {
+          "quote": "If strictResult is a failure value, then return failure",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.strict-return",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "beStrict is true.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "beStrict"
+          },
+          "right": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return strictResult.",
+          "value": {
+            "kind": "ref",
+            "path": "strictResult"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return strictResult",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.ascii-lowercase",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "beStrict is false and domain is an ASCII string.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "beStrict"
+              },
+              "right": {
+                "kind": "literal",
+                "value": false,
+                "valueType": "boolean"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "is ASCII string",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "domain"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "result is domain lowercased, regardless of Unicode ToASCII's outcome (web compatibility).",
+          "target": "result",
+          "value": {
+            "kind": "call",
+            "function": "ASCII lowercase",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "domain"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let result be null",
+          "anchor": "concept-domain-to-ascii"
+        },
+        {
+          "quote": "If domain is an ASCII string, then set result to domain, lowercased",
+          "anchor": "concept-domain-to-ascii"
+        },
+        {
+          "quote": "When beStrict is false and domain is an ASCII string, the algorithm returns domain lowercased regardless of Unicode ToASCII's outcome, due to web compatibility",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.non-ascii",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "beStrict is false and domain is not an ASCII string.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "beStrict"
+              },
+              "right": {
+                "kind": "literal",
+                "value": false,
+                "valueType": "boolean"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "is ASCII string",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "domain"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "result is domain parser ToASCII of domain with beStrict false.",
+          "target": "result",
+          "value": {
+            "kind": "call",
+            "function": "domain parser ToASCII",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "domain"
+              },
+              {
+                "kind": "literal",
+                "value": false,
+                "valueType": "boolean"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Otherwise",
+          "anchor": "concept-domain-to-ascii"
+        },
+        {
+          "quote": "Set result to the result of running domain parser ToASCII with domain and false",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.result-failure",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "result is failure.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "result"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If result is a failure value, then return failure",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.result-empty",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "result is the empty string.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isEmpty",
+          "left": {
+            "kind": "ref",
+            "path": "result"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If result is the empty string, then return failure",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.forbidden",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "result contains a forbidden domain code point.",
+        "expression": {
+          "kind": "comparison",
+          "op": "contains",
+          "left": {
+            "kind": "ref",
+            "path": "result"
+          },
+          "right": {
+            "kind": "ref",
+            "path": "forbiddenDomainCodePoint"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If result contains a forbidden domain code point, then return failure",
+          "anchor": "concept-domain-to-ascii"
+        },
+        {
+          "quote": "Due to web compatibility and compatibility with non-DNS-based systems the forbidden domain code points are a subset of those disallowed when UseSTD3ASCIIRules is true",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.return",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return result.",
+          "value": {
+            "kind": "ref",
+            "path": "result"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return result",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser.idna-compat",
+      "subject": "concept-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Unicode IDNA Compatibility Processing is used, not IDNA2008; e.g. the coffee-cup emoji with .example becomes xn--53h.example rather than failure."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "This document and the web platform at large use Unicode IDNA Compatibility Processing and not IDNA2008",
+          "anchor": "concept-domain-to-ascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-parser-toascii.options",
+      "subject": "domain-parser-toascii",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The result of Unicode ToASCII with CheckHyphens, UseSTD3ASCIIRules and VerifyDnsLength set to beStrict; CheckBidi and CheckJoiners true; Transitional_Processing and IgnoreInvalidPunycode false."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The domain parser ToASCII algorithm, given domain (a scalar value string) and beStrict (a boolean), returns the result of running Unicode ToASCII with domain_name set to domain, CheckHyphens set to beStrict, CheckBidi set to true, CheckJoiners set to true, UseSTD3ASCIIRules set to beStrict, Transitional_Processing set to false, VerifyDnsLength set to beStrict, and IgnoreInvalidPunycode set to false. [UTS46]",
+          "anchor": "domain-parser-toascii"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-to-unicode.run",
+      "subject": "concept-domain-to-unicode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "result is Unicode ToUnicode of domain with CheckHyphens false, CheckBidi true, CheckJoiners true, UseSTD3ASCIIRules false, Transitional_Processing false, IgnoreInvalidPunycode false.",
+          "target": "result"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let result be the result of running Unicode ToUnicode with domain_name set to domain, CheckHyphens set to false, CheckBidi set to true, CheckJoiners set to true, UseSTD3ASCIIRules set to false, Transitional_Processing set to false, and IgnoreInvalidPunycode set to false. [UTS46]",
+          "anchor": "concept-domain-to-unicode"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-to-unicode.error",
+      "subject": "concept-domain-to-unicode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "An error was recorded by Unicode ToUnicode."
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return domain unchanged, so the domain parser and domain to Unicode round-trip on input such as xn--8i7caa.",
+          "value": {
+            "kind": "ref",
+            "path": "domain"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If an error was recorded, then return domain",
+          "anchor": "concept-domain-to-unicode"
+        }
+      ]
+    },
+    {
+      "id": "host.domain-to-unicode.return",
+      "subject": "concept-domain-to-unicode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return result.",
+          "value": {
+            "kind": "ref",
+            "path": "result"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return result",
+          "anchor": "concept-domain-to-unicode"
+        }
+      ]
+    }
+  ]
+}

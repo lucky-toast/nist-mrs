@@ -1,0 +1,118 @@
+{
+  "section": "url-rendering-elision",
+  "concepts": [
+    {
+      "id": "url-rendering-elision",
+      "name": "URL elision",
+      "kind": "behavior",
+      "anchor": "url-rendering-elision",
+      "description": "Eliding a URL carefully when display space is limited."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-rendering.elision.careful",
+      "subject": "url-rendering-elision",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The display is space-constrained."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Elide URLs carefully so that elision does not mislead a security decision."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In a space-constrained display, URLs should be elided carefully to avoid misleading the user when making a security decision",
+          "anchor": "url-rendering-elision"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.elision.registrable-domain",
+      "subject": "url-rendering-elision",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Ensure at least the registrable domain can be shown when the URL is rendered."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers should ensure that at least the registrable domain can be shown when the URL is rendered (to avoid showing, e.g., ...examplecorp.com when loading https://not-really-examplecorp.com/)",
+          "anchor": "url-rendering-elision"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.elision.registrable-domain.no-partial",
+      "subject": "url-rendering-elision",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Do not show a truncated registrable domain that makes a different host look trusted."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers should ensure that at least the registrable domain can be shown when the URL is rendered (to avoid showing, e.g., ...examplecorp.com when loading https://not-really-examplecorp.com/)",
+          "anchor": "url-rendering-elision"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.elision.lowest-label-first",
+      "subject": "url-rendering-elision",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The full host cannot be rendered."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Elide domain labels starting from the lowest-level label."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "When the full host cannot be rendered, browsers should elide domain labels starting from the lowest-level domain label. For example, examplecorp.com.evil.com should be elided as ...com.evil.com, not examplecorp.com.... (Note that bidirectional text means that the lowest-level domain label may not appear on the left.)",
+          "anchor": "url-rendering-elision"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.elision.lowest-label-first.example",
+      "subject": "url-rendering-elision",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The full host cannot be rendered."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "examplecorp.com.evil.com is shown as ...com.evil.com, not examplecorp.com...."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "When the full host cannot be rendered, browsers should elide domain labels starting from the lowest-level domain label. For example, examplecorp.com.evil.com should be elided as ...com.evil.com, not examplecorp.com.... (Note that bidirectional text means that the lowest-level domain label may not appear on the left.)",
+          "anchor": "url-rendering-elision"
+        }
+      ]
+    }
+  ]
+}

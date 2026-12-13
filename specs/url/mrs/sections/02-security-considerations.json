@@ -1,0 +1,58 @@
+{
+  "section": "security-considerations",
+  "concepts": [
+    {
+      "id": "security-spoofing",
+      "name": "spoofing",
+      "kind": "term",
+      "anchor": "security-considerations",
+      "description": "An attack whereby one host or URL can be confused for another, e.g. by look-alike characters or invisible bidirectional control code points."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "security.passing-urls",
+      "subject": "security-spoofing",
+      "conformanceClass": "specification",
+      "level": "SHOULD NOT",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A URL is passed from party A to party B."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "B should never trust A, since A's URLs can come from untrusted sources; A should avoid leaking data it does not want to leak, and B should not take harmful action on unexpected input."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "When passing a URL from party A to B, both need to carefully consider what is happening. A might end up leaking data it does not want to leak. B might receive input it did not expect and take an action that harms the user. In particular, B should never trust A, as at some point URLs from A can come from untrusted sources",
+          "anchor": "security-considerations"
+        }
+      ]
+    },
+    {
+      "id": "security.spoofing",
+      "subject": "security-spoofing",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "URLs are being rendered or newly allocated."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Spoofing must be considered: look-alike characters and invisible code points such as U+202A can make one host or URL be confused for another."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "When rendering and allocating new URLs \"spoofing\" needs to be considered",
+          "anchor": "security-considerations"
+        }
+      ]
+    }
+  ]
+}

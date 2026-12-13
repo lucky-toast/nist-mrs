@@ -1,0 +1,1093 @@
+{
+  "section": "host-serializing",
+  "concepts": [
+    {
+      "id": "concept-host-serializer",
+      "name": "host serializer",
+      "kind": "algorithm",
+      "anchor": "concept-host-serializer",
+      "description": "Serializes a host to an ASCII string: dotted decimal for IPv4, bracketed compressed hex for IPv6, the string itself otherwise.",
+      "inputs": [
+        {
+          "name": "host",
+          "type": "host"
+        }
+      ],
+      "output": "ASCII string"
+    },
+    {
+      "id": "concept-ipv4-serializer",
+      "name": "IPv4 serializer",
+      "kind": "algorithm",
+      "anchor": "concept-ipv4-serializer",
+      "description": "Serializes a 32-bit IPv4 address as four dot-separated decimal bytes.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "IPv4 address"
+        }
+      ],
+      "output": "ASCII string"
+    },
+    {
+      "id": "concept-ipv6-serializer",
+      "name": "IPv6 serializer",
+      "kind": "algorithm",
+      "anchor": "concept-ipv6-serializer",
+      "description": "Serializes an IPv6 address as lowercase hex pieces with the longest zero run compressed to '::', per RFC 5952.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "IPv6 address"
+        }
+      ],
+      "output": "ASCII string"
+    },
+    {
+      "id": "find-the-ipv6-address-compressed-piece-index",
+      "name": "find the IPv6 address compressed piece index",
+      "kind": "algorithm",
+      "anchor": "find-the-ipv6-address-compressed-piece-index",
+      "description": "Finds the first piece of the longest run (length at least 2) of zero pieces, or null if there is none; the first of equally long runs wins.",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "IPv6 address"
+        }
+      ],
+      "output": "A piece index, or null"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "host-serializer.ipv4",
+      "subject": "concept-host-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "host is an IPv4 address.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isA",
+          "left": {
+            "kind": "ref",
+            "path": "host"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "IPv4 address",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return the IPv4 serializer output.",
+          "value": {
+            "kind": "call",
+            "function": "IPv4 serialize",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "host"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-serializer",
+          "quote": "If host is an IPv4 address, return the result of running the IPv4 serializer on host"
+        }
+      ]
+    },
+    {
+      "id": "host-serializer.ipv6",
+      "subject": "concept-host-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "host is an IPv6 address.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isA",
+          "left": {
+            "kind": "ref",
+            "path": "host"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "IPv6 address",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return '[' + IPv6 serializer output + ']'.",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "[",
+                "valueType": "string"
+              },
+              {
+                "kind": "call",
+                "function": "IPv6 serialize",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "host"
+                  }
+                ]
+              },
+              {
+                "kind": "literal",
+                "value": "]",
+                "valueType": "string"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-serializer",
+          "quote": "Otherwise, if host is an IPv6 address, return U+005B ([), followed by the result of running the IPv6 serializer on host, followed by U+005D (])"
+        }
+      ]
+    },
+    {
+      "id": "host-serializer.other",
+      "subject": "concept-host-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "host is a domain, opaque host, or empty host.",
+        "expression": {
+          "kind": "comparison",
+          "op": "in",
+          "left": {
+            "kind": "call",
+            "function": "hostKind",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "host"
+              }
+            ]
+          },
+          "right": {
+            "kind": "literal",
+            "value": [
+              "domain",
+              "opaque host",
+              "empty host"
+            ],
+            "valueType": "list"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return the host string unchanged.",
+          "value": {
+            "kind": "ref",
+            "path": "host"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-serializer",
+          "quote": "Otherwise, host is a domain, opaque host, or empty host, return host"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-serializer.init",
+      "subject": "concept-ipv4-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "output is empty; n is the numeric value of address.",
+          "target": "n",
+          "value": {
+            "kind": "ref",
+            "path": "address"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-serializer",
+          "quote": "Let output be the empty string"
+        },
+        {
+          "anchor": "concept-ipv4-serializer",
+          "quote": "Let n be the value of address"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-serializer.loop",
+      "subject": "concept-ipv4-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "For i from 1 to 4, prepend the decimal text of the low byte of n to output.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "prepend",
+            "args": [
+              {
+                "kind": "call",
+                "function": "serializeInteger",
+                "args": [
+                  {
+                    "kind": "math",
+                    "op": "modulo",
+                    "args": [
+                      {
+                        "kind": "ref",
+                        "path": "n"
+                      },
+                      {
+                        "kind": "literal",
+                        "value": 256,
+                        "valueType": "integer"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "ref",
+                "path": "output"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-serializer",
+          "quote": "For each i in the range 1 to 4, inclusive"
+        },
+        {
+          "anchor": "concept-ipv4-serializer",
+          "quote": "Prepend n % 256, serialized, to output"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-serializer.dot",
+      "subject": "concept-ipv4-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "i is not 4.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "i"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 4,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Prepend a '.' to output.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "prepend",
+            "args": [
+              {
+                "kind": "literal",
+                "value": ".",
+                "valueType": "codePoint"
+              },
+              {
+                "kind": "ref",
+                "path": "output"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-serializer",
+          "quote": "If i is not 4, then prepend U+002E (.) to output"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-serializer.shift",
+      "subject": "concept-ipv4-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Drop the low byte of n.",
+          "target": "n",
+          "value": {
+            "kind": "call",
+            "function": "floor",
+            "args": [
+              {
+                "kind": "math",
+                "op": "divide",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "n"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": 256,
+                    "valueType": "integer"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-serializer",
+          "quote": "Set n to floor(n / 256)"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-serializer.return",
+      "subject": "concept-ipv4-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return output.",
+          "value": {
+            "kind": "ref",
+            "path": "output"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-serializer",
+          "quote": "Return output"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-serializer.init",
+      "subject": "concept-ipv6-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "output is empty; compress is the compressed-piece index of address; ignore0 is false.",
+          "target": "compress",
+          "value": {
+            "kind": "call",
+            "function": "find the IPv6 address compressed piece index",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "address"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Let output be the empty string"
+        },
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Let compress be the result of finding the IPv6 address compressed piece index given address"
+        },
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Let ignore0 be false"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-serializer.skip-zero",
+      "subject": "concept-ipv6-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "ignore0 is true and the current piece is 0.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "ignore0"
+              },
+              "right": {
+                "kind": "literal",
+                "value": true,
+                "valueType": "boolean"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "address.piece"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Process pieces in order; skip zero pieces that belong to the compressed run."
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "For each pieceIndex of address's pieces's indices"
+        },
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "If ignore0 is true and address[pieceIndex] is 0, then continue"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-serializer.end-skip",
+      "subject": "concept-ipv6-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "ignore0 is true and the current piece is not 0.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "ignore0"
+              },
+              "right": {
+                "kind": "literal",
+                "value": true,
+                "valueType": "boolean"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "ref",
+                "path": "address.piece"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "The zero run has ended; stop ignoring zeros.",
+          "target": "ignore0",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Otherwise, if ignore0 is true, set ignore0 to false"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-serializer.compress",
+      "subject": "concept-ipv6-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "pieceIndex is the compressed piece index.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "compress"
+          },
+          "right": {
+            "kind": "ref",
+            "path": "pieceIndex"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append '::' if this is piece 0, otherwise ':', in place of the zero run.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "ifElse",
+            "args": [
+              {
+                "kind": "comparison",
+                "op": "eq",
+                "left": {
+                  "kind": "ref",
+                  "path": "pieceIndex"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 0,
+                  "valueType": "integer"
+                }
+              },
+              {
+                "kind": "literal",
+                "value": "::",
+                "valueType": "string"
+              },
+              {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "string"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "sets",
+          "summary": "Ignore the following zero pieces and continue with the next piece.",
+          "target": "ignore0",
+          "value": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "If compress is pieceIndex, then"
+        },
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Let separator be \"::\" if pieceIndex is 0; otherwise U+003A (:)"
+        },
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Append separator to output"
+        },
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Set ignore0 to true and continue"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-serializer.piece",
+      "subject": "concept-ipv6-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The piece is not part of the compressed run."
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append the piece as lowercase hex with no leading zeros.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "lowercaseHexShortest",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "address.piece"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Append address[pieceIndex], represented as the shortest possible lowercase hexadecimal number, to output"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-serializer.separator",
+      "subject": "concept-ipv6-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "pieceIndex is not 7.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "pieceIndex"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 7,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append ':' after a non-final piece.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": ":",
+            "valueType": "codePoint"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "If pieceIndex is not 7, then append U+003A (:) to output"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-serializer.return",
+      "subject": "concept-ipv6-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return output.",
+          "value": {
+            "kind": "ref",
+            "path": "output"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "Return output"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-serializer.rfc5952",
+      "subject": "concept-ipv6-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The output must follow the RFC 5952 recommended IPv6 text representation (lowercase, shortest hex, longest zero run compressed).",
+          "target": "output"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-serializer",
+          "quote": "This algorithm requires the recommendation from A Recommendation for IPv6 Address Text Representation. [RFC5952]"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-compress-index.init",
+      "subject": "find-the-ipv6-address-compressed-piece-index",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "longestIndex and foundIndex start null; longestSize starts 1 (runs of one zero are never compressed); foundSize starts 0.",
+          "target": "longestSize",
+          "value": {
+            "kind": "literal",
+            "value": 1,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Let longestIndex be null"
+        },
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Let longestSize be 1"
+        },
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Let foundIndex be null"
+        },
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Let foundSize be 0"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-compress-index.nonzero",
+      "subject": "find-the-ipv6-address-compressed-piece-index",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The piece is non-zero and the current run is longer than the longest.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "ref",
+                "path": "address.piece"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "gt",
+              "left": {
+                "kind": "ref",
+                "path": "foundSize"
+              },
+              "right": {
+                "kind": "ref",
+                "path": "longestSize"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "A run ended and was strictly longer than the best so far: it becomes the longest.",
+          "target": "longestIndex",
+          "value": {
+            "kind": "ref",
+            "path": "foundIndex"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "For each pieceIndex of address's pieces's indices"
+        },
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "If address's pieces[pieceIndex] is not 0"
+        },
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "If foundSize is greater than longestSize, then set longestIndex to foundIndex and longestSize to foundSize"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-compress-index.reset",
+      "subject": "find-the-ipv6-address-compressed-piece-index",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The piece is non-zero.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "address.piece"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 0,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Reset the current run.",
+          "target": "foundSize",
+          "value": {
+            "kind": "literal",
+            "value": 0,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Set foundIndex to null"
+        },
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Set foundSize to 0"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-compress-index.zero.start",
+      "subject": "find-the-ipv6-address-compressed-piece-index",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The piece is 0 and no run is open.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "address.piece"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "isNull",
+              "left": {
+                "kind": "ref",
+                "path": "foundIndex"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Start a new zero run here.",
+          "target": "foundIndex",
+          "value": {
+            "kind": "ref",
+            "path": "pieceIndex"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Otherwise"
+        },
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "If foundIndex is null, then set foundIndex to pieceIndex"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-compress-index.zero.count",
+      "subject": "find-the-ipv6-address-compressed-piece-index",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The piece is 0.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "address.piece"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 0,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Extend the current zero run.",
+          "target": "foundSize",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "foundSize"
+              },
+              {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Increment foundSize by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-compress-index.early-return",
+      "subject": "find-the-ipv6-address-compressed-piece-index",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The run at the end of the address is longer than the longest earlier run.",
+        "expression": {
+          "kind": "comparison",
+          "op": "gt",
+          "left": {
+            "kind": "ref",
+            "path": "foundSize"
+          },
+          "right": {
+            "kind": "ref",
+            "path": "longestSize"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return foundIndex.",
+          "value": {
+            "kind": "ref",
+            "path": "foundIndex"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "If foundSize is greater than longestSize, then return foundIndex"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-compress-index.return",
+      "subject": "find-the-ipv6-address-compressed-piece-index",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return longestIndex (null when no run of two or more zeros).",
+          "value": {
+            "kind": "ref",
+            "path": "longestIndex"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "find-the-ipv6-address-compressed-piece-index",
+          "quote": "Return longestIndex"
+        }
+      ]
+    }
+  ]
+}

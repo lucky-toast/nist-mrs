@@ -1,0 +1,78 @@
+{
+  "section": "the-blocks-ignore-line-height-quirk",
+  "concepts": [
+    {
+      "id": "the-blocks-ignore-line-height-quirk",
+      "name": "blocks ignore line-height quirk",
+      "kind": "behavior",
+      "anchor": "the-blocks-ignore-line-height-quirk",
+      "description": "A block container with only inline-level content does not create a strut from its own line-height."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "blocks-ignore-line-height.ignore",
+      "subject": "the-blocks-ignore-line-height-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks or limited-quirks mode, and the element is a block container whose content is composed of inline-level elements.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "in",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": [
+                  "quirks",
+                  "limited-quirks"
+                ],
+                "valueType": "list"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "isBlockContainer",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "element"
+                }
+              ]
+            },
+            {
+              "kind": "call",
+              "function": "hasOnlyInlineLevelContent",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "element"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The element's line-height is ignored when calculating the minimal height of its line boxes, so no strut is created."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode and limited-quirks mode, for a block container element whose content is composed of inline-level elements, the element's line-height must be ignored for the purpose of calculating the minimal height of line boxes within the element",
+          "anchor": "the-blocks-ignore-line-height-quirk"
+        }
+      ]
+    }
+  ]
+}

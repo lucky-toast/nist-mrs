@@ -1,0 +1,158 @@
+{
+  "section": "the-line-height-calculation-quirk",
+  "concepts": [
+    {
+      "id": "the-line-height-calculation-quirk",
+      "name": "line height calculation quirk",
+      "kind": "behavior",
+      "anchor": "the-line-height-calculation-quirk",
+      "description": "Empty inline boxes with no borders or padding on the block axis do not contribute to line height."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "line-height-calculation.zero-line-height",
+      "subject": "the-line-height-calculation-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks or limited-quirks mode; the inline box has zero used border and padding on its block axis (top and bottom in vertical writing mode, left and right in horizontal); and it contains no text or only collapsed whitespace.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "in",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": [
+                  "quirks",
+                  "limited-quirks"
+                ],
+                "valueType": "list"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "or",
+              "args": [
+                {
+                  "kind": "logical",
+                  "op": "and",
+                  "args": [
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "box.blockAxisBorderAndPadding"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0,
+                        "valueType": "integer"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "box.writingMode"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "vertical",
+                        "valueType": "state"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "logical",
+                  "op": "and",
+                  "args": [
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "box.inlineAxisBorderAndPadding"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 0,
+                        "valueType": "integer"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "box.writingMode"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "horizontal",
+                        "valueType": "state"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "logical",
+              "op": "or",
+              "args": [
+                {
+                  "kind": "comparison",
+                  "op": "isEmpty",
+                  "left": {
+                    "kind": "ref",
+                    "path": "box.text"
+                  }
+                },
+                {
+                  "kind": "call",
+                  "function": "containsOnlyCollapsedWhitespace",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "box"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "For line height calculation, the inline box acts as if its line-height were zero.",
+          "target": "inline box line-height",
+          "value": {
+            "kind": "literal",
+            "value": 0,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode and limited-quirks mode, an inline box that matches all of the following conditions, must, for the purpose of line height calculation, act as if the box had a line-height of zero",
+          "anchor": "the-line-height-calculation-quirk"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "section": "parsers",
+  "concepts": [
+    {
+      "id": "eof-code-point",
+      "name": "EOF code point",
+      "kind": "term",
+      "anchor": "eof-code-point",
+      "description": "A conceptual code point that signifies the end of a string or code point stream."
+    },
+    {
+      "id": "pointer",
+      "name": "pointer",
+      "kind": "struct",
+      "anchor": "pointer",
+      "description": "An integer position within an input string; initially the start. -1 means it points nowhere; at or beyond the code point length means it points to the EOF code point. Defines c (the code point pointed to) and remaining (the substring after the pointer).",
+      "fields": [
+        {
+          "name": "value",
+          "type": "integer",
+          "default": 0,
+          "description": "Index into input; -1 means nowhere"
+        },
+        {
+          "name": "c",
+          "type": "code point",
+          "nullable": true,
+          "description": "Code point at the pointer; unusable when the pointer points nowhere"
+        },
+        {
+          "name": "remaining",
+          "type": "string",
+          "nullable": true,
+          "description": "Code point substring from pointer + 1 to end; unusable when c is the EOF code point"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "infra.pointer.initial",
+      "subject": "pointer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "A pointer starts at the start of its input.",
+          "target": "pointer",
+          "value": {
+            "kind": "literal",
+            "value": 0,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Initially it points to the start of input",
+          "anchor": "pointer"
+        }
+      ]
+    },
+    {
+      "id": "infra.pointer.nowhere",
+      "subject": "pointer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The pointer is -1.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "pointer"
+          },
+          "right": {
+            "kind": "literal",
+            "value": -1,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The pointer points nowhere, and c must not be used."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If it is −1 it points nowhere",
+          "anchor": "pointer"
+        },
+        {
+          "quote": "When the pointer points to nowhere c cannot be used",
+          "anchor": "pointer"
+        }
+      ]
+    },
+    {
+      "id": "infra.pointer.eof",
+      "subject": "pointer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The pointer is at or beyond the input's code point length.",
+        "expression": {
+          "kind": "comparison",
+          "op": "gte",
+          "left": {
+            "kind": "ref",
+            "path": "pointer"
+          },
+          "right": {
+            "kind": "call",
+            "function": "code point length",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "input"
+              }
+            ]
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "The pointer points to the EOF code point.",
+          "target": "c",
+          "value": {
+            "kind": "literal",
+            "value": "EOF",
+            "valueType": "codePoint"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If it is greater than or equal to input's code point length, it points to the EOF code point",
+          "anchor": "pointer"
+        }
+      ]
+    },
+    {
+      "id": "infra.pointer.c",
+      "subject": "pointer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The pointer does not point nowhere.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "pointer"
+          },
+          "right": {
+            "kind": "literal",
+            "value": -1,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "c references the code point the pointer points to.",
+          "target": "c"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "When a pointer is used, c references the code point the pointer points to as long as it does not point nowhere",
+          "anchor": "pointer"
+        }
+      ]
+    },
+    {
+      "id": "infra.pointer.remaining",
+      "subject": "pointer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is not the EOF code point.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "c"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "EOF",
+            "valueType": "codePoint"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "remaining references the code point substring from pointer + 1 to the end of the string.",
+          "target": "remaining"
+        },
+        {
+          "kind": "constrains",
+          "summary": "When c is the EOF code point, remaining must not be used."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "When a pointer is used, remaining references the code point substring from the pointer + 1 to the end of the string, as long as c is not the EOF code point",
+          "anchor": "pointer"
+        },
+        {
+          "quote": "When c is the EOF code point remaining cannot be used",
+          "anchor": "pointer"
+        }
+      ]
+    }
+  ]
+}

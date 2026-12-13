@@ -1,0 +1,314 @@
+{
+  "section": "url-representation",
+  "concepts": [
+    {
+      "id": "concept-url",
+      "name": "URL",
+      "kind": "struct",
+      "anchor": "concept-url",
+      "description": "A URL record: a struct that represents a universal identifier.",
+      "fields": [
+        {
+          "name": "scheme",
+          "anchor": "concept-url-scheme",
+          "type": "ASCII string",
+          "nullable": false,
+          "default": "",
+          "description": "Identifies the type of URL."
+        },
+        {
+          "name": "username",
+          "anchor": "concept-url-username",
+          "type": "ASCII string",
+          "nullable": false,
+          "default": ""
+        },
+        {
+          "name": "password",
+          "anchor": "concept-url-password",
+          "type": "ASCII string",
+          "nullable": false,
+          "default": ""
+        },
+        {
+          "name": "host",
+          "anchor": "concept-url-host",
+          "type": "host",
+          "nullable": true,
+          "default": null,
+          "description": "Null or a host."
+        },
+        {
+          "name": "port",
+          "anchor": "concept-url-port",
+          "type": "16-bit unsigned integer",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "path",
+          "anchor": "concept-url-path",
+          "type": "URL path",
+          "nullable": false,
+          "default": [],
+          "description": "A URL path segment (opaque) or a list of path segments."
+        },
+        {
+          "name": "query",
+          "anchor": "concept-url-query",
+          "type": "ASCII string",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "fragment",
+          "anchor": "concept-url-fragment",
+          "type": "ASCII string",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "blob URL entry",
+          "anchor": "concept-url-blob-entry",
+          "type": "blob URL entry",
+          "nullable": true,
+          "default": null,
+          "description": "Caches the object a blob URL refers to, and its origin."
+        }
+      ]
+    },
+    {
+      "id": "url-path",
+      "name": "URL path",
+      "kind": "type",
+      "anchor": "url-path",
+      "description": "Either a URL path segment (opaque path) or a list of zero or more URL path segments."
+    },
+    {
+      "id": "url-path-segment",
+      "name": "URL path segment",
+      "kind": "type",
+      "anchor": "url-path-segment",
+      "description": "An ASCII string; commonly a directory or file but with no predefined meaning."
+    },
+    {
+      "id": "single-dot-path-segment",
+      "name": "single-dot URL path segment",
+      "kind": "term",
+      "anchor": "single-dot-path-segment",
+      "description": "A URL path segment that is \".\" or an ASCII case-insensitive match for \"%2e\"."
+    },
+    {
+      "id": "double-dot-path-segment",
+      "name": "double-dot URL path segment",
+      "kind": "term",
+      "anchor": "double-dot-path-segment",
+      "description": "A URL path segment that is \"..\" or an ASCII case-insensitive match for \".%2e\", \"%2e.\", or \"%2e%2e\"."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url.scheme-host-combinations",
+      "subject": "concept-url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "A URL record exists (invariant on scheme and host)."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A URL's scheme and host may only combine as: special non-file schemes allow domain, IPv4 address, IPv6 address; \"file\" additionally allows the empty host; other schemes allow IPv4, IPv6, opaque host, empty host and null host (not domain). Special schemes never have a null host.",
+          "target": "url.host"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The following table lists allowed URL's scheme / host combinations.",
+          "anchor": "url-representation"
+        }
+      ]
+    },
+    {
+      "id": "url.port-range",
+      "subject": "concept-url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "port is null or a 16-bit unsigned integer.",
+          "target": "url.port",
+          "value": {
+            "kind": "logical",
+            "op": "or",
+            "args": [
+              {
+                "kind": "comparison",
+                "op": "isNull",
+                "left": {
+                  "kind": "ref",
+                  "path": "url.port"
+                }
+              },
+              {
+                "kind": "logical",
+                "op": "and",
+                "args": [
+                  {
+                    "kind": "comparison",
+                    "op": "gte",
+                    "left": {
+                      "kind": "ref",
+                      "path": "url.port"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 0,
+                      "valueType": "integer"
+                    }
+                  },
+                  {
+                    "kind": "comparison",
+                    "op": "lte",
+                    "left": {
+                      "kind": "ref",
+                      "path": "url.port"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 65535,
+                      "valueType": "integer"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL's port is either null or a 16-bit unsigned integer that identifies a networking port.",
+          "anchor": "url-representation"
+        }
+      ]
+    },
+    {
+      "id": "url.special-path-never-opaque",
+      "subject": "concept-url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The URL is special.",
+        "expression": {
+          "kind": "call",
+          "function": "isSpecial",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "url"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The path of a special URL is always a list, never an opaque path.",
+          "target": "url.path",
+          "value": {
+            "kind": "logical",
+            "op": "not",
+            "args": [
+              {
+                "kind": "call",
+                "function": "hasOpaquePath",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "url"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A special URL's path is always a list, i.e., it is never opaque.",
+          "anchor": "url-representation"
+        }
+      ]
+    },
+    {
+      "id": "url.path-segments-no-solidus",
+      "subject": "url-path",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The path is a list of URL path segments."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "When a URL path is a list, none of its segments contains U+002F (/).",
+          "target": "url.path",
+          "value": {
+            "kind": "logical",
+            "op": "not",
+            "args": [
+              {
+                "kind": "comparison",
+                "op": "contains",
+                "left": {
+                  "kind": "ref",
+                  "path": "segment"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "/",
+                  "valueType": "codePoint"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In the latter case the URL path segments never contain U+002F (/).",
+          "anchor": "url-representation"
+        }
+      ]
+    },
+    {
+      "id": "url.opaque-path-no-leading-solidus",
+      "subject": "concept-url-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST NOT",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The path is opaque."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The URL parser never produces an opaque path that starts with U+002F (/); other producers such as URL Pattern may, so consumers cannot treat it as an invariant.",
+          "target": "url.path"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The URL parser never produces one that starts with U+002F (/), but URL Pattern does while canonicalizing patterns, so that is not an invariant.",
+          "anchor": "url-representation"
+        }
+      ]
+    }
+  ]
+}

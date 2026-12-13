@@ -1,0 +1,281 @@
+{
+  "section": "urlencoded-serializing",
+  "concepts": [
+    {
+      "id": "concept-urlencoded-serializer",
+      "name": "application/x-www-form-urlencoded serializer",
+      "kind": "algorithm",
+      "anchor": "concept-urlencoded-serializer",
+      "description": "Serializes a list of name-value tuples into an ASCII string of &-separated name=value pairs, percent-encoding with the form-urlencoded set.",
+      "inputs": [
+        {
+          "name": "tuples",
+          "type": "list of name-value tuples"
+        },
+        {
+          "name": "encoding",
+          "type": "encoding",
+          "optional": true
+        }
+      ],
+      "output": "An ASCII string"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "urlencoded.serialize.encoding",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "encoding becomes the output encoding obtained from encoding (default UTF-8).",
+          "target": "encoding",
+          "value": {
+            "kind": "call",
+            "function": "get an output encoding",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "encoding"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set encoding to the result of getting an output encoding from encoding",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.serialize.init-output",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "output starts as the empty string.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let output be the empty string",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.serialize.for-each",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Each tuple in tuples is processed in order by the following steps."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "For each tuple of tuples",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.serialize.assert-scalar",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "always, for each tuple",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "call",
+              "function": "is scalar value string",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "tuple.name"
+                }
+              ]
+            },
+            {
+              "kind": "call",
+              "function": "is scalar value string",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "tuple.value"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Both the name and the value of every tuple are scalar value strings."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Assert: tuple's name and tuple's value are scalar value strings",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.serialize.encode-name",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "name is the tuple's name percent-encoded after encoding with the application/x-www-form-urlencoded percent-encode set.",
+          "target": "name"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let name be the result of running percent-encode after encoding with encoding, tuple's name, and the application/x-www-form-urlencoded percent-encode set",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.serialize.encode-value",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "value is the tuple's value percent-encoded after encoding with the application/x-www-form-urlencoded percent-encode set.",
+          "target": "value"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let value be the result of running percent-encode after encoding with encoding, tuple's value, and the application/x-www-form-urlencoded percent-encode set",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.serialize.separator",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "output is not empty",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "output"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "U+0026 (&) is appended to output.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": "&",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If output is not the empty string, then append U+0026 (&) to output",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.serialize.append-pair",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "name, then U+003D (=), then value are appended to output.",
+          "target": "output"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Append name, followed by U+003D (=), followed by value, to output",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.serialize.return",
+      "section": "urlencoded-serializing",
+      "subject": "concept-urlencoded-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The ASCII string output.",
+          "value": {
+            "kind": "ref",
+            "path": "output"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return output",
+          "anchor": "concept-urlencoded-serializer"
+        }
+      ]
+    }
+  ]
+}

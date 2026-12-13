@@ -1,0 +1,3906 @@
+{
+  "section": "host-parsing",
+  "concepts": [
+    {
+      "id": "concept-host-parser",
+      "name": "host parser",
+      "kind": "algorithm",
+      "anchor": "concept-host-parser",
+      "description": "Parses a scalar value string into a host (IPv4 address, IPv6 address, opaque host, or domain), or fails.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "scalar value string"
+        },
+        {
+          "name": "isOpaque",
+          "type": "boolean (default false)"
+        }
+      ],
+      "output": "A host, or failure"
+    },
+    {
+      "id": "ends-in-a-number-checker",
+      "name": "ends in a number checker",
+      "kind": "algorithm",
+      "anchor": "ends-in-a-number-checker",
+      "description": "Decides whether the last label of an ASCII domain looks like an IPv4 number, so the domain must be parsed as IPv4.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "ASCII string"
+        }
+      ],
+      "output": "boolean"
+    },
+    {
+      "id": "concept-ipv4-parser",
+      "name": "IPv4 parser",
+      "kind": "algorithm",
+      "anchor": "concept-ipv4-parser",
+      "description": "Parses a dotted IPv4 string (with decimal, octal or hex parts and short forms) into an IPv4 address, or fails. Not invoked directly; reached only through the host parser.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "ASCII string"
+        }
+      ],
+      "output": "An IPv4 address, or failure"
+    },
+    {
+      "id": "ipv4-number-parser",
+      "name": "IPv4 number parser",
+      "kind": "algorithm",
+      "anchor": "ipv4-number-parser",
+      "description": "Parses one IPv4 part in radix 10, 8 or 16 (by prefix) and reports whether the form was non-decimal.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "ASCII string"
+        }
+      ],
+      "output": "Failure, or a tuple of a number and a boolean"
+    },
+    {
+      "id": "concept-ipv6-parser",
+      "name": "IPv6 parser",
+      "kind": "algorithm",
+      "anchor": "concept-ipv6-parser",
+      "description": "Parses the inside of a bracketed IPv6 literal (including zero compression and an embedded IPv4 tail) into eight 16-bit pieces, or fails.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "scalar value string"
+        }
+      ],
+      "output": "An IPv6 address, or failure"
+    },
+    {
+      "id": "concept-opaque-host-parser",
+      "name": "opaque-host parser",
+      "kind": "algorithm",
+      "anchor": "concept-opaque-host-parser",
+      "description": "Parses the host of a non-special URL: rejects forbidden host code points and percent-encodes the rest with the C0 control set.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "scalar value string"
+        }
+      ],
+      "output": "An opaque host, or failure"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "host-parser.bracket.unclosed",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input starts with [ but does not end with ].",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "startsWith",
+              "left": {
+                "kind": "ref",
+                "path": "input"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "[",
+                "valueType": "codePoint"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "endsWith",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "input"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "]",
+                      "valueType": "codePoint"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv6-unclosed validation error.",
+          "error": "IPv6-unclosed"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "If input starts with U+005B ([), then"
+        },
+        {
+          "anchor": "concept-host-parser",
+          "quote": "If input does not end with U+005D (]), IPv6-unclosed validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.bracket.ipv6",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input starts with [ and ends with ].",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "startsWith",
+              "left": {
+                "kind": "ref",
+                "path": "input"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "[",
+                "valueType": "codePoint"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "endsWith",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "input"
+                },
+                {
+                  "kind": "literal",
+                  "value": "]",
+                  "valueType": "codePoint"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return the IPv6 parser result for input with the leading [ and trailing ] stripped.",
+          "value": {
+            "kind": "call",
+            "function": "IPv6 parse",
+            "args": [
+              {
+                "kind": "call",
+                "function": "stripBrackets",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "input"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "Return the result of IPv6 parsing input with its leading U+005B ([) and trailing U+005D (]) removed"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.opaque",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input does not start with [ and isOpaque is true.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "isOpaque"
+          },
+          "right": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return the opaque-host parser result for input.",
+          "value": {
+            "kind": "call",
+            "function": "opaque-host parse",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "input"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "If isOpaque is true, then return the result of opaque-host parsing input"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.assert-nonempty",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "Domain path (input not bracketed, isOpaque false)."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "input is never the empty string at this point (callers must guarantee it).",
+          "target": "input",
+          "value": {
+            "kind": "comparison",
+            "op": "notEmpty",
+            "left": {
+              "kind": "ref",
+              "path": "input"
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "Assert: input is not the empty string"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.domain.percent-encoded-byte",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input contains a percent-encoded byte.",
+        "expression": {
+          "kind": "call",
+          "function": "containsPercentEncodedByte",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "input"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the domain-percent-encoded validation error.",
+          "error": "domain-percent-encoded"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "If input contains a percent-encoded byte, domain-percent-encoded validation error"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.domain.decode",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "domain is the UTF-8 decode (no BOM) of the percent-decoding of input.",
+          "target": "domain",
+          "value": {
+            "kind": "call",
+            "function": "UTF-8 decode without BOM",
+            "args": [
+              {
+                "kind": "call",
+                "function": "percent-decode",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "input"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "Let domain be the result of running UTF-8 decode without BOM on the percent-decoding of input"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.domain.to-ascii",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "asciiDomain is the result of the domain parser on domain with beStrict false.",
+          "target": "asciiDomain",
+          "value": {
+            "kind": "call",
+            "function": "domain parser",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "domain"
+              },
+              {
+                "kind": "literal",
+                "value": false,
+                "valueType": "boolean"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "Let asciiDomain be the result of running domain parser with domain and false"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.domain.failure",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "asciiDomain is failure.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "asciiDomain"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "If asciiDomain is failure, then return failure"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.domain.non-ascii-ipv4",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "asciiDomain ends in a number and domain is not an ASCII string.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "call",
+              "function": "ends in a number",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "asciiDomain"
+                }
+              ]
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "isASCIIString",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "domain"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-non-ASCII-input validation error.",
+          "error": "IPv4-non-ASCII-input"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "If asciiDomain ends in a number"
+        },
+        {
+          "anchor": "concept-host-parser",
+          "quote": "If domain is not an ASCII string, IPv4-non-ASCII-input validation error"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.domain.ipv4",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "asciiDomain ends in a number.",
+        "expression": {
+          "kind": "call",
+          "function": "ends in a number",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "asciiDomain"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return the IPv4 parser result for asciiDomain (an IPv4 address or failure).",
+          "value": {
+            "kind": "call",
+            "function": "IPv4 parse",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "asciiDomain"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "If asciiDomain ends in a number"
+        },
+        {
+          "anchor": "concept-host-parser",
+          "quote": "Return the result of IPv4 parsing asciiDomain"
+        }
+      ]
+    },
+    {
+      "id": "host-parser.domain.return",
+      "subject": "concept-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "asciiDomain does not end in a number.",
+        "expression": {
+          "kind": "logical",
+          "op": "not",
+          "args": [
+            {
+              "kind": "call",
+              "function": "ends in a number",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "asciiDomain"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return asciiDomain as the host (a domain).",
+          "value": {
+            "kind": "ref",
+            "path": "asciiDomain"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-parser",
+          "quote": "Return asciiDomain"
+        }
+      ]
+    },
+    {
+      "id": "ends-in-a-number.assert-nonempty",
+      "subject": "ends-in-a-number-checker",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "input is never the empty string.",
+          "target": "input",
+          "value": {
+            "kind": "comparison",
+            "op": "notEmpty",
+            "left": {
+              "kind": "ref",
+              "path": "input"
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ends-in-a-number-checker",
+          "quote": "Assert: input is not the empty string"
+        }
+      ]
+    },
+    {
+      "id": "ends-in-a-number.split",
+      "subject": "ends-in-a-number-checker",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "parts is input strictly split on U+002E (.).",
+          "target": "parts",
+          "value": {
+            "kind": "call",
+            "function": "strictly split",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "input"
+              },
+              {
+                "kind": "literal",
+                "value": ".",
+                "valueType": "codePoint"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ends-in-a-number-checker",
+          "quote": "Let parts be the result of strictly splitting input on U+002E (.)"
+        }
+      ]
+    },
+    {
+      "id": "ends-in-a-number.trailing-empty",
+      "subject": "ends-in-a-number-checker",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The last item of parts is the empty string.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isEmpty",
+          "left": {
+            "kind": "ref",
+            "path": "parts.last"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Remove the last item from parts.",
+          "target": "parts"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ends-in-a-number-checker",
+          "quote": "If the last item in parts is the empty string, then remove the last item from parts"
+        }
+      ]
+    },
+    {
+      "id": "ends-in-a-number.last",
+      "subject": "ends-in-a-number-checker",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "last is the last item of parts.",
+          "target": "last",
+          "value": {
+            "kind": "ref",
+            "path": "parts.last"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ends-in-a-number-checker",
+          "quote": "Let last be the last item in parts"
+        }
+      ]
+    },
+    {
+      "id": "ends-in-a-number.digits",
+      "subject": "ends-in-a-number-checker",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "last is non-empty and contains only ASCII digits.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "notEmpty",
+              "left": {
+                "kind": "ref",
+                "path": "last"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "containsOnlyASCIIDigits",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "last"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return true.",
+          "value": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ends-in-a-number-checker",
+          "quote": "If last is not the empty string and contains only ASCII digits, then return true"
+        }
+      ]
+    },
+    {
+      "id": "ends-in-a-number.ipv4-number",
+      "subject": "ends-in-a-number-checker",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The IPv4 number parser accepts last.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "call",
+            "function": "IPv4 number parse",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "last"
+              }
+            ]
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return true (last is 0x or 0X followed by zero or more hex digits).",
+          "value": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ends-in-a-number-checker",
+          "quote": "If parsing last as an IPv4 number does not return failure, then return true"
+        }
+      ]
+    },
+    {
+      "id": "ends-in-a-number.false",
+      "subject": "ends-in-a-number-checker",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "Neither earlier rule returned true."
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return false.",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ends-in-a-number-checker",
+          "quote": "Return false"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.split",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "parts is input strictly split on U+002E (.).",
+          "target": "parts",
+          "value": {
+            "kind": "call",
+            "function": "strictly split",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "input"
+              },
+              {
+                "kind": "literal",
+                "value": ".",
+                "valueType": "codePoint"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Let parts be the result of strictly splitting input on U+002E (.)"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.empty-part",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The last item of parts is the empty string.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isEmpty",
+          "left": {
+            "kind": "ref",
+            "path": "parts.last"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-empty-part validation error.",
+          "error": "IPv4-empty-part"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If the last item in parts is the empty string, then"
+        },
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "IPv4-empty-part validation error"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.drop-trailing-empty",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The last item of parts is empty and parts has more than one item.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isEmpty",
+              "left": {
+                "kind": "ref",
+                "path": "parts.last"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "gt",
+              "left": {
+                "kind": "math",
+                "op": "length",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "parts"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Remove the last (empty) item from parts.",
+          "target": "parts"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If parts's size is greater than 1, then remove the last item from parts"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.too-few-parts",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "parts has fewer than 4 items.",
+        "expression": {
+          "kind": "comparison",
+          "op": "lt",
+          "left": {
+            "kind": "math",
+            "op": "length",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "parts"
+              }
+            ]
+          },
+          "right": {
+            "kind": "literal",
+            "value": 4,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-too-few-parts validation error.",
+          "error": "IPv4-too-few-parts"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If parts's size is less than 4, IPv4-too-few-parts validation error"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.too-many-parts",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "parts has more than 4 items.",
+        "expression": {
+          "kind": "comparison",
+          "op": "gt",
+          "left": {
+            "kind": "math",
+            "op": "length",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "parts"
+              }
+            ]
+          },
+          "right": {
+            "kind": "literal",
+            "value": 4,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-too-many-parts validation error.",
+          "error": "IPv4-too-many-parts"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If parts's size is greater than 4, IPv4-too-many-parts validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.numbers-init",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "numbers starts as an empty list.",
+          "target": "numbers",
+          "value": {
+            "kind": "literal",
+            "value": [],
+            "valueType": "list"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Let numbers be an empty list"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.part.parse",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "For each part in order, parse it with the IPv4 number parser.",
+          "target": "result",
+          "value": {
+            "kind": "call",
+            "function": "IPv4 number parse",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "part"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "For each part of parts"
+        },
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Let result be the result of parsing part"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.part.non-numeric",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The IPv4 number parser failed on a part.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "result"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-non-numeric-part validation error.",
+          "error": "IPv4-non-numeric-part"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If result is failure, IPv4-non-numeric-part validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.part.non-decimal",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The part used a non-decimal form (0x or leading 0).",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "resultFlag"
+          },
+          "right": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-non-decimal-part validation error.",
+          "error": "IPv4-non-decimal-part"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If result[1] is true, IPv4-non-decimal-part validation error"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.part.append",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append the parsed number to numbers.",
+          "target": "numbers",
+          "value": {
+            "kind": "ref",
+            "path": "resultNumber"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Append result[0] to numbers"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.out-of-range",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "Some item in numbers exceeds 255.",
+        "expression": {
+          "kind": "call",
+          "function": "anyGreaterThan",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "numbers"
+            },
+            {
+              "kind": "literal",
+              "value": 255,
+              "valueType": "integer"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-out-of-range-part validation error.",
+          "error": "IPv4-out-of-range-part"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If any item in numbers is greater than 255, IPv4-out-of-range-part validation error"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.non-last-too-large",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "Any item other than the last exceeds 255.",
+        "expression": {
+          "kind": "call",
+          "function": "anyButLastGreaterThan",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "numbers"
+            },
+            {
+              "kind": "literal",
+              "value": 255,
+              "valueType": "integer"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If any but the last item in numbers is greater than 255, then return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.last-too-large",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The last number is at least 256^(5 - size of numbers).",
+        "expression": {
+          "kind": "comparison",
+          "op": "gte",
+          "left": {
+            "kind": "ref",
+            "path": "numbers.last"
+          },
+          "right": {
+            "kind": "math",
+            "op": "power",
+            "args": [
+              {
+                "kind": "literal",
+                "value": 256,
+                "valueType": "integer"
+              },
+              {
+                "kind": "math",
+                "op": "subtract",
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": 5,
+                    "valueType": "integer"
+                  },
+                  {
+                    "kind": "math",
+                    "op": "length",
+                    "args": [
+                      {
+                        "kind": "ref",
+                        "path": "numbers"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "If the last item in numbers is greater than or equal to 256(5 − numbers's size), then return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.accumulate.init",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "ipv4 starts as the last number, which is removed from numbers; counter starts at 0.",
+          "target": "ipv4",
+          "value": {
+            "kind": "ref",
+            "path": "numbers.last"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Let ipv4 be the last item in numbers"
+        },
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Remove the last item from numbers"
+        },
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Let counter be 0"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.accumulate.loop",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "For each remaining number n in order, add n x 256^(3 - counter) to ipv4 and increment counter.",
+          "target": "ipv4",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "ipv4"
+              },
+              {
+                "kind": "math",
+                "op": "multiply",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "n"
+                  },
+                  {
+                    "kind": "math",
+                    "op": "power",
+                    "args": [
+                      {
+                        "kind": "literal",
+                        "value": 256,
+                        "valueType": "integer"
+                      },
+                      {
+                        "kind": "math",
+                        "op": "subtract",
+                        "args": [
+                          {
+                            "kind": "literal",
+                            "value": 3,
+                            "valueType": "integer"
+                          },
+                          {
+                            "kind": "ref",
+                            "path": "counter"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "For each n of numbers"
+        },
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Increment ipv4 by n × 256(3 − counter)"
+        },
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Increment counter by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-parser.return",
+      "subject": "concept-ipv4-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return ipv4 as the IPv4 address.",
+          "value": {
+            "kind": "ref",
+            "path": "ipv4"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv4-parser",
+          "quote": "Return ipv4"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-number.empty",
+      "subject": "ipv4-number-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input is empty.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isEmpty",
+          "left": {
+            "kind": "ref",
+            "path": "input"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "If input is the empty string, then return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-number.init",
+      "subject": "ipv4-number-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "validationError starts false and radix R starts at 10.",
+          "target": "R",
+          "value": {
+            "kind": "literal",
+            "value": 10,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Let validationError be false"
+        },
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Let R be 10"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-number.hex",
+      "subject": "ipv4-number-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input has at least two code points and begins with 0x or 0X.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "gte",
+              "left": {
+                "kind": "math",
+                "op": "length",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "input"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "literal",
+                "value": 2,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "in",
+              "left": {
+                "kind": "call",
+                "function": "firstTwoCodePoints",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "input"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "literal",
+                "value": [
+                  "0X",
+                  "0x"
+                ],
+                "valueType": "list"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Flag validationError, strip the 0x/0X prefix, and use radix 16.",
+          "target": "R",
+          "value": {
+            "kind": "literal",
+            "value": 16,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "If input contains at least two code points and the first two code points are either \"0X\" or \"0x\", then"
+        },
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Set validationError to true"
+        },
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Remove the first two code points from input"
+        },
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Set R to 16"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-number.octal",
+      "subject": "ipv4-number-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input is not 0x-prefixed, has at least two code points, and starts with 0.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "gte",
+              "left": {
+                "kind": "math",
+                "op": "length",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "input"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "literal",
+                "value": 2,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "call",
+                "function": "firstCodePoint",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "input"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "literal",
+                "value": "0",
+                "valueType": "codePoint"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Flag validationError, strip the leading 0, and use radix 8.",
+          "target": "R",
+          "value": {
+            "kind": "literal",
+            "value": 8,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Otherwise, if input contains at least two code points and the first code point is U+0030 (0), then"
+        },
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Set validationError to true"
+        },
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Remove the first code point from input"
+        },
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Set R to 8"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-number.prefix-only",
+      "subject": "ipv4-number-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input is empty after removing any prefix.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isEmpty",
+          "left": {
+            "kind": "ref",
+            "path": "input"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return the number 0 with validationError true.",
+          "value": {
+            "kind": "literal",
+            "value": [
+              0,
+              true
+            ],
+            "valueType": "list"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "If input is the empty string, then return (0, true)"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-number.bad-digit",
+      "subject": "ipv4-number-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input contains a code point that is not a digit in radix R.",
+        "expression": {
+          "kind": "call",
+          "function": "containsNonRadixDigit",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "input"
+            },
+            {
+              "kind": "ref",
+              "path": "R"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "If input contains a code point that is not a radix-R digit, then return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-number.value",
+      "subject": "ipv4-number-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "output is the integer value of input read in radix R.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "parseInteger",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "input"
+              },
+              {
+                "kind": "ref",
+                "path": "R"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Let output be the mathematical integer value that is represented by input in radix-R notation, using ASCII hex digits for digits with values 0 through 15"
+        }
+      ]
+    },
+    {
+      "id": "ipv4-number.return",
+      "subject": "ipv4-number-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return the pair (output, validationError).",
+          "value": {
+            "kind": "call",
+            "function": "tuple",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "output"
+              },
+              {
+                "kind": "ref",
+                "path": "validationError"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "ipv4-number-parser",
+          "quote": "Return (output, validationError)"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.init",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "address has eight zero pieces; pieceIndex is 0; compress is null; pointer is at the start of input (c is the code point at pointer).",
+          "target": "address"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let address be a new IPv6 address whose pieces are all 0"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let pieceIndex be 0"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let compress be null"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let pointer be a pointer for input"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.leading-colon.invalid-compression",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is ':' at the start and the remaining input does not start with ':'.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "comparison",
+                  "op": "startsWith",
+                  "left": {
+                    "kind": "ref",
+                    "path": "remaining"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": ":",
+                    "valueType": "codePoint"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv6-invalid-compression validation error.",
+          "error": "IPv6-invalid-compression"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If c is U+003A (:), then"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If remaining does not start with U+003A (:), IPv6-invalid-compression validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.leading-colon.compress",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "Input starts with '::'.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "startsWith",
+              "left": {
+                "kind": "ref",
+                "path": "remaining"
+              },
+              "right": {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Skip both colons; pieceIndex becomes 1 and compress is set to it.",
+          "target": "compress",
+          "value": {
+            "kind": "literal",
+            "value": 1,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Increase pointer by 2"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Increase pieceIndex by 1 and then set compress to pieceIndex"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.loop",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is not EOF.",
+        "expression": {
+          "kind": "logical",
+          "op": "not",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "EOF",
+                "valueType": "codePoint"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Repeat the piece-reading steps until c is the EOF code point."
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "While c is not the EOF code point"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.loop.too-many-pieces",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "pieceIndex is 8 while input remains.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "pieceIndex"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 8,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv6-too-many-pieces validation error.",
+          "error": "IPv6-too-many-pieces"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If pieceIndex is 8, IPv6-too-many-pieces validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.loop.multiple-compression",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is ':' and compress is already set.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "compress"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv6-multiple-compression validation error.",
+          "error": "IPv6-multiple-compression"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If c is U+003A (:), then"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If compress is non-null, IPv6-multiple-compression validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.loop.compress",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is ':' and compress is null.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "isNull",
+              "left": {
+                "kind": "ref",
+                "path": "compress"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Advance past the colon, increment pieceIndex, record it as compress, and continue the loop.",
+          "target": "compress",
+          "value": {
+            "kind": "ref",
+            "path": "pieceIndex"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Increase pointer and pieceIndex by 1, set compress to pieceIndex, and then continue"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.hex-piece",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "Fewer than four hex digits read so far and c is an ASCII hex digit.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "lt",
+              "left": {
+                "kind": "ref",
+                "path": "length"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 4,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "isASCIIHexDigit",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "c"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Read up to four hex digits into value, tracking length.",
+          "target": "value",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "math",
+                "op": "multiply",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "value"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": 16,
+                    "valueType": "integer"
+                  }
+                ]
+              },
+              {
+                "kind": "call",
+                "function": "hexValue",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "c"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let value and length be 0"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "While length is less than 4 and c is an ASCII hex digit, set value to value × 0x10 + c interpreted as a hexadecimal number, and increase pointer and length by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.length-zero",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is '.' after reading zero hex digits.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": ".",
+                "valueType": "codePoint"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "length"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-in-IPv6-invalid-code-point validation error.",
+          "error": "IPv4-in-IPv6-invalid-code-point"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If c is U+002E (.), then"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If length is 0, IPv4-in-IPv6-invalid-code-point validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.rewind",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is '.' (embedded IPv4 address).",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "c"
+          },
+          "right": {
+            "kind": "literal",
+            "value": ".",
+            "valueType": "codePoint"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Move pointer back to the start of the piece so it is re-read as decimal IPv4 digits.",
+          "target": "pointer",
+          "value": {
+            "kind": "math",
+            "op": "subtract",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "pointer"
+              },
+              {
+                "kind": "ref",
+                "path": "length"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Decrease pointer by length"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.too-many-pieces",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "Embedded IPv4 begins with pieceIndex above 6.",
+        "expression": {
+          "kind": "comparison",
+          "op": "gt",
+          "left": {
+            "kind": "ref",
+            "path": "pieceIndex"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 6,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-in-IPv6-too-many-pieces validation error.",
+          "error": "IPv4-in-IPv6-too-many-pieces"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If pieceIndex is greater than 6, IPv4-in-IPv6-too-many-pieces validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.numbers-seen",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "numbersSeen starts at 0.",
+          "target": "numbersSeen",
+          "value": {
+            "kind": "literal",
+            "value": 0,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let numbersSeen be 0"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.loop",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is not EOF within the embedded IPv4 loop.",
+        "expression": {
+          "kind": "logical",
+          "op": "not",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "EOF",
+                "valueType": "codePoint"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Read IPv4 decimal parts until EOF, each starting with ipv4Piece null.",
+          "target": "ipv4Piece",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "While c is not the EOF code point"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let ipv4Piece be null"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.separator",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "numbersSeen > 0 and c is '.' and numbersSeen < 4.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "gt",
+              "left": {
+                "kind": "ref",
+                "path": "numbersSeen"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": ".",
+                "valueType": "codePoint"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "lt",
+              "left": {
+                "kind": "ref",
+                "path": "numbersSeen"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 4,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Skip the '.' separator.",
+          "target": "pointer",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "pointer"
+              },
+              {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If numbersSeen is greater than 0, then"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If c is a U+002E (.) and numbersSeen is less than 4, then increase pointer by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.bad-separator",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "numbersSeen > 0 and c is not '.' or numbersSeen is 4 or more.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "gt",
+              "left": {
+                "kind": "ref",
+                "path": "numbersSeen"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "logical",
+                  "op": "and",
+                  "args": [
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "c"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": ".",
+                        "valueType": "codePoint"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "op": "lt",
+                      "left": {
+                        "kind": "ref",
+                        "path": "numbersSeen"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": 4,
+                        "valueType": "integer"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-in-IPv6-invalid-code-point validation error.",
+          "error": "IPv4-in-IPv6-invalid-code-point"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Otherwise, IPv4-in-IPv6-invalid-code-point validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.not-digit",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is not an ASCII digit where an IPv4 part must start.",
+        "expression": {
+          "kind": "logical",
+          "op": "not",
+          "args": [
+            {
+              "kind": "call",
+              "function": "isASCIIDigit",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "c"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-in-IPv6-invalid-code-point validation error.",
+          "error": "IPv4-in-IPv6-invalid-code-point"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If c is not an ASCII digit, IPv4-in-IPv6-invalid-code-point validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.digit-loop",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "c is an ASCII digit.",
+        "expression": {
+          "kind": "call",
+          "function": "isASCIIDigit",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "c"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Read decimal digits one at a time; number is the digit's value.",
+          "target": "number",
+          "value": {
+            "kind": "call",
+            "function": "decimalValue",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "c"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "While c is an ASCII digit"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let number be c interpreted as decimal number"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.first-digit",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "ipv4Piece is null.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isNull",
+          "left": {
+            "kind": "ref",
+            "path": "ipv4Piece"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "ipv4Piece becomes the first digit.",
+          "target": "ipv4Piece",
+          "value": {
+            "kind": "ref",
+            "path": "number"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If ipv4Piece is null, then set ipv4Piece to number"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.leading-zero",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "ipv4Piece is already 0 and another digit follows (leading zero).",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "ipv4Piece"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "ipv4Piece"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-in-IPv6-invalid-code-point validation error.",
+          "error": "IPv4-in-IPv6-invalid-code-point"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Otherwise, if ipv4Piece is 0, IPv4-in-IPv6-invalid-code-point validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.next-digit",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "ipv4Piece is non-null and non-zero.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "ipv4Piece"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "ref",
+                "path": "ipv4Piece"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Append the digit in decimal.",
+          "target": "ipv4Piece",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "math",
+                "op": "multiply",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "ipv4Piece"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": 10,
+                    "valueType": "integer"
+                  }
+                ]
+              },
+              {
+                "kind": "ref",
+                "path": "number"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Otherwise, set ipv4Piece to ipv4Piece × 10 + number"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.out-of-range",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "ipv4Piece exceeds 255.",
+        "expression": {
+          "kind": "comparison",
+          "op": "gt",
+          "left": {
+            "kind": "ref",
+            "path": "ipv4Piece"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 255,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-in-IPv6-out-of-range-part validation error.",
+          "error": "IPv4-in-IPv6-out-of-range-part"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If ipv4Piece is greater than 255, IPv4-in-IPv6-out-of-range-part validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.advance",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "A decimal digit was consumed."
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Advance to the next code point after each digit.",
+          "target": "pointer",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "pointer"
+              },
+              {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Increase pointer by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.store",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Pack the IPv4 byte into the current 16-bit piece.",
+          "target": "address[pieceIndex]",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "math",
+                "op": "multiply",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "address.pieceIndex"
+                  },
+                  {
+                    "kind": "literal",
+                    "value": 256,
+                    "valueType": "integer"
+                  }
+                ]
+              },
+              {
+                "kind": "ref",
+                "path": "ipv4Piece"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Set address[pieceIndex] to address[pieceIndex] × 0x100 + ipv4Piece"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.count",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Count the IPv4 part.",
+          "target": "numbersSeen",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "numbersSeen"
+              },
+              {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Increase numbersSeen by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.next-piece",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "numbersSeen is 2 or 4.",
+        "expression": {
+          "kind": "comparison",
+          "op": "in",
+          "left": {
+            "kind": "ref",
+            "path": "numbersSeen"
+          },
+          "right": {
+            "kind": "literal",
+            "value": [
+              2,
+              4
+            ],
+            "valueType": "list"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Move to the next IPv6 piece after every two IPv4 parts.",
+          "target": "pieceIndex",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "pieceIndex"
+              },
+              {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If numbersSeen is 2 or 4, then increase pieceIndex by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.too-few-parts",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The IPv4 part loop ended with numbersSeen other than 4.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "numbersSeen"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 4,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv4-in-IPv6-too-few-parts validation error.",
+          "error": "IPv4-in-IPv6-too-few-parts"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If numbersSeen is not 4, IPv4-in-IPv6-too-few-parts validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.ipv4.break",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The embedded IPv4 address was fully read."
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Leave the main loop after the embedded IPv4 address."
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Break"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.colon-after-piece",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "No '.' followed the hex digits and c is ':'.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "comparison",
+                  "op": "eq",
+                  "left": {
+                    "kind": "ref",
+                    "path": "c"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": ".",
+                    "valueType": "codePoint"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "c"
+              },
+              "right": {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Skip the single ':' following the piece.",
+          "target": "pointer",
+          "value": {
+            "kind": "math",
+            "op": "add",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "pointer"
+              },
+              {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Otherwise, if c is U+003A (:)"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Increase pointer by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.colon-then-eof",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "A ':' was consumed and the input ended (trailing single colon).",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "c"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "EOF",
+            "valueType": "codePoint"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv6-invalid-code-point validation error.",
+          "error": "IPv6-invalid-code-point"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If c is the EOF code point, IPv6-invalid-code-point validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.bad-code-point",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "After a piece, c is neither '.', ':' nor EOF.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "comparison",
+                  "op": "eq",
+                  "left": {
+                    "kind": "ref",
+                    "path": "c"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": ".",
+                    "valueType": "codePoint"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "comparison",
+                  "op": "eq",
+                  "left": {
+                    "kind": "ref",
+                    "path": "c"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": ":",
+                    "valueType": "codePoint"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "comparison",
+                  "op": "eq",
+                  "left": {
+                    "kind": "ref",
+                    "path": "c"
+                  },
+                  "right": {
+                    "kind": "literal",
+                    "value": "EOF",
+                    "valueType": "codePoint"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv6-invalid-code-point validation error.",
+          "error": "IPv6-invalid-code-point"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Otherwise, if c is not the EOF code point, IPv6-invalid-code-point validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.leading-zero",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The piece has more than one digit and its value is below 16^(length-1) (a leading zero).",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "gt",
+              "left": {
+                "kind": "ref",
+                "path": "length"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "lt",
+              "left": {
+                "kind": "ref",
+                "path": "value"
+              },
+              "right": {
+                "kind": "math",
+                "op": "power",
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": 16,
+                    "valueType": "integer"
+                  },
+                  {
+                    "kind": "math",
+                    "op": "subtract",
+                    "args": [
+                      {
+                        "kind": "ref",
+                        "path": "length"
+                      },
+                      {
+                        "kind": "literal",
+                        "value": 1,
+                        "valueType": "integer"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv6-piece-leading-zero validation error.",
+          "error": "IPv6-piece-leading-zero"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If length is greater than 1 and value is less than 0x10length − 1, IPv6-piece-leading-zero validation error"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.store-piece",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Store the piece and advance pieceIndex.",
+          "target": "address[pieceIndex]",
+          "value": {
+            "kind": "ref",
+            "path": "value"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Set address[pieceIndex] to value"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Increase pieceIndex by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.compress.swap",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "A '::' compression was seen.",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "compress"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Shift the pieces after the compression point to the end of the address, filling the gap with zeros.",
+          "target": "address"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "If compress is non-null, then"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Let swaps be pieceIndex − compress"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Set pieceIndex to 7"
+        },
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "While pieceIndex is not 0 and swaps is greater than 0, swap address[pieceIndex] with address[compress + swaps − 1], and then decrease both pieceIndex and swaps by 1"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.too-few-pieces",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "No compression was used and pieceIndex is not 8.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isNull",
+              "left": {
+                "kind": "ref",
+                "path": "compress"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "ref",
+                "path": "pieceIndex"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 8,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the IPv6-too-few-pieces validation error.",
+          "error": "IPv6-too-few-pieces"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Otherwise, if compress is null and pieceIndex is not 8, IPv6-too-few-pieces validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "ipv6-parser.return",
+      "subject": "concept-ipv6-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return address.",
+          "value": {
+            "kind": "ref",
+            "path": "address"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-ipv6-parser",
+          "quote": "Return address"
+        }
+      ]
+    },
+    {
+      "id": "opaque-host-parser.forbidden",
+      "subject": "concept-opaque-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input contains a forbidden host code point.",
+        "expression": {
+          "kind": "call",
+          "function": "containsForbiddenHostCodePoint",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "input"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the host-invalid-code-point validation error.",
+          "error": "host-invalid-code-point"
+        },
+        {
+          "kind": "fails",
+          "summary": "Return failure.",
+          "value": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-opaque-host-parser",
+          "quote": "If input contains a forbidden host code point, host-invalid-code-point validation error, return failure"
+        }
+      ]
+    },
+    {
+      "id": "opaque-host-parser.invalid-unit",
+      "subject": "concept-opaque-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "input contains a code point that is neither a URL code point nor '%'.",
+        "expression": {
+          "kind": "call",
+          "function": "containsNonURLCodePointOtherThanPercent",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "input"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the invalid-URL-unit validation error.",
+          "error": "invalid-URL-unit"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-opaque-host-parser",
+          "quote": "If input contains a code point that is not a URL code point and not U+0025 (%), invalid-URL-unit validation error"
+        }
+      ]
+    },
+    {
+      "id": "opaque-host-parser.bad-percent",
+      "subject": "concept-opaque-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "A '%' in input is not followed by two ASCII hex digits.",
+        "expression": {
+          "kind": "call",
+          "function": "containsPercentWithoutTwoHexDigits",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "input"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Report the invalid-URL-unit validation error.",
+          "error": "invalid-URL-unit"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-opaque-host-parser",
+          "quote": "If input contains a U+0025 (%) and the two code points following it are not ASCII hex digits, invalid-URL-unit validation error"
+        }
+      ]
+    },
+    {
+      "id": "opaque-host-parser.return",
+      "subject": "concept-opaque-host-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return input UTF-8 percent-encoded with the C0 control percent-encode set, as an opaque host.",
+          "value": {
+            "kind": "call",
+            "function": "UTF-8 percent-encode",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "input"
+              },
+              {
+                "kind": "literal",
+                "value": "C0 control percent-encode set",
+                "valueType": "string"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-opaque-host-parser",
+          "quote": "Return the result of running UTF-8 percent-encode on input using the C0 control percent-encode set"
+        }
+      ]
+    }
+  ]
+}

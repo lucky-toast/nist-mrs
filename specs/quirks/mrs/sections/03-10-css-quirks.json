@@ -1,0 +1,265 @@
+{
+  "section": "the-tables-inherit-color-from-body-quirk",
+  "concepts": [
+    {
+      "id": "the-tables-inherit-color-from-body-quirk",
+      "name": "tables inherit color from body quirk",
+      "kind": "behavior",
+      "anchor": "the-tables-inherit-color-from-body-quirk",
+      "description": "Tables take their default text color from the body element instead of the initial color."
+    },
+    {
+      "id": "the-tables-inherit-color-from-body-quirk-quirk-inherit",
+      "name": "quirk-inherit",
+      "kind": "term",
+      "anchor": "the-tables-inherit-color-from-body-quirk",
+      "description": "A special initial value of the color property that has no keyword mapping to it."
+    },
+    {
+      "id": "the-tables-inherit-color-from-body-quirk-computed-color",
+      "name": "computed value of color",
+      "kind": "algorithm",
+      "anchor": "the-tables-inherit-color-from-body-quirk",
+      "description": "Computes the color property, resolving quirk-inherit on table elements from the body element.",
+      "inputs": [
+        {
+          "name": "element",
+          "type": "element"
+        }
+      ],
+      "output": "A computed color"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "tables-inherit-color.initial-value",
+      "subject": "the-tables-inherit-color-from-body-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "document.mode"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "quirks",
+            "valueType": "state"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The initial value of color is quirk-inherit.",
+          "target": "color.initialValue",
+          "value": {
+            "kind": "literal",
+            "value": "quirk-inherit",
+            "valueType": "state"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode, the initial value of the color property must be quirk-inherit, a special value that has no keyword mapping to it",
+          "anchor": "the-tables-inherit-color-from-body-quirk"
+        }
+      ]
+    },
+    {
+      "id": "tables-inherit-color.use-algorithm",
+      "subject": "the-tables-inherit-color-from-body-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "document.mode"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "quirks",
+            "valueType": "state"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The computed value of color is calculated with the algorithm below."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The computed value of the color property of an element element must be calculated using the following algorithm",
+          "anchor": "the-tables-inherit-color-from-body-quirk"
+        }
+      ]
+    },
+    {
+      "id": "tables-inherit-color.step-1-not-quirk-inherit",
+      "subject": "the-tables-inherit-color-from-body-quirk-computed-color",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "element's specified color is not quirk-inherit.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "element.specifiedColor"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "quirk-inherit",
+            "valueType": "state"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "transitions",
+          "summary": "Skip to the last step.",
+          "target": "last step"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If the specified value of the color property of element is not quirk-inherit, jump to the last step",
+          "anchor": "the-tables-inherit-color-from-body-quirk"
+        }
+      ]
+    },
+    {
+      "id": "tables-inherit-color.step-2-not-table",
+      "subject": "the-tables-inherit-color-from-body-quirk-computed-color",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "element is not a table element.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "element.localName"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "table",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "transitions",
+          "summary": "Skip to the last step.",
+          "target": "last step"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If element is not a table element, jump to the last step",
+          "anchor": "the-tables-inherit-color-from-body-quirk"
+        }
+      ]
+    },
+    {
+      "id": "tables-inherit-color.step-3-no-body",
+      "subject": "the-tables-inherit-color-from-body-quirk-computed-color",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The document's body element is null.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isNull",
+          "left": {
+            "kind": "ref",
+            "path": "document.bodyElement"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "transitions",
+          "summary": "Skip to the last step.",
+          "target": "last step"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If the document's body element is null, jump to the last step",
+          "anchor": "the-tables-inherit-color-from-body-quirk"
+        }
+      ]
+    },
+    {
+      "id": "tables-inherit-color.step-4-from-body",
+      "subject": "the-tables-inherit-color-from-body-quirk-computed-color",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The used color of the document's body element, ending the algorithm.",
+          "value": {
+            "kind": "ref",
+            "path": "document.bodyElement.usedColor"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return the used value of the color property of the document's body element. Abort these steps",
+          "anchor": "the-tables-inherit-color-from-body-quirk"
+        }
+      ]
+    },
+    {
+      "id": "tables-inherit-color.step-5-fallback",
+      "subject": "the-tables-inherit-color-from-body-quirk-computed-color",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "A quirk-inherit specified color is replaced by the CSS initial value of color.",
+          "target": "element.specifiedColor"
+        },
+        {
+          "kind": "returns",
+          "summary": "The computed color as CSS specifies.",
+          "value": {
+            "kind": "ref",
+            "path": "element.computedColor"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If the specified value of the color property of element is quirk-inherit, let the specified value of the color property of element be the initial value of the color property according to the CSS specification. Return the computed value of the color property of element as specified in the CSS specification",
+          "anchor": "the-tables-inherit-color-from-body-quirk"
+        }
+      ]
+    }
+  ]
+}

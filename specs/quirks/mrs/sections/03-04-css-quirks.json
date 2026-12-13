@@ -1,0 +1,255 @@
+{
+  "section": "the-html-element-fills-the-viewport-quirk",
+  "concepts": [
+    {
+      "id": "the-html-element-fills-the-viewport-quirk",
+      "name": "html element fills the viewport quirk",
+      "kind": "behavior",
+      "anchor": "the-html-element-fills-the-viewport-quirk",
+      "description": "In quirks mode an auto-height html element stretches to fill the viewport."
+    },
+    {
+      "id": "the-html-element-fills-the-viewport-quirk-size",
+      "name": "element border box size in the block flow direction",
+      "kind": "algorithm",
+      "anchor": "the-html-element-fills-the-viewport-quirk",
+      "description": "Computes the block-axis border box size of the element element so that it fills its container.",
+      "inputs": [
+        {
+          "name": "element",
+          "type": "element"
+        }
+      ],
+      "output": "A length"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "html-element-fills-the-viewport-quirk.use-algorithm",
+      "subject": "the-html-element-fills-the-viewport-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode; the document element is an html element; and its block-axis size (width in vertical writing mode, height in horizontal) is auto.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "quirks",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "element.localName"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "html",
+                "valueType": "string"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "or",
+              "args": [
+                {
+                  "kind": "logical",
+                  "op": "and",
+                  "args": [
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "element.width"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "auto",
+                        "valueType": "state"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "element.writingMode"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "vertical",
+                        "valueType": "state"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "logical",
+                  "op": "and",
+                  "args": [
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "element.height"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "auto",
+                        "valueType": "state"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "element.writingMode"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "horizontal",
+                        "valueType": "state"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The element element's border box size in the block flow direction is set by the algorithm below."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "...then element must have its border box size in the block flow direction set using the following algorithm",
+          "anchor": "the-html-element-fills-the-viewport-quirk"
+        }
+      ]
+    },
+    {
+      "id": "html-element-fills-the-viewport-quirk.step-1-margins",
+      "subject": "the-html-element-fills-the-viewport-quirk-size",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "margins is the sum of the used block-axis margins: left and right in a vertical writing mode, top and bottom otherwise.",
+          "target": "margins",
+          "value": {
+            "kind": "call",
+            "function": "sumOfUsedBlockAxisMargins",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "element"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let margins be sum of the used values of the margin-left and margin-right properties of element if element has a vertical writing mode, otherwise let margins be the sum of the used values of the margin-top and margin-bottom properties of element",
+          "anchor": "the-html-element-fills-the-viewport-quirk"
+        }
+      ]
+    },
+    {
+      "id": "html-element-fills-the-viewport-quirk.step-2-size",
+      "subject": "the-html-element-fills-the-viewport-quirk-size",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "size is the initial containing block's size in the block flow direction minus margins.",
+          "target": "size",
+          "value": {
+            "kind": "math",
+            "op": "subtract",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "initialContainingBlock.blockSize"
+              },
+              {
+                "kind": "ref",
+                "path": "margins"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let size be the size of the initial containing block in the block flow direction minus margins",
+          "anchor": "the-html-element-fills-the-viewport-quirk"
+        }
+      ]
+    },
+    {
+      "id": "html-element-fills-the-viewport-quirk.step-3-result",
+      "subject": "the-html-element-fills-the-viewport-quirk-size",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The larger of size and the element's normal border box size per CSS.",
+          "value": {
+            "kind": "call",
+            "function": "max",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "size"
+              },
+              {
+                "kind": "call",
+                "function": "normalBorderBoxSize",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "element"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return the bigger value of size and the normal border box size the element would have according to the CSS specification",
+          "anchor": "the-html-element-fills-the-viewport-quirk"
+        }
+      ]
+    }
+  ]
+}

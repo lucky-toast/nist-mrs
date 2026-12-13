@@ -1,0 +1,418 @@
+{
+  "section": "origin",
+  "concepts": [
+    {
+      "id": "concept-url-origin",
+      "name": "origin of a URL",
+      "kind": "algorithm",
+      "anchor": "concept-url-origin",
+      "description": "Computes the origin of a URL, switching on its scheme.",
+      "inputs": [
+        {
+          "name": "url",
+          "type": "URL"
+        }
+      ],
+      "output": "An origin (tuple origin or opaque origin)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "origin.blob.entry",
+      "subject": "concept-url-origin",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "scheme is blob and blob URL entry is non-null",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "url.scheme"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "blob",
+                "valueType": "string"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "url.blobUrlEntry"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The origin of the blob URL entry's environment.",
+          "value": {
+            "kind": "ref",
+            "path": "url.blobUrlEntry.environment.origin"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's blob URL entry is non-null, then return url's blob URL entry's environment's origin",
+          "anchor": "concept-url-origin",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "origin.blob.parse-path",
+      "subject": "concept-url-origin",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "scheme is blob",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "url.scheme"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "blob",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "pathURL is the result of parsing the URL path serialization of url.",
+          "target": "pathURL",
+          "value": {
+            "kind": "call",
+            "function": "urlParser",
+            "args": [
+              {
+                "kind": "call",
+                "function": "urlPathSerializer",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "url"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let pathURL be the result of parsing the result of URL path serializing url",
+          "anchor": "concept-url-origin",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "origin.blob.failure",
+      "subject": "concept-url-origin",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "pathURL is failure",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "pathURL"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "A new opaque origin.",
+          "value": {
+            "kind": "call",
+            "function": "newOpaqueOrigin",
+            "args": []
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If pathURL is failure, then return a new opaque origin",
+          "anchor": "concept-url-origin",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "origin.blob.path-scheme",
+      "subject": "concept-url-origin",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "pathURL's scheme is http, https or file",
+        "expression": {
+          "kind": "comparison",
+          "op": "in",
+          "left": {
+            "kind": "ref",
+            "path": "pathURL.scheme"
+          },
+          "right": {
+            "kind": "literal",
+            "value": [
+              "http",
+              "https",
+              "file"
+            ],
+            "valueType": "list"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "pathURL's origin.",
+          "value": {
+            "kind": "call",
+            "function": "origin",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "pathURL"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If pathURL's scheme is \"http\", \"https\", or \"file\", then return pathURL's origin",
+          "anchor": "concept-url-origin",
+          "step": "4"
+        }
+      ]
+    },
+    {
+      "id": "origin.blob.otherwise",
+      "subject": "concept-url-origin",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "scheme is blob and no earlier step returned",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "url.scheme"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "blob",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "A new opaque origin.",
+          "value": {
+            "kind": "call",
+            "function": "newOpaqueOrigin",
+            "args": []
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return a new opaque origin",
+          "anchor": "concept-url-origin",
+          "step": "5"
+        }
+      ]
+    },
+    {
+      "id": "origin.tuple",
+      "subject": "concept-url-origin",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "scheme is ftp, http, https, ws or wss",
+        "expression": {
+          "kind": "comparison",
+          "op": "in",
+          "left": {
+            "kind": "ref",
+            "path": "url.scheme"
+          },
+          "right": {
+            "kind": "literal",
+            "value": [
+              "ftp",
+              "http",
+              "https",
+              "ws",
+              "wss"
+            ],
+            "valueType": "list"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The tuple origin (scheme, host, port, null domain).",
+          "value": {
+            "kind": "call",
+            "function": "tupleOrigin",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "url.scheme"
+              },
+              {
+                "kind": "ref",
+                "path": "url.host"
+              },
+              {
+                "kind": "ref",
+                "path": "url.port"
+              },
+              {
+                "kind": "literal",
+                "value": null,
+                "valueType": "null"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return the tuple origin (url's scheme, url's host, url's port, null)",
+          "anchor": "concept-url-origin"
+        }
+      ]
+    },
+    {
+      "id": "origin.file",
+      "subject": "concept-url-origin",
+      "conformanceClass": "implementation",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "scheme is file",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "url.scheme"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "file",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Left to the implementation; when in doubt a new opaque origin.",
+          "value": {
+            "kind": "call",
+            "function": "newOpaqueOrigin",
+            "args": []
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "When in doubt, return a new opaque origin",
+          "anchor": "concept-url-origin"
+        }
+      ]
+    },
+    {
+      "id": "origin.other",
+      "subject": "concept-url-origin",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "scheme is none of the above",
+        "expression": {
+          "kind": "logical",
+          "op": "not",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "in",
+              "left": {
+                "kind": "ref",
+                "path": "url.scheme"
+              },
+              "right": {
+                "kind": "literal",
+                "value": [
+                  "blob",
+                  "ftp",
+                  "http",
+                  "https",
+                  "ws",
+                  "wss",
+                  "file"
+                ],
+                "valueType": "list"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "A new opaque origin.",
+          "value": {
+            "kind": "call",
+            "function": "newOpaqueOrigin",
+            "args": []
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return a new opaque origin",
+          "anchor": "concept-url-origin"
+        }
+      ]
+    }
+  ]
+}

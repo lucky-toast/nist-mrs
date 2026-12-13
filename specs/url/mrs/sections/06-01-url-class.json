@@ -1,0 +1,2343 @@
+{
+  "section": "url-class",
+  "concepts": [
+    {
+      "id": "url",
+      "name": "URL",
+      "kind": "interface",
+      "anchor": "url",
+      "description": "The URL interface, exposed everywhere, whose objects wrap a URL record and a URLSearchParams query object.",
+      "members": [
+        {
+          "name": "URL",
+          "kind": "constructor",
+          "anchor": "dom-url-url"
+        },
+        {
+          "name": "parse",
+          "kind": "static-method",
+          "anchor": "dom-url-parse",
+          "type": "URL?"
+        },
+        {
+          "name": "canParse",
+          "kind": "static-method",
+          "anchor": "dom-url-canparse",
+          "type": "boolean"
+        },
+        {
+          "name": "href",
+          "kind": "stringifier",
+          "anchor": "dom-url-href",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "origin",
+          "kind": "attribute",
+          "anchor": "dom-url-origin",
+          "type": "USVString",
+          "readonly": true
+        },
+        {
+          "name": "protocol",
+          "kind": "attribute",
+          "anchor": "dom-url-protocol",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "username",
+          "kind": "attribute",
+          "anchor": "dom-url-username",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "password",
+          "kind": "attribute",
+          "anchor": "dom-url-password",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "host",
+          "kind": "attribute",
+          "anchor": "dom-url-host",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "hostname",
+          "kind": "attribute",
+          "anchor": "dom-url-hostname",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "port",
+          "kind": "attribute",
+          "anchor": "dom-url-port",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "pathname",
+          "kind": "attribute",
+          "anchor": "dom-url-pathname",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "search",
+          "kind": "attribute",
+          "anchor": "dom-url-search",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "searchParams",
+          "kind": "attribute",
+          "anchor": "dom-url-searchparams",
+          "type": "URLSearchParams",
+          "readonly": true
+        },
+        {
+          "name": "hash",
+          "kind": "attribute",
+          "anchor": "dom-url-hash",
+          "type": "USVString",
+          "readonly": false
+        },
+        {
+          "name": "toJSON",
+          "kind": "method",
+          "anchor": "dom-url-tojson",
+          "type": "USVString"
+        }
+      ],
+      "fields": [
+        {
+          "name": "URL",
+          "type": "URL record"
+        },
+        {
+          "name": "query object",
+          "type": "URLSearchParams"
+        }
+      ]
+    },
+    {
+      "id": "webkiturl",
+      "name": "webkitURL",
+      "kind": "term",
+      "anchor": "webkiturl",
+      "description": "Legacy window alias of the URL interface."
+    },
+    {
+      "id": "api-url-parser",
+      "name": "API URL parser",
+      "kind": "algorithm",
+      "anchor": "api-url-parser",
+      "description": "Parses a URL string against an optional base string, returning a URL record or failure.",
+      "inputs": [
+        {
+          "name": "url",
+          "type": "scalar value string"
+        },
+        {
+          "name": "base",
+          "type": "null or scalar value string",
+          "optional": true
+        }
+      ],
+      "output": "A URL record or failure"
+    },
+    {
+      "id": "url-initialize",
+      "name": "initialize a URL object",
+      "kind": "algorithm",
+      "anchor": "url-initialize",
+      "description": "Binds a URL object to a URL record and creates its query object from the record's query.",
+      "inputs": [
+        {
+          "name": "url",
+          "type": "URL object"
+        },
+        {
+          "name": "urlRecord",
+          "type": "URL"
+        }
+      ],
+      "output": "none"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-api.api-parser.init-base",
+      "section": "url-class",
+      "subject": "api-url-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "parsedBase starts as null.",
+          "target": "parsedBase",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let parsedBase be null",
+          "anchor": "api-url-parser"
+        }
+      ]
+    },
+    {
+      "id": "url-api.api-parser.parse-base",
+      "section": "url-class",
+      "subject": "api-url-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "base is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "base"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "parsedBase is the result of the basic URL parser run on base.",
+          "target": "parsedBase",
+          "value": {
+            "kind": "call",
+            "function": "basic URL parser",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "base"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If base is non-null",
+          "anchor": "api-url-parser"
+        },
+        {
+          "quote": "Set parsedBase to the result of running the basic URL parser on base",
+          "anchor": "api-url-parser"
+        }
+      ]
+    },
+    {
+      "id": "url-api.api-parser.base-failure",
+      "section": "url-class",
+      "subject": "api-url-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "parsedBase is failure",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "parsedBase"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "fails",
+          "summary": "Returns failure."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If parsedBase is failure, then return failure",
+          "anchor": "api-url-parser"
+        }
+      ]
+    },
+    {
+      "id": "url-api.api-parser.return",
+      "section": "url-class",
+      "subject": "api-url-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The result of the basic URL parser on url with parsedBase as base.",
+          "value": {
+            "kind": "call",
+            "function": "basic URL parser",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "url"
+              },
+              {
+                "kind": "ref",
+                "path": "parsedBase"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return the result of running the basic URL parser on url with parsedBase",
+          "anchor": "api-url-parser"
+        }
+      ]
+    },
+    {
+      "id": "url-api.init.query",
+      "section": "url-class",
+      "subject": "url-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "query is urlRecord's query, or the empty string when that is null.",
+          "target": "query"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let query be urlRecord's query, if that is non-null; otherwise the empty string",
+          "anchor": "url-initialize"
+        }
+      ]
+    },
+    {
+      "id": "url-api.init.set-url",
+      "section": "url-class",
+      "subject": "url-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "url's URL is urlRecord.",
+          "target": "url.URL",
+          "value": {
+            "kind": "ref",
+            "path": "urlRecord"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set url's URL to urlRecord",
+          "anchor": "url-initialize"
+        }
+      ]
+    },
+    {
+      "id": "url-api.init.new-query-object",
+      "section": "url-class",
+      "subject": "url-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "url's query object is a new URLSearchParams object.",
+          "target": "url.queryObject"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set url's query object to a new URLSearchParams object",
+          "anchor": "url-initialize"
+        }
+      ]
+    },
+    {
+      "id": "url-api.init.init-query-object",
+      "section": "url-class",
+      "subject": "url-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The query object is initialized with query."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Initialize url's query object with query",
+          "anchor": "url-initialize"
+        }
+      ]
+    },
+    {
+      "id": "url-api.init.link-back",
+      "section": "url-class",
+      "subject": "url-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "The query object's URL object is url.",
+          "target": "url.queryObject.URLObject",
+          "value": {
+            "kind": "ref",
+            "path": "url"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set url's query object's URL object to url",
+          "anchor": "url-initialize"
+        }
+      ]
+    },
+    {
+      "id": "url-api.ctor.parse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "parsedURL is the API URL parser result for url and base (if given).",
+          "target": "parsedURL"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let parsedURL be the result of running the API URL parser on url with base, if given",
+          "anchor": "dom-url-url"
+        }
+      ]
+    },
+    {
+      "id": "url-api.ctor.throw",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "parsedURL is failure",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "parsedURL"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "throws",
+          "summary": "A TypeError is thrown.",
+          "error": "TypeError"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If parsedURL is failure, then throw a TypeError",
+          "anchor": "dom-url-url"
+        }
+      ]
+    },
+    {
+      "id": "url-api.ctor.initialize",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "this is initialized with parsedURL."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Initialize this with parsedURL",
+          "anchor": "dom-url-url"
+        }
+      ]
+    },
+    {
+      "id": "url-api.parse.parse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "parsedURL is the API URL parser result for url and base (if given).",
+          "target": "parsedURL"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let parsedURL be the result of running the API URL parser on url with base, if given",
+          "anchor": "dom-url-parse"
+        }
+      ]
+    },
+    {
+      "id": "url-api.parse.null",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "parsedURL is failure",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "parsedURL"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "null.",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If parsedURL is failure, then return null",
+          "anchor": "dom-url-parse"
+        }
+      ]
+    },
+    {
+      "id": "url-api.parse.new",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "url is a new URL object.",
+          "target": "url"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let url be a new URL object",
+          "anchor": "dom-url-parse"
+        }
+      ]
+    },
+    {
+      "id": "url-api.parse.initialize",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "url is initialized with parsedURL."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Initialize url with parsedURL",
+          "anchor": "dom-url-parse"
+        }
+      ]
+    },
+    {
+      "id": "url-api.parse.return",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The new URL object.",
+          "value": {
+            "kind": "ref",
+            "path": "url"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return url",
+          "anchor": "dom-url-parse"
+        }
+      ]
+    },
+    {
+      "id": "url-api.canparse.parse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "parsedURL is the API URL parser result for url and base (if given).",
+          "target": "parsedURL"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let parsedURL be the result of running the API URL parser on url with base, if given",
+          "anchor": "dom-url-canparse"
+        }
+      ]
+    },
+    {
+      "id": "url-api.canparse.false",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "parsedURL is failure",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "parsedURL"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "false.",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If parsedURL is failure, then return false",
+          "anchor": "dom-url-canparse"
+        }
+      ]
+    },
+    {
+      "id": "url-api.canparse.true",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "parsedURL is not failure",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "parsedURL"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "true.",
+          "value": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return true",
+          "anchor": "dom-url-canparse"
+        }
+      ]
+    },
+    {
+      "id": "url-api.href.get",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The serialization of this's URL; toJSON() returns the same string.",
+          "value": {
+            "kind": "call",
+            "function": "URL serializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "this.URL"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The href getter steps and the toJSON() method steps are to return the serialization of this's URL",
+          "anchor": "dom-url-href"
+        }
+      ]
+    },
+    {
+      "id": "url-api.href.set.parse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "parsedURL is the basic URL parser result on the given value.",
+          "target": "parsedURL"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let parsedURL be the result of running the basic URL parser on the given value",
+          "anchor": "dom-url-href"
+        }
+      ]
+    },
+    {
+      "id": "url-api.href.set.throw",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "parsedURL is failure",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "parsedURL"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "throws",
+          "summary": "A TypeError is thrown.",
+          "error": "TypeError"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If parsedURL is failure, then throw a TypeError",
+          "anchor": "dom-url-href"
+        }
+      ]
+    },
+    {
+      "id": "url-api.href.set.url",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "this's URL is parsedURL.",
+          "target": "this.URL",
+          "value": {
+            "kind": "ref",
+            "path": "parsedURL"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set this's URL to parsedURL",
+          "anchor": "dom-url-href"
+        }
+      ]
+    },
+    {
+      "id": "url-api.href.set.empty-list",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "this's query object's list is emptied.",
+          "target": "this.queryObject.list",
+          "value": {
+            "kind": "literal",
+            "value": [],
+            "valueType": "list"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Empty this's query object's list",
+          "anchor": "dom-url-href"
+        }
+      ]
+    },
+    {
+      "id": "url-api.href.set.query",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "query is this's URL's query.",
+          "target": "query"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let query be this's URL's query",
+          "anchor": "dom-url-href"
+        }
+      ]
+    },
+    {
+      "id": "url-api.href.set.reparse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "query is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "query"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "this's query object's list is the parse of query.",
+          "target": "this.queryObject.list"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If query is non-null, then set this's query object's list to the result of parsing query",
+          "anchor": "dom-url-href"
+        }
+      ]
+    },
+    {
+      "id": "url-api.origin.get",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The serialization of this's URL's origin.",
+          "value": {
+            "kind": "call",
+            "function": "serialize origin",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "this.URL.origin"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The origin getter steps are to return the serialization of this's URL's origin"
+        }
+      ]
+    },
+    {
+      "id": "url-api.protocol.get",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "this's URL's scheme followed by U+003A (:).",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "this.URL.scheme"
+              },
+              {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "string"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The protocol getter steps are to return this's URL's scheme, followed by U+003A (:)"
+        }
+      ]
+    },
+    {
+      "id": "url-api.protocol.set",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The basic URL parser runs on the given value followed by U+003A (:), with this's URL as url and scheme start state as state override."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The protocol setter steps are to basic URL parse the given value, followed by U+003A (:), with this's URL as url and scheme start state as state override"
+        }
+      ]
+    },
+    {
+      "id": "url-api.username.get",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "this's URL's username.",
+          "value": {
+            "kind": "ref",
+            "path": "this.URL.username"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The username getter steps are to return this's URL's username"
+        }
+      ]
+    },
+    {
+      "id": "url-api.username.set.guard",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL cannot have a username/password/port",
+        "expression": {
+          "kind": "call",
+          "function": "cannot have a username/password/port",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "this.URL"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The setter stops without changing anything."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL cannot have a username/password/port, then return"
+        }
+      ]
+    },
+    {
+      "id": "url-api.username.set",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The username is set on this's URL to the given value (the set the username algorithm)."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set the username given this's URL and the given value"
+        }
+      ]
+    },
+    {
+      "id": "url-api.password.get",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "this's URL's password.",
+          "value": {
+            "kind": "ref",
+            "path": "this.URL.password"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The password getter steps are to return this's URL's password"
+        }
+      ]
+    },
+    {
+      "id": "url-api.password.set.guard",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL cannot have a username/password/port",
+        "expression": {
+          "kind": "call",
+          "function": "cannot have a username/password/port",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "this.URL"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The setter stops without changing anything."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL cannot have a username/password/port, then return"
+        }
+      ]
+    },
+    {
+      "id": "url-api.password.set",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The password is set on this's URL to the given value (the set the password algorithm)."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set the password given this's URL and the given value"
+        }
+      ]
+    },
+    {
+      "id": "url-api.host.get.url",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "url is this's URL.",
+          "target": "url"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let url be this's URL",
+          "anchor": "dom-url-host"
+        }
+      ]
+    },
+    {
+      "id": "url-api.host.get.null",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url's host is null",
+        "expression": {
+          "kind": "comparison",
+          "op": "isNull",
+          "left": {
+            "kind": "ref",
+            "path": "url.host"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The empty string.",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's host is null, then return the empty string",
+          "anchor": "dom-url-host"
+        }
+      ]
+    },
+    {
+      "id": "url-api.host.get.no-port",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url's host is non-null and url's port is null",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "url.host"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "isNull",
+              "left": {
+                "kind": "ref",
+                "path": "url.port"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "url's host, serialized.",
+          "value": {
+            "kind": "call",
+            "function": "host serializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "url.host"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's port is null, return url's host, serialized",
+          "anchor": "dom-url-host"
+        }
+      ]
+    },
+    {
+      "id": "url-api.host.get.with-port",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url's host and port are both non-null",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "url.host"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "url.port"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "url's host serialized, then U+003A (:), then url's port serialized.",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "call",
+                "function": "host serializer",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "url.host"
+                  }
+                ]
+              },
+              {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "string"
+              },
+              {
+                "kind": "call",
+                "function": "integer serializer",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "url.port"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return url's host, serialized, followed by U+003A (:) and url's port, serialized",
+          "anchor": "dom-url-host"
+        }
+      ]
+    },
+    {
+      "id": "url-api.host.set.guard",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL has an opaque path",
+        "expression": {
+          "kind": "call",
+          "function": "has an opaque path",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "this.URL"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The setter stops without changing anything."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL has an opaque path, then return"
+        }
+      ]
+    },
+    {
+      "id": "url-api.host.set",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The basic URL parser runs on the given value with this's URL as url and host state as state override."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Basic URL parse the given value with this's URL as url and host state as state override"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hostname.get.null",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL's host is null",
+        "expression": {
+          "kind": "comparison",
+          "op": "isNull",
+          "left": {
+            "kind": "ref",
+            "path": "this.URL.host"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The empty string.",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL's host is null, then return the empty string",
+          "anchor": "dom-url-hostname"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hostname.get.serialized",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL's host is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "this.URL.host"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "this's URL's host, serialized.",
+          "value": {
+            "kind": "call",
+            "function": "host serializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "this.URL.host"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return this's URL's host, serialized",
+          "anchor": "dom-url-hostname"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hostname.set.guard",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL has an opaque path",
+        "expression": {
+          "kind": "call",
+          "function": "has an opaque path",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "this.URL"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The setter stops without changing anything."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL has an opaque path, then return"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hostname.set",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The basic URL parser runs on the given value with this's URL as url and hostname state as state override."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Basic URL parse the given value with this's URL as url and hostname state as state override"
+        }
+      ]
+    },
+    {
+      "id": "url-api.port.get.null",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL's port is null",
+        "expression": {
+          "kind": "comparison",
+          "op": "isNull",
+          "left": {
+            "kind": "ref",
+            "path": "this.URL.port"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The empty string.",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL's port is null, then return the empty string",
+          "anchor": "dom-url-port"
+        }
+      ]
+    },
+    {
+      "id": "url-api.port.get.serialized",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL's port is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "this.URL.port"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "this's URL's port, serialized.",
+          "value": {
+            "kind": "call",
+            "function": "integer serializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "this.URL.port"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return this's URL's port, serialized",
+          "anchor": "dom-url-port"
+        }
+      ]
+    },
+    {
+      "id": "url-api.port.set.guard",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL cannot have a username/password/port",
+        "expression": {
+          "kind": "call",
+          "function": "cannot have a username/password/port",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "this.URL"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The setter stops without changing anything."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL cannot have a username/password/port, then return"
+        }
+      ]
+    },
+    {
+      "id": "url-api.port.set.empty",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "the given value is the empty string",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "value"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "this's URL's port becomes null.",
+          "target": "this.URL.port",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If the given value is the empty string, then set this's URL's port to null"
+        }
+      ]
+    },
+    {
+      "id": "url-api.port.set.parse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "the given value is not the empty string",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "value"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The basic URL parser runs on the given value with this's URL as url and port state as state override."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Otherwise, basic URL parse the given value with this's URL as url and port state as state override"
+        }
+      ]
+    },
+    {
+      "id": "url-api.pathname.get",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The URL path serialization of this's URL.",
+          "value": {
+            "kind": "call",
+            "function": "URL path serializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "this.URL"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The pathname getter steps are to return the result of URL path serializing this's URL"
+        }
+      ]
+    },
+    {
+      "id": "url-api.pathname.set.guard",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL has an opaque path",
+        "expression": {
+          "kind": "call",
+          "function": "has an opaque path",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "this.URL"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The setter stops without changing anything."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL has an opaque path, then return"
+        }
+      ]
+    },
+    {
+      "id": "url-api.pathname.set.empty-path",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "this's URL's path is emptied."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Empty this's URL's path"
+        }
+      ]
+    },
+    {
+      "id": "url-api.pathname.set.parse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The basic URL parser runs on the given value with this's URL as url and path start state as state override."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Basic URL parse the given value with this's URL as url and path start state as state override"
+        }
+      ]
+    },
+    {
+      "id": "url-api.search.get.empty",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL's query is null or empty",
+        "expression": {
+          "kind": "logical",
+          "op": "or",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isNull",
+              "left": {
+                "kind": "ref",
+                "path": "this.URL.query"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "this.URL.query"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "",
+                "valueType": "string"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The empty string.",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL's query is either null or the empty string, then return the empty string",
+          "anchor": "dom-url-search"
+        }
+      ]
+    },
+    {
+      "id": "url-api.search.get.value",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL's query is neither null nor empty",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "this.URL.query"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "ref",
+                "path": "this.URL.query"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "",
+                "valueType": "string"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "U+003F (?) followed by this's URL's query.",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "?",
+                "valueType": "string"
+              },
+              {
+                "kind": "ref",
+                "path": "this.URL.query"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return U+003F (?), followed by this's URL's query",
+          "anchor": "dom-url-search"
+        }
+      ]
+    },
+    {
+      "id": "url-api.search.set.url",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "url is this's URL.",
+          "target": "url"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let url be this's URL"
+        }
+      ]
+    },
+    {
+      "id": "url-api.search.set.empty",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "the given value is the empty string",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "value"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "url's query becomes null.",
+          "target": "url.query",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        },
+        {
+          "kind": "sets",
+          "summary": "this's query object's list is emptied.",
+          "target": "this.queryObject.list",
+          "value": {
+            "kind": "literal",
+            "value": [],
+            "valueType": "list"
+          }
+        },
+        {
+          "kind": "returns",
+          "summary": "The setter stops."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If the given value is the empty string, then set url's query to null, empty this's query object's list, and return"
+        }
+      ]
+    },
+    {
+      "id": "url-api.search.set.input",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "input is the given value with a single leading U+003F (?) removed, if any.",
+          "target": "input"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let input be the given value with a single leading U+003F (?) removed, if any"
+        }
+      ]
+    },
+    {
+      "id": "url-api.search.set.empty-query",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "url's query becomes the empty string.",
+          "target": "url.query",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set url's query to the empty string"
+        }
+      ]
+    },
+    {
+      "id": "url-api.search.set.parse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The basic URL parser runs on input with url as url and query state as state override."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Basic URL parse input with url as url and query state as state override"
+        }
+      ]
+    },
+    {
+      "id": "url-api.search.set.update-list",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "this's query object's list is the parse of url's query.",
+          "target": "this.queryObject.list"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set this's query object's list to the result of parsing url's query"
+        }
+      ]
+    },
+    {
+      "id": "url-api.searchparams.get",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "this's query object.",
+          "value": {
+            "kind": "ref",
+            "path": "this.queryObject"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The searchParams getter steps are to return this's query object"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hash.get.empty",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL's fragment is null or empty",
+        "expression": {
+          "kind": "logical",
+          "op": "or",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isNull",
+              "left": {
+                "kind": "ref",
+                "path": "this.URL.fragment"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "this.URL.fragment"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "",
+                "valueType": "string"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The empty string.",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If this's URL's fragment is either null or the empty string, then return the empty string",
+          "anchor": "dom-url-hash"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hash.get.value",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's URL's fragment is neither null nor empty",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "this.URL.fragment"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "ref",
+                "path": "this.URL.fragment"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "",
+                "valueType": "string"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "U+0023 (#) followed by this's URL's fragment.",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "#",
+                "valueType": "string"
+              },
+              {
+                "kind": "ref",
+                "path": "this.URL.fragment"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return U+0023 (#), followed by this's URL's fragment",
+          "anchor": "dom-url-hash"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hash.set.empty",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "the given value is the empty string",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "value"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "this's URL's fragment becomes null.",
+          "target": "this.URL.fragment",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        },
+        {
+          "kind": "returns",
+          "summary": "The setter stops."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If the given value is the empty string, then set this's URL's fragment to null and return"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hash.set.input",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "input is the given value with a single leading U+0023 (#) removed, if any.",
+          "target": "input"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let input be the given value with a single leading U+0023 (#) removed, if any"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hash.set.empty-fragment",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "this's URL's fragment becomes the empty string.",
+          "target": "this.URL.fragment",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Set this's URL's fragment to the empty string"
+        }
+      ]
+    },
+    {
+      "id": "url-api.hash.set.parse",
+      "section": "url-class",
+      "subject": "url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The basic URL parser runs on input with this's URL as url and fragment state as state override."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Basic URL parse input with this's URL as url and fragment state as state override"
+        }
+      ]
+    }
+  ]
+}

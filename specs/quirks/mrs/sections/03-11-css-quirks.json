@@ -1,0 +1,74 @@
+{
+  "section": "the-table-cell-height-box-sizing-quirk",
+  "concepts": [
+    {
+      "id": "the-table-cell-height-box-sizing-quirk",
+      "name": "table cell height box sizing quirk",
+      "kind": "behavior",
+      "anchor": "the-table-cell-height-box-sizing-quirk",
+      "description": "Table cell heights are measured as border-box sizes."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "table-cell-height-box-sizing.border-box",
+      "subject": "the-table-cell-height-box-sizing-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode and the element's display is table-cell.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "quirks",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "element.display"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "table-cell",
+                "valueType": "state"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "For height, min-height, and max-height only, the element acts as if its used box-sizing were border-box.",
+          "target": "element.boxSizing",
+          "value": {
+            "kind": "literal",
+            "value": "border-box",
+            "valueType": "state"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode, elements that have a computed value of the display property of table-cell must act as they have used value of the box-sizing property of border-box, but only for the purpose of the height, min-height and max-height properties",
+          "anchor": "the-table-cell-height-box-sizing-quirk"
+        }
+      ]
+    }
+  ]
+}

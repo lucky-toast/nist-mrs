@@ -1,0 +1,56 @@
+{
+  "section": "host-equivalence",
+  "concepts": [
+    {
+      "id": "concept-host-equals",
+      "name": "host equals",
+      "kind": "algorithm",
+      "anchor": "concept-host-equals",
+      "description": "Host equivalence: two hosts are equal exactly when they are the same host value.",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "host"
+        },
+        {
+          "name": "B",
+          "type": "host"
+        }
+      ],
+      "output": "boolean"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "host-equals.equal",
+      "subject": "concept-host-equals",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return true if A and B are equal hosts, otherwise false.",
+          "value": {
+            "kind": "comparison",
+            "op": "eq",
+            "left": {
+              "kind": "ref",
+              "path": "A"
+            },
+            "right": {
+              "kind": "ref",
+              "path": "B"
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-host-equals",
+          "quote": "To determine whether A (a host) equals B (a host), return true if A and B are equal; otherwise false"
+        }
+      ]
+    }
+  ]
+}

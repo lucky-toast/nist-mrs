@@ -1,0 +1,318 @@
+{
+  "section": "the-percentage-height-calculation-quirk",
+  "concepts": [
+    {
+      "id": "the-percentage-height-calculation-quirk",
+      "name": "percentage height calculation quirk",
+      "kind": "behavior",
+      "anchor": "the-percentage-height-calculation-quirk",
+      "description": "Percentage heights resolve against the nearest ancestor with a definite height, skipping auto-height ancestors."
+    },
+    {
+      "id": "the-percentage-height-calculation-quirk-containing-block",
+      "name": "containing block for percentage height",
+      "kind": "algorithm",
+      "anchor": "the-percentage-height-calculation-quirk",
+      "description": "Walks up the containing-block chain to find the block that a percentage height resolves against.",
+      "inputs": [
+        {
+          "name": "element",
+          "type": "element"
+        }
+      ],
+      "output": "A containing block, an element, or a UA-defined value"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "percentage-height.use-algorithm",
+      "subject": "the-percentage-height-calculation-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode; element's position is relative, static, or sticky; its specified height is a percentage; and its display is not a table row, row group, header group, footer group, cell, or caption.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "quirks",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "in",
+              "left": {
+                "kind": "ref",
+                "path": "element.position"
+              },
+              "right": {
+                "kind": "literal",
+                "value": [
+                  "relative",
+                  "static",
+                  "sticky"
+                ],
+                "valueType": "list"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "element.specifiedHeight.type"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "percentage",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "notIn",
+              "left": {
+                "kind": "ref",
+                "path": "element.display"
+              },
+              "right": {
+                "kind": "literal",
+                "value": [
+                  "table-row",
+                  "table-row-group",
+                  "table-header-group",
+                  "table-footer-group",
+                  "table-cell",
+                  "table-caption"
+                ],
+                "valueType": "list"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The containing block of element is calculated with the percentage-height algorithm, stopping at the first step that returns a value."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode, for the purpose of calculating the height of an element element, if the computed value of the position property of element is relative, static, or sticky, the specified value for the height property of element is a <percentage>, and element does not have a computed value of the display property that is table-row, table-row-group, table-header-group, table-footer-group, table-cell or table-caption, the containing block of element must be calculated using the following algorithm, aborting on the first step that returns a value",
+          "anchor": "the-percentage-height-calculation-quirk"
+        }
+      ]
+    },
+    {
+      "id": "percentage-height.step-1-ancestor",
+      "subject": "the-percentage-height-calculation-quirk-containing-block",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "element becomes its nearest ancestor containing block.",
+          "target": "element"
+        },
+        {
+          "kind": "returns",
+          "summary": "If there is no such ancestor, the initial containing block is returned.",
+          "value": {
+            "kind": "ref",
+            "path": "initialContainingBlock"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let element be the nearest ancestor containing block of element, if there is one. Otherwise, return the initial containing block",
+          "anchor": "the-percentage-height-calculation-quirk"
+        }
+      ]
+    },
+    {
+      "id": "percentage-height.step-2-table-cell",
+      "subject": "the-percentage-height-calculation-quirk-containing-block",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "element's computed display is table-cell.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "element.display"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "table-cell",
+            "valueType": "state"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "A UA-defined value is returned."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If element has a computed value of the display property that is table-cell, then return a UA-defined value",
+          "anchor": "the-percentage-height-calculation-quirk"
+        }
+      ]
+    },
+    {
+      "id": "percentage-height.step-3-definite-height",
+      "subject": "the-percentage-height-calculation-quirk-containing-block",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "element's computed height is not auto.",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "element.height"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "auto",
+            "valueType": "state"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "element is returned.",
+          "value": {
+            "kind": "ref",
+            "path": "element"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If element has a computed value of the height property that is not auto, then return element",
+          "anchor": "the-percentage-height-calculation-quirk"
+        }
+      ]
+    },
+    {
+      "id": "percentage-height.step-4-absolute-or-not-block",
+      "subject": "the-percentage-height-calculation-quirk-containing-block",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "element is absolutely positioned, or is neither a block container nor a table wrapper box.",
+        "expression": {
+          "kind": "logical",
+          "op": "or",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "element.position"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "absolute",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "logical",
+                  "op": "or",
+                  "args": [
+                    {
+                      "kind": "call",
+                      "function": "isBlockContainer",
+                      "args": [
+                        {
+                          "kind": "ref",
+                          "path": "element"
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "call",
+                      "function": "isTableWrapperBox",
+                      "args": [
+                        {
+                          "kind": "ref",
+                          "path": "element"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "element is returned.",
+          "value": {
+            "kind": "ref",
+            "path": "element"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If element has a computed value of the position property that is absolute, or if element is a not a block container or a table wrapper box, then return element",
+          "anchor": "the-percentage-height-calculation-quirk"
+        }
+      ]
+    },
+    {
+      "id": "percentage-height.step-5-repeat",
+      "subject": "the-percentage-height-calculation-quirk-containing-block",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "transitions",
+          "summary": "The algorithm repeats from step 1 with the new element.",
+          "target": "step 1"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Jump to the first step",
+          "anchor": "the-percentage-height-calculation-quirk"
+        }
+      ]
+    }
+  ]
+}

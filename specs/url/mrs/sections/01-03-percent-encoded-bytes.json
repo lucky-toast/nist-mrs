@@ -1,0 +1,1009 @@
+{
+  "section": "percent-encoded-bytes",
+  "concepts": [
+    {
+      "id": "percent-encoded-byte",
+      "name": "percent-encoded byte",
+      "kind": "string-format",
+      "anchor": "percent-encoded-byte",
+      "description": "A string of U+0025 (%) followed by two ASCII hex digits."
+    },
+    {
+      "id": "percent-encode",
+      "name": "percent-encode",
+      "kind": "algorithm",
+      "anchor": "percent-encode",
+      "description": "Given a byte, returns % followed by two ASCII upper hex digits.",
+      "inputs": [
+        {
+          "name": "byte",
+          "type": "byte"
+        }
+      ],
+      "output": "string"
+    },
+    {
+      "id": "percent-decode",
+      "name": "percent-decode (byte sequence)",
+      "kind": "algorithm",
+      "anchor": "percent-decode",
+      "description": "Decodes percent-encoded bytes in a byte sequence.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "byte sequence"
+        }
+      ],
+      "output": "byte sequence"
+    },
+    {
+      "id": "string-percent-decode",
+      "name": "percent-decode (scalar value string)",
+      "kind": "algorithm",
+      "anchor": "string-percent-decode",
+      "description": "UTF-8 encodes a scalar value string and percent-decodes the bytes.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "scalar value string"
+        }
+      ],
+      "output": "byte sequence"
+    },
+    {
+      "id": "percent-encode-set",
+      "name": "percent-encode set",
+      "kind": "type",
+      "anchor": "percent-encode-set",
+      "description": "A set of code points that must be percent-encoded."
+    },
+    {
+      "id": "c0-control-percent-encode-set",
+      "name": "C0 control percent-encode set",
+      "kind": "set",
+      "anchor": "c0-control-percent-encode-set",
+      "description": "C0 controls and all code points greater than U+007E (~).",
+      "values": [
+        {
+          "name": "C0 controls"
+        },
+        {
+          "name": "code points greater than U+007E (~)"
+        }
+      ]
+    },
+    {
+      "id": "fragment-percent-encode-set",
+      "name": "fragment percent-encode set",
+      "kind": "set",
+      "anchor": "fragment-percent-encode-set",
+      "description": "The C0 control percent-encode set plus U+0020 SPACE, U+0022 (\"), U+003C (<), U+003E (>), and U+0060 (`).",
+      "values": [
+        {
+          "name": "C0 control percent-encode set"
+        },
+        {
+          "name": "U+0020 SPACE"
+        },
+        {
+          "name": "U+0022 (\")"
+        },
+        {
+          "name": "U+003C (<)"
+        },
+        {
+          "name": "U+003E (>)"
+        },
+        {
+          "name": "U+0060 (`)"
+        }
+      ]
+    },
+    {
+      "id": "query-percent-encode-set",
+      "name": "query percent-encode set",
+      "kind": "set",
+      "anchor": "query-percent-encode-set",
+      "description": "The C0 control percent-encode set plus U+0020 SPACE, U+0022 (\"), U+0023 (#), U+003C (<), and U+003E (>). Not defined via the fragment set because U+0060 is omitted.",
+      "values": [
+        {
+          "name": "C0 control percent-encode set"
+        },
+        {
+          "name": "U+0020 SPACE"
+        },
+        {
+          "name": "U+0022 (\")"
+        },
+        {
+          "name": "U+0023 (#)"
+        },
+        {
+          "name": "U+003C (<)"
+        },
+        {
+          "name": "U+003E (>)"
+        }
+      ]
+    },
+    {
+      "id": "special-query-percent-encode-set",
+      "name": "special-query percent-encode set",
+      "kind": "set",
+      "anchor": "special-query-percent-encode-set",
+      "description": "The query percent-encode set plus U+0027 (').",
+      "values": [
+        {
+          "name": "query percent-encode set"
+        },
+        {
+          "name": "U+0027 (')"
+        }
+      ]
+    },
+    {
+      "id": "path-percent-encode-set",
+      "name": "path percent-encode set",
+      "kind": "set",
+      "anchor": "path-percent-encode-set",
+      "description": "The query percent-encode set plus U+003F (?), U+005E (^), U+0060 (`), U+007B ({), and U+007D (}).",
+      "values": [
+        {
+          "name": "query percent-encode set"
+        },
+        {
+          "name": "U+003F (?)"
+        },
+        {
+          "name": "U+005E (^)"
+        },
+        {
+          "name": "U+0060 (`)"
+        },
+        {
+          "name": "U+007B ({)"
+        },
+        {
+          "name": "U+007D (})"
+        }
+      ]
+    },
+    {
+      "id": "userinfo-percent-encode-set",
+      "name": "userinfo percent-encode set",
+      "kind": "set",
+      "anchor": "userinfo-percent-encode-set",
+      "description": "The path percent-encode set plus U+002F (/), U+003A (:), U+003B (;), U+003D (=), U+0040 (@), U+005B ([) to U+005D (]) inclusive, and U+007C (|).",
+      "values": [
+        {
+          "name": "path percent-encode set"
+        },
+        {
+          "name": "U+002F (/)"
+        },
+        {
+          "name": "U+003A (:)"
+        },
+        {
+          "name": "U+003B (;)"
+        },
+        {
+          "name": "U+003D (=)"
+        },
+        {
+          "name": "U+0040 (@)"
+        },
+        {
+          "name": "U+005B ([) to U+005D (]), inclusive"
+        },
+        {
+          "name": "U+007C (|)"
+        }
+      ]
+    },
+    {
+      "id": "component-percent-encode-set",
+      "name": "component percent-encode set",
+      "kind": "set",
+      "anchor": "component-percent-encode-set",
+      "description": "The userinfo percent-encode set plus U+0024 ($) to U+0026 (&) inclusive, U+002B (+), and U+002C (,). With UTF-8 percent-encode it matches JavaScript's encodeURIComponent().",
+      "values": [
+        {
+          "name": "userinfo percent-encode set"
+        },
+        {
+          "name": "U+0024 ($) to U+0026 (&), inclusive"
+        },
+        {
+          "name": "U+002B (+)"
+        },
+        {
+          "name": "U+002C (,)"
+        }
+      ]
+    },
+    {
+      "id": "application-x-www-form-urlencoded-percent-encode-set",
+      "name": "application/x-www-form-urlencoded percent-encode set",
+      "kind": "set",
+      "anchor": "application-x-www-form-urlencoded-percent-encode-set",
+      "description": "The component percent-encode set plus U+0021 (!), U+0027 (') to U+0029 inclusive, and U+007E (~). Contains all code points except ASCII alphanumeric, U+002A (*), U+002D (-), U+002E (.), and U+005F (_).",
+      "values": [
+        {
+          "name": "component percent-encode set"
+        },
+        {
+          "name": "U+0021 (!)"
+        },
+        {
+          "name": "U+0027 (') to U+0029 RIGHT PARENTHESIS, inclusive"
+        },
+        {
+          "name": "U+007E (~)"
+        }
+      ]
+    },
+    {
+      "id": "string-percent-encode-after-encoding",
+      "name": "percent-encode after encoding",
+      "kind": "algorithm",
+      "anchor": "string-percent-encode-after-encoding",
+      "description": "Encodes a scalar value string with an encoding, percent-encoding bytes in the given set (optionally space as +), and emitting numeric character references for unencodable code points.",
+      "inputs": [
+        {
+          "name": "encoding",
+          "type": "encoding"
+        },
+        {
+          "name": "input",
+          "type": "scalar value string"
+        },
+        {
+          "name": "percentEncodeSet",
+          "type": "percent-encode set"
+        }
+      ],
+      "output": "string"
+    },
+    {
+      "id": "utf-8-percent-encode",
+      "name": "UTF-8 percent-encode (scalar value)",
+      "kind": "algorithm",
+      "anchor": "utf-8-percent-encode",
+      "description": "Percent-encodes a scalar value after UTF-8 encoding.",
+      "inputs": [
+        {
+          "name": "scalarValue",
+          "type": "scalar value"
+        },
+        {
+          "name": "percentEncodeSet",
+          "type": "percent-encode set"
+        }
+      ],
+      "output": "string"
+    },
+    {
+      "id": "string-utf-8-percent-encode",
+      "name": "UTF-8 percent-encode (string)",
+      "kind": "algorithm",
+      "anchor": "string-utf-8-percent-encode",
+      "description": "Percent-encodes a scalar value string after UTF-8 encoding.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "scalar value string"
+        },
+        {
+          "name": "percentEncodeSet",
+          "type": "percent-encode set"
+        }
+      ],
+      "output": "string"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "infra.percent-encoded-byte.utf8-advice",
+      "subject": "percent-encoded-byte",
+      "conformanceClass": "implementation",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Sequences of percent-encoded bytes are produced."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Percent-decoding then UTF-8 decode without BOM or fail should not result in failure; the importance depends on the use (fatal in the host parser)."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "It is generally a good idea for sequences of percent-encoded bytes to be such that, when percent-decoded and then passed to UTF-8 decode without BOM or fail, they do not end up as failure",
+          "anchor": "percent-encoded-byte"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode.byte",
+      "subject": "percent-encode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "A string of U+0025 (%) followed by two ASCII upper hex digits of the byte.",
+          "value": {
+            "kind": "call",
+            "function": "percent-encode",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "byte"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "To percent-encode byte (a byte), return a string consisting of U+0025 (%), followed by two ASCII upper hex digits representing byte",
+          "anchor": "percent-encode"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-decode.non-utf8",
+      "subject": "percent-decode",
+      "conformanceClass": "implementation",
+      "level": "SHOULD NOT",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Input contains bytes that are not ASCII bytes."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Using a decoder other than UTF-8 decode without BOM on the result might be insecure."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Using anything but UTF-8 decode without BOM when input contains bytes that are not ASCII bytes might be insecure and is not recommended",
+          "anchor": "percent-decode"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-decode.init",
+      "subject": "percent-decode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "output starts as an empty byte sequence, and each byte of input is processed in order.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": [],
+            "valueType": "list"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let output be an empty byte sequence",
+          "anchor": "percent-decode"
+        },
+        {
+          "quote": "For each byte byte in input",
+          "anchor": "percent-decode"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-decode.not-percent",
+      "subject": "percent-decode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "byte is not 0x25 (%).",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "byte"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 37,
+            "valueType": "byte"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append byte to output.",
+          "target": "output",
+          "value": {
+            "kind": "ref",
+            "path": "byte"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If byte is not 0x25 (%), then append byte to output",
+          "anchor": "percent-decode"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-decode.invalid-hex",
+      "subject": "percent-decode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "byte is 0x25 (%) and the next two bytes are not both ASCII hex digits.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "byte"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 37,
+                "valueType": "byte"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "next two bytes are ASCII hex digits",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "input"
+                    },
+                    {
+                      "kind": "ref",
+                      "path": "byte"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append the % byte to output unchanged.",
+          "target": "output",
+          "value": {
+            "kind": "ref",
+            "path": "byte"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Otherwise, if byte is 0x25 (%) and the next two bytes after byte in input are not in the ranges 0x30 (0) to 0x39 (9), 0x41 (A) to 0x46 (F), and 0x61 (a) to 0x66 (f), all inclusive, append byte to output",
+          "anchor": "percent-decode"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-decode.valid-hex",
+      "subject": "percent-decode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "byte is 0x25 (%) followed by two ASCII hex digits.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "byte"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 37,
+                "valueType": "byte"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "next two bytes are ASCII hex digits",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "input"
+                },
+                {
+                  "kind": "ref",
+                  "path": "byte"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append the byte whose value is the two hex digits interpreted as a hexadecimal number.",
+          "target": "output",
+          "value": {
+            "kind": "ref",
+            "path": "bytePoint"
+          }
+        },
+        {
+          "kind": "performs",
+          "summary": "Skip the next two bytes in input."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Otherwise: Let bytePoint be the two bytes after byte in input, decoded, and then interpreted as a hexadecimal number. Append a byte whose value is bytePoint to output. Skip the next two bytes in input",
+          "anchor": "percent-decode"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-decode.return",
+      "subject": "percent-decode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return output.",
+          "value": {
+            "kind": "ref",
+            "path": "output"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return output",
+          "anchor": "percent-decode"
+        }
+      ]
+    },
+    {
+      "id": "infra.string-percent-decode",
+      "subject": "string-percent-decode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The percent-decoding of the UTF-8 encoding of input.",
+          "value": {
+            "kind": "call",
+            "function": "percent-decode",
+            "args": [
+              {
+                "kind": "call",
+                "function": "UTF-8 encode",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "input"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let bytes be the UTF-8 encoding of input. Return the percent-decoding of bytes",
+          "anchor": "string-percent-decode"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode-after-encoding.assert-encoding",
+      "subject": "string-percent-encode-after-encoding",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "encoding must be UTF-8 unless percentEncodeSet is the special-query or application/x-www-form-urlencoded percent-encode set."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Assert: encoding is UTF-8 or percentEncodeSet is special-query percent-encode set or application/x-www-form-urlencoded percent-encode set",
+          "anchor": "string-percent-encode-after-encoding"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode-after-encoding.setup",
+      "subject": "string-percent-encode-after-encoding",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "spaceAsPlus is true only for the application/x-www-form-urlencoded percent-encode set.",
+          "target": "spaceAsPlus",
+          "value": {
+            "kind": "comparison",
+            "op": "eq",
+            "left": {
+              "kind": "ref",
+              "path": "percentEncodeSet"
+            },
+            "right": {
+              "kind": "literal",
+              "value": "application/x-www-form-urlencoded percent-encode set",
+              "valueType": "string"
+            }
+          }
+        },
+        {
+          "kind": "performs",
+          "summary": "Get an encoder from encoding and convert input to an I/O queue."
+        },
+        {
+          "kind": "sets",
+          "summary": "output starts empty and potentialError starts at 0 (non-null so the loop starts).",
+          "target": "potentialError",
+          "value": {
+            "kind": "literal",
+            "value": 0,
+            "valueType": "integer"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let spaceAsPlus be true if percentEncodeSet is application/x-www-form-urlencoded percent-encode set; otherwise false",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "Let encoder be the result of getting an encoder from encoding",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "Let inputQueue be input converted to an I/O queue",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "Let output be the empty string",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "Let potentialError be 0",
+          "anchor": "string-percent-encode-after-encoding"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode-after-encoding.loop",
+      "subject": "string-percent-encode-after-encoding",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "potentialError is non-null.",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "potentialError"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Run encode or fail on the input queue into a fresh encodeOutput queue, set potentialError to its result, then process each byte of encodeOutput."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "While potentialError is non-null",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "Let encodeOutput be an empty I/O queue",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "Set potentialError to the result of running encode or fail with inputQueue, encoder, and encodeOutput",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "For each byte of encodeOutput converted to a byte sequence",
+          "anchor": "string-percent-encode-after-encoding"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode-after-encoding.space-as-plus",
+      "subject": "string-percent-encode-after-encoding",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "spaceAsPlus is true and byte is 0x20 (SP).",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "spaceAsPlus"
+              },
+              "right": {
+                "kind": "literal",
+                "value": true,
+                "valueType": "boolean"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "byte"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 32,
+                "valueType": "byte"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append U+002B (+) to output and continue with the next byte.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": "+",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If spaceAsPlus is true and byte is 0x20 (SP), then append U+002B (+) to output and continue",
+          "anchor": "string-percent-encode-after-encoding"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode-after-encoding.passthrough",
+      "subject": "string-percent-encode-after-encoding",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "isomorph (the code point with the byte's value) is not in percentEncodeSet.",
+        "expression": {
+          "kind": "comparison",
+          "op": "notIn",
+          "left": {
+            "kind": "ref",
+            "path": "isomorph"
+          },
+          "right": {
+            "kind": "ref",
+            "path": "percentEncodeSet"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "percentEncodeSet must include all non-ASCII code points."
+        },
+        {
+          "kind": "appends",
+          "summary": "Append isomorph to output.",
+          "target": "output",
+          "value": {
+            "kind": "ref",
+            "path": "isomorph"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let isomorph be a code point whose value is byte's value",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "Assert: percentEncodeSet includes all non-ASCII code points",
+          "anchor": "string-percent-encode-after-encoding"
+        },
+        {
+          "quote": "If isomorph is not in percentEncodeSet, then append isomorph to output",
+          "anchor": "string-percent-encode-after-encoding"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode-after-encoding.encode",
+      "subject": "string-percent-encode-after-encoding",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "isomorph is in percentEncodeSet.",
+        "expression": {
+          "kind": "comparison",
+          "op": "in",
+          "left": {
+            "kind": "ref",
+            "path": "isomorph"
+          },
+          "right": {
+            "kind": "ref",
+            "path": "percentEncodeSet"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append the percent-encoding of byte to output.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "percent-encode",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "byte"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Otherwise, percent-encode byte and append the result to output",
+          "anchor": "string-percent-encode-after-encoding"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode-after-encoding.unencodable",
+      "subject": "string-percent-encode-after-encoding",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "potentialError is non-null after the loop (a code point could not be encoded).",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "potentialError"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append \"%26%23\", the decimal digits of potentialError, then \"%3B\" (an escaped numeric character reference).",
+          "target": "output"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If potentialError is non-null, then append \"%26%23\", followed by the shortest sequence of ASCII digits representing potentialError in base ten, followed by \"%3B\", to output",
+          "anchor": "string-percent-encode-after-encoding"
+        }
+      ]
+    },
+    {
+      "id": "infra.percent-encode-after-encoding.return",
+      "subject": "string-percent-encode-after-encoding",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return output.",
+          "value": {
+            "kind": "ref",
+            "path": "output"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return output",
+          "anchor": "string-percent-encode-after-encoding"
+        }
+      ]
+    },
+    {
+      "id": "infra.utf-8-percent-encode.scalar",
+      "subject": "utf-8-percent-encode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The result of percent-encode after encoding with UTF-8, the scalar value as a string, and percentEncodeSet."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "To UTF-8 percent-encode scalarValue (a scalar value) given percentEncodeSet, return the result of running percent-encode after encoding with UTF-8, scalarValue as a string, and percentEncodeSet",
+          "anchor": "utf-8-percent-encode"
+        }
+      ]
+    },
+    {
+      "id": "infra.utf-8-percent-encode.string",
+      "subject": "string-utf-8-percent-encode",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The result of percent-encode after encoding with UTF-8, input, and percentEncodeSet."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "To UTF-8 percent-encode input (a scalar value string) given percentEncodeSet, return the result of running percent-encode after encoding with UTF-8, input, and percentEncodeSet",
+          "anchor": "string-utf-8-percent-encode"
+        }
+      ]
+    }
+  ]
+}

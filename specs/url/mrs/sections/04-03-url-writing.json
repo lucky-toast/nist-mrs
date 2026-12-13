@@ -1,0 +1,794 @@
+{
+  "section": "url-writing",
+  "concepts": [
+    {
+      "id": "valid-url-string",
+      "name": "valid URL string",
+      "kind": "string-format",
+      "anchor": "valid-url-string",
+      "description": "Either a relative-URL-with-fragment string or an absolute-URL-with-fragment string."
+    },
+    {
+      "id": "absolute-url-with-fragment-string",
+      "name": "absolute-URL-with-fragment string",
+      "kind": "string-format",
+      "anchor": "absolute-url-with-fragment-string",
+      "description": "An absolute-URL string optionally followed by # and a URL-fragment string."
+    },
+    {
+      "id": "absolute-url-string",
+      "name": "absolute-URL string",
+      "kind": "string-format",
+      "anchor": "absolute-url-string",
+      "description": "Scheme, colon, and a scheme-specific remainder, optionally followed by ? and a URL-query string."
+    },
+    {
+      "id": "url-scheme-string",
+      "name": "URL-scheme string",
+      "kind": "string-format",
+      "anchor": "url-scheme-string",
+      "description": "One ASCII alpha followed by ASCII alphanumerics, +, - or .."
+    },
+    {
+      "id": "relative-url-with-fragment-string",
+      "name": "relative-URL-with-fragment string",
+      "kind": "string-format",
+      "anchor": "relative-url-with-fragment-string",
+      "description": "Fragment-only if base URL has an opaque path; otherwise a relative-URL string optionally followed by a fragment."
+    },
+    {
+      "id": "relative-url-string",
+      "name": "relative-URL string",
+      "kind": "string-format",
+      "anchor": "relative-url-string",
+      "description": "A path-only or scheme-relative reference chosen by base URL scheme, optionally followed by a query."
+    },
+    {
+      "id": "scheme-relative-special-url-string",
+      "name": "scheme-relative-special-URL string",
+      "kind": "string-format",
+      "anchor": "scheme-relative-special-url-string",
+      "description": "// then valid host string, optional :port, optional absolute path."
+    },
+    {
+      "id": "url-port-string",
+      "name": "URL-port string",
+      "kind": "string-format",
+      "anchor": "url-port-string",
+      "description": "Empty, or ASCII digits denoting a 16-bit unsigned integer."
+    },
+    {
+      "id": "scheme-relative-url-string",
+      "name": "scheme-relative-URL string",
+      "kind": "string-format",
+      "anchor": "scheme-relative-url-string",
+      "description": "// then opaque-host-and-port string, optional absolute path."
+    },
+    {
+      "id": "opaque-host-and-port-string",
+      "name": "opaque-host-and-port string",
+      "kind": "string-format",
+      "anchor": "opaque-host-and-port-string",
+      "description": "Empty, or a valid opaque-host string with optional :port."
+    },
+    {
+      "id": "scheme-relative-file-url-string",
+      "name": "scheme-relative-file-URL string",
+      "kind": "string-format",
+      "anchor": "scheme-relative-file-url-string",
+      "description": "// optionally followed by a valid host string and optional absolute path, or an absolute path."
+    },
+    {
+      "id": "path-absolute-url-string",
+      "name": "path-absolute-URL string",
+      "kind": "string-format",
+      "anchor": "path-absolute-url-string",
+      "description": "/ followed by zero or more URL-path-segment strings separated by /."
+    },
+    {
+      "id": "path-absolute-non-authority-url-string",
+      "name": "path-absolute-non-authority-URL string",
+      "kind": "string-format",
+      "anchor": "path-absolute-non-authority-url-string",
+      "description": "A path-absolute-URL string not starting with two /."
+    },
+    {
+      "id": "path-relative-url-string",
+      "name": "path-relative-URL string",
+      "kind": "string-format",
+      "anchor": "path-relative-url-string",
+      "description": "Zero or more URL-path-segment strings separated by /, not starting with /."
+    },
+    {
+      "id": "path-relative-scheme-less-url-string",
+      "name": "path-relative-scheme-less-URL string",
+      "kind": "string-format",
+      "anchor": "path-relative-scheme-less-url-string",
+      "description": "A path-relative-URL string not starting with a URL-scheme string and colon."
+    },
+    {
+      "id": "opaque-path-url-string",
+      "name": "opaque-path-URL string",
+      "kind": "string-format",
+      "anchor": "opaque-path-url-string",
+      "description": "Zero or more URL units excluding ?, the first not being /."
+    },
+    {
+      "id": "url-path-segment-string",
+      "name": "URL-path-segment string",
+      "kind": "string-format",
+      "anchor": "url-path-segment-string",
+      "description": "URL units without / or ? that are not dot segments, or a single-dot or double-dot segment."
+    },
+    {
+      "id": "url-query-string",
+      "name": "URL-query string",
+      "kind": "string-format",
+      "anchor": "url-query-string",
+      "description": "Zero or more URL units."
+    },
+    {
+      "id": "url-fragment-string",
+      "name": "URL-fragment string",
+      "kind": "string-format",
+      "anchor": "url-fragment-string",
+      "description": "Zero or more URL units."
+    },
+    {
+      "id": "url-code-points",
+      "name": "URL code points",
+      "kind": "set",
+      "anchor": "url-code-points",
+      "description": "ASCII alphanumerics, listed ASCII punctuation, and code points U+00A0 to U+10FFFD excluding surrogates and noncharacters."
+    },
+    {
+      "id": "url-units",
+      "name": "URL units",
+      "kind": "set",
+      "anchor": "url-units",
+      "description": "URL code points and percent-encoded bytes."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-writing.valid-url-string",
+      "subject": "valid-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A valid URL string is a relative-URL-with-fragment string or an absolute-URL-with-fragment string.",
+          "target": "valid-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid URL string must be either a relative-URL-with-fragment string or an absolute-URL-with-fragment string",
+          "anchor": "valid-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.absolute-with-fragment",
+      "subject": "absolute-url-with-fragment-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "An absolute-URL string, optionally followed by # and a URL-fragment string.",
+          "target": "absolute-url-with-fragment-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An absolute-URL-with-fragment string must be an absolute-URL string, optionally followed by U+0023 (#) and a URL-fragment string",
+          "anchor": "absolute-url-with-fragment-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.absolute.special",
+      "subject": "absolute-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Scheme is a special scheme other than file.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "call",
+              "function": "asciiCaseInsensitiveMatchSpecialScheme",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "scheme"
+                }
+              ]
+            },
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "call",
+                "function": "asciiLowercase",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "scheme"
+                  }
+                ]
+              },
+              "right": {
+                "kind": "literal",
+                "value": "file",
+                "valueType": "string"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A special non-file scheme, a colon, then a scheme-relative-special-URL string.",
+          "target": "absolute-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An absolute-URL string must be one of the following: a URL-scheme string that is an ASCII case-insensitive match for a special scheme and not an ASCII case-insensitive match for \"file\", followed by U+003A (:) and a scheme-relative-special-URL string",
+          "anchor": "absolute-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.absolute.non-special",
+      "subject": "absolute-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Scheme is not a special scheme.",
+        "expression": {
+          "kind": "logical",
+          "op": "not",
+          "args": [
+            {
+              "kind": "call",
+              "function": "asciiCaseInsensitiveMatchSpecialScheme",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "scheme"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A non-special scheme, a colon, then one of a scheme-relative-URL string, a path-absolute-non-authority-URL string, or an opaque-path-URL string.",
+          "target": "absolute-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An absolute-URL string must be one of the following",
+          "anchor": "absolute-url-string"
+        },
+        {
+          "quote": "a URL-scheme string that is not an ASCII case-insensitive match for a special scheme, followed by U+003A (:) and one of: a scheme-relative-URL string, a path-absolute-non-authority-URL string, or an opaque-path-URL string",
+          "anchor": "absolute-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.absolute.file",
+      "subject": "absolute-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Scheme is file (ASCII case-insensitive).",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "call",
+            "function": "asciiLowercase",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "scheme"
+              }
+            ]
+          },
+          "right": {
+            "kind": "literal",
+            "value": "file",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The scheme \"file\", a colon, then a scheme-relative-file-URL string.",
+          "target": "absolute-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An absolute-URL string must be one of the following",
+          "anchor": "absolute-url-string"
+        },
+        {
+          "quote": "a URL-scheme string that is an ASCII case-insensitive match for \"file\", followed by U+003A (:) and a scheme-relative-file-URL string",
+          "anchor": "absolute-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.absolute.query",
+      "subject": "absolute-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Any of the absolute-URL forms may be followed by ? and a URL-query string.",
+          "target": "absolute-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "any optionally followed by U+003F (?) and a URL-query string",
+          "anchor": "absolute-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.scheme-string",
+      "subject": "url-scheme-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "One ASCII alpha followed by zero or more ASCII alphanumerics, +, - or ..",
+          "target": "url-scheme-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL-scheme string must be one ASCII alpha, followed by zero or more of ASCII alphanumeric, U+002B (+), U+002D (-), and U+002E (.). Schemes should be registered in the IANA URI [sic] Schemes registry. [IANA-URI-SCHEMES] [RFC7595]",
+          "anchor": "url-scheme-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.scheme-string.registered",
+      "subject": "url-scheme-string",
+      "conformanceClass": "content",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Schemes ought to be registered with IANA.",
+          "target": "url-scheme-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Schemes should be registered in the IANA URI [sic] Schemes registry.",
+          "anchor": "url-scheme-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.relative-with-fragment",
+      "subject": "relative-url-with-fragment-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "With an opaque-path base URL it is # plus a URL-fragment string; otherwise a relative-URL string with an optional fragment.",
+          "target": "relative-url-with-fragment-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A relative-URL-with-fragment string must be U+0023 (#) followed by a URL-fragment string, if base URL has an opaque path; otherwise, a relative-URL string, optionally followed by U+0023 (#) and a URL-fragment string",
+          "anchor": "relative-url-with-fragment-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.relative-with-fragment.base-required",
+      "subject": "relative-url-with-fragment-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Input is a relative-URL-with-fragment string.",
+        "expression": {
+          "kind": "call",
+          "function": "isRelativeUrlWithFragmentString",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "input"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Parsing a relative-URL-with-fragment string requires a non-null base URL.",
+          "target": "relative-url-with-fragment-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A non-null base URL is necessary when parsing a relative-URL-with-fragment string.",
+          "anchor": "relative-url-with-fragment-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.relative-url.path",
+      "subject": "relative-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A path-absolute-non-authority-URL string, a path-relative-scheme-less-URL string, or a scheme-relative form chosen by base URL's scheme: special non-file gives scheme-relative-special, file gives scheme-relative-file, otherwise scheme-relative-URL.",
+          "target": "relative-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A relative-URL string must be: a path-absolute-non-authority-URL string, a path-relative-scheme-less-URL string, or, switching on base URL's scheme: A special scheme that is not \"file\" a scheme-relative-special-URL string \"file\" a scheme-relative-file-URL string Otherwise a scheme-relative-URL string",
+          "anchor": "relative-url-string"
+        },
+        {
+          "quote": "any optionally followed by U+003F (?) and a URL-query string",
+          "anchor": "relative-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.scheme-relative-special",
+      "subject": "scheme-relative-special-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "// then a valid host string, optional : and URL-port string, optional path-absolute-URL string.",
+          "target": "scheme-relative-special-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A scheme-relative-special-URL string must be \"//\", followed by a valid host string, optionally followed by U+003A (:) and a URL-port string, optionally followed by a path-absolute-URL string",
+          "anchor": "scheme-relative-special-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.port",
+      "subject": "url-port-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The empty string, or one or more ASCII digits that denote a decimal 16-bit unsigned integer.",
+          "target": "url-port-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL-port string must be one of the following",
+          "anchor": "url-port-string"
+        },
+        {
+          "quote": "the empty string one or more ASCII digits representing a decimal number that is a 16-bit unsigned integer",
+          "anchor": "url-port-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.scheme-relative-url",
+      "subject": "scheme-relative-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "// then opaque-host-and-port string, optional path-absolute-URL string.",
+          "target": "scheme-relative-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A scheme-relative-URL string must be \"//\", followed by an opaque-host-and-port string, optionally followed by a path-absolute-URL string",
+          "anchor": "scheme-relative-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.opaque-host-and-port",
+      "subject": "opaque-host-and-port-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Empty, or a valid opaque-host string with optional : and URL-port string.",
+          "target": "opaque-host-and-port-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An opaque-host-and-port string must be either the empty string or: a valid opaque-host string, optionally followed by U+003A (:) and a URL-port string",
+          "anchor": "opaque-host-and-port-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.scheme-relative-file",
+      "subject": "scheme-relative-file-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "// optionally followed by a valid host string with optional path-absolute-URL string, or by a path-absolute-URL string.",
+          "target": "scheme-relative-file-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A scheme-relative-file-URL string must be \"//\", optionally followed by one of the following",
+          "anchor": "scheme-relative-file-url-string"
+        },
+        {
+          "quote": "a valid host string, optionally followed by a path-absolute-URL string a path-absolute-URL string",
+          "anchor": "scheme-relative-file-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.path-absolute",
+      "subject": "path-absolute-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "/ then zero or more URL-path-segment strings separated by /.",
+          "target": "path-absolute-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A path-absolute-URL string must be U+002F (/), followed by zero or more URL-path-segment strings, separated from each other by U+002F (/)",
+          "anchor": "path-absolute-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.path-absolute-non-authority",
+      "subject": "path-absolute-non-authority-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A path-absolute-URL string that does not begin with //.",
+          "target": "path-absolute-non-authority-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A path-absolute-non-authority-URL string must be a path-absolute-URL string that does not start with two U+002F (/) code points",
+          "anchor": "path-absolute-non-authority-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.path-relative",
+      "subject": "path-relative-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Zero or more URL-path-segment strings separated by /, not starting with /.",
+          "target": "path-relative-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A path-relative-URL string must be zero or more URL-path-segment strings, separated from each other by U+002F (/), and not start with U+002F (/)",
+          "anchor": "path-relative-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.path-relative-scheme-less",
+      "subject": "path-relative-scheme-less-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A path-relative-URL string that does not start with a URL-scheme string followed by :.",
+          "target": "path-relative-scheme-less-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A path-relative-scheme-less-URL string must be a path-relative-URL string that does not start with: a URL-scheme string, followed by U+003A (:)",
+          "anchor": "path-relative-scheme-less-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.opaque-path",
+      "subject": "opaque-path-url-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Zero or more URL units, no ?, and the first (if any) is not /.",
+          "target": "opaque-path-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An opaque-path-URL string must be zero or more URL units excluding U+003F (?), the first of which (if any) is not U+002F (/)",
+          "anchor": "opaque-path-url-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.path-segment",
+      "subject": "url-path-segment-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Zero or more URL units excluding / and ? that are not a dot segment, or a single-dot segment, or a double-dot segment.",
+          "target": "url-path-segment-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL-path-segment string must be one of the following",
+          "anchor": "url-path-segment-string"
+        },
+        {
+          "quote": "zero or more URL units excluding U+002F (/) and U+003F (?), that together are not a single-dot URL path segment or a double-dot URL path segment. a single-dot URL path segment a double-dot URL path segment",
+          "anchor": "url-path-segment-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.query",
+      "subject": "url-query-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Zero or more URL units.",
+          "target": "url-query-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL-query string must be zero or more URL units",
+          "anchor": "url-query-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.fragment",
+      "subject": "url-fragment-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Zero or more URL units.",
+          "target": "url-fragment-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL-fragment string must be zero or more URL units",
+          "anchor": "url-fragment-string"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.url-units",
+      "subject": "url-units",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "URL units are URL code points and percent-encoded bytes; percent-encoded bytes may encode other code points.",
+          "target": "url-units"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The URL units are URL code points and percent-encoded bytes.",
+          "anchor": "url-units"
+        },
+        {
+          "quote": "Percent-encoded bytes can be used to encode code points that are not URL code points or are excluded from being written.",
+          "anchor": "url-units"
+        }
+      ]
+    },
+    {
+      "id": "url-writing.no-credentials",
+      "subject": "valid-url-string",
+      "conformanceClass": "content",
+      "level": "MUST NOT",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A valid URL string cannot express a username or password.",
+          "target": "valid-url-string"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "There is no way to express a username or password of a URL record within a valid URL string",
+          "anchor": "url-writing"
+        }
+      ]
+    }
+  ]
+}

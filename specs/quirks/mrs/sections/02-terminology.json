@@ -1,0 +1,14 @@
+{
+  "section": "terminology",
+  "concepts": [
+    {
+      "id": "documents-body-element",
+      "name": "the document's body element",
+      "kind": "term",
+      "anchor": "documents-body-element",
+      "description": "The first child of the document element that is a body element, if the document element is an html element; otherwise null.",
+      "output": "A body element or null"
+    }
+  ],
+  "requirements": []
+}

@@ -1,0 +1,36 @@
+{
+  "section": "url-rendering",
+  "concepts": [
+    {
+      "id": "url-rendering",
+      "name": "URL rendering",
+      "kind": "behavior",
+      "anchor": "url-rendering",
+      "description": "How a user agent displays a URL when the user must make a security or trust decision."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-rendering.serialized-form",
+      "subject": "url-rendering",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The primary purpose of displaying the URL is a security or trust decision."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Render the URL in its serialized form with the modifications in the subsections."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL should be rendered in its serialized form, with modifications described below, when the primary purpose of displaying a URL is to have the user make a security or trust decision. For example, users are expected to make trust decisions based on a URL rendered in the browser address bar",
+          "anchor": "url-rendering"
+        }
+      ]
+    }
+  ]
+}

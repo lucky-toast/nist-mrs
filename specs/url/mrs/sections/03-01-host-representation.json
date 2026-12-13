@@ -1,0 +1,317 @@
+{
+  "section": "host-representation",
+  "concepts": [
+    {
+      "id": "concept-host",
+      "name": "host",
+      "kind": "type",
+      "anchor": "concept-host",
+      "description": "A domain, an IP address, an opaque host, or an empty host. Typically a network address, sometimes an opaque identifier.",
+      "values": [
+        {
+          "name": "domain",
+          "anchor": "concept-domain"
+        },
+        {
+          "name": "IP address",
+          "anchor": "ip-address"
+        },
+        {
+          "name": "opaque host",
+          "anchor": "opaque-host"
+        },
+        {
+          "name": "empty host",
+          "anchor": "empty-host"
+        }
+      ]
+    },
+    {
+      "id": "concept-domain",
+      "name": "domain",
+      "kind": "type",
+      "anchor": "concept-domain",
+      "description": "A non-empty ASCII string that identifies a realm within a network."
+    },
+    {
+      "id": "domain-label",
+      "name": "domain label",
+      "kind": "term",
+      "anchor": "domain-label",
+      "description": "An item from strictly splitting a domain on U+002E (.)."
+    },
+    {
+      "id": "ip-address",
+      "name": "IP address",
+      "kind": "type",
+      "anchor": "ip-address",
+      "description": "An IPv4 address or an IPv6 address.",
+      "values": [
+        {
+          "name": "IPv4 address",
+          "anchor": "concept-ipv4"
+        },
+        {
+          "name": "IPv6 address",
+          "anchor": "concept-ipv6"
+        }
+      ]
+    },
+    {
+      "id": "concept-ipv4",
+      "name": "IPv4 address",
+      "kind": "type",
+      "anchor": "concept-ipv4",
+      "description": "A 32-bit unsigned integer identifying a network address."
+    },
+    {
+      "id": "concept-ipv6",
+      "name": "IPv6 address",
+      "kind": "type",
+      "anchor": "concept-ipv6",
+      "description": "A 128-bit unsigned integer identifying a network address, composed of a list of 8 16-bit pieces.",
+      "fields": [
+        {
+          "name": "pieces",
+          "type": "list of 8 16-bit unsigned integers",
+          "anchor": "concept-ipv6-piece"
+        }
+      ]
+    },
+    {
+      "id": "concept-ipv6-piece",
+      "name": "IPv6 address piece",
+      "kind": "term",
+      "anchor": "concept-ipv6-piece",
+      "description": "One of the 8 16-bit unsigned integers composing an IPv6 address."
+    },
+    {
+      "id": "opaque-host",
+      "name": "opaque host",
+      "kind": "type",
+      "anchor": "opaque-host",
+      "description": "A non-empty ASCII string that can be used for further processing."
+    },
+    {
+      "id": "empty-host",
+      "name": "empty host",
+      "kind": "type",
+      "anchor": "empty-host",
+      "description": "The empty string."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "host.representation.rfc-informative",
+      "subject": "concept-host",
+      "conformanceClass": "specification",
+      "level": "MUST NOT",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The RFCs referenced for domains and IP addresses are informative only and do not influence host writing, parsing, and serialization, unless stated otherwise."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The RFCs referenced in the paragraphs below are for informative purposes only. They have no influence on host writing, parsing, and serialization. Unless stated otherwise in the sections that follow",
+          "anchor": "concept-host"
+        }
+      ]
+    },
+    {
+      "id": "host.kinds",
+      "subject": "concept-host",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A host is exactly one of a domain, an IP address, an opaque host, or an empty host."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A host is a domain, an IP address, an opaque host, or an empty host",
+          "anchor": "concept-host"
+        }
+      ]
+    },
+    {
+      "id": "host.domain.shape",
+      "subject": "concept-domain",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A domain is a non-empty ASCII string."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A domain is a non-empty ASCII string that identifies a realm within a network",
+          "anchor": "concept-domain"
+        }
+      ]
+    },
+    {
+      "id": "host.domain.labels",
+      "subject": "domain-label",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The domain labels are the result of strictly splitting the domain on U+002E (.).",
+          "value": {
+            "kind": "call",
+            "function": "strictly split",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "domain"
+              },
+              {
+                "kind": "literal",
+                "value": ".",
+                "valueType": "codePoint"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The domain labels of domain (a domain) are the result of strictly splitting domain on U+002E (.)",
+          "anchor": "domain-label"
+        }
+      ]
+    },
+    {
+      "id": "host.domain.trailing-dot-distinct",
+      "subject": "concept-domain",
+      "conformanceClass": "implementation",
+      "level": "MUST NOT",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Two domains differ only by a trailing dot (example.com vs example.com.)."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "They are not equivalent and are typically treated as distinct."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The example.com and example.com. domains are not equivalent and typically treated as distinct",
+          "anchor": "domain-label"
+        }
+      ]
+    },
+    {
+      "id": "host.ip-address.kinds",
+      "subject": "ip-address",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "An IP address is an IPv4 address or an IPv6 address."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An IP address is an IPv4 address or an IPv6 address",
+          "anchor": "ip-address"
+        }
+      ]
+    },
+    {
+      "id": "host.ipv4.shape",
+      "subject": "concept-ipv4",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "An IPv4 address is a 32-bit unsigned integer."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An IPv4 address is a 32-bit unsigned integer that identifies a network address",
+          "anchor": "concept-ipv4"
+        }
+      ]
+    },
+    {
+      "id": "host.ipv6.shape",
+      "subject": "concept-ipv6",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "An IPv6 address is a 128-bit unsigned integer composed of a list of 8 16-bit unsigned integers (its pieces); zone ids are not supported."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An IPv6 address is a 128-bit unsigned integer that identifies a network address. This integer is composed of a list of 8 16-bit unsigned integers, also known as an IPv6 address's pieces",
+          "anchor": "concept-ipv6"
+        },
+        {
+          "quote": "Support for <zone_id> is intentionally omitted",
+          "anchor": "concept-ipv6"
+        }
+      ]
+    },
+    {
+      "id": "host.opaque.shape",
+      "subject": "opaque-host",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "An opaque host is a non-empty ASCII string."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An opaque host is a non-empty ASCII string that can be used for further processing",
+          "anchor": "opaque-host"
+        }
+      ]
+    },
+    {
+      "id": "host.empty.shape",
+      "subject": "empty-host",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "An empty host is the empty string."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "An empty host is the empty string",
+          "anchor": "empty-host"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "section": "urlencoded-parsing",
+  "concepts": [
+    {
+      "id": "concept-urlencoded-parser",
+      "name": "application/x-www-form-urlencoded parser",
+      "kind": "algorithm",
+      "anchor": "concept-urlencoded-parser",
+      "description": "Parses a byte sequence of &-separated name=value pairs into a list of name-value string tuples, decoding + and percent-encoding as UTF-8.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "byte sequence"
+        }
+      ],
+      "output": "A list of name-value tuples of strings"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "urlencoded.parse.split",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "sequences is the input split on 0x26 (&).",
+          "target": "sequences",
+          "value": {
+            "kind": "call",
+            "function": "split",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "input"
+              },
+              {
+                "kind": "literal",
+                "value": 38,
+                "valueType": "byte"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let sequences be the result of splitting input on 0x26 (&)",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.init-output",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "output starts as an empty list of (name, value) string tuples.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": [],
+            "valueType": "list"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let output be an initially empty list of name-value tuples where both name and value hold a string",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.for-each",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Each byte sequence in sequences is processed in order by the following steps."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "For each byte sequence bytes in sequences",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.skip-empty",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "bytes is empty",
+        "expression": {
+          "kind": "comparison",
+          "op": "isEmpty",
+          "left": {
+            "kind": "ref",
+            "path": "bytes"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Processing of this byte sequence stops and the loop continues with the next one; nothing is appended."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If bytes is the empty byte sequence, then continue",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.split-name-value",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "bytes contains 0x3D (=)",
+        "expression": {
+          "kind": "comparison",
+          "op": "contains",
+          "left": {
+            "kind": "ref",
+            "path": "bytes"
+          },
+          "right": {
+            "kind": "literal",
+            "value": 61,
+            "valueType": "byte"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "name is the bytes before the first 0x3D (=) and value the bytes after it; name is empty if = is first, value empty if = is last.",
+          "target": "name, value"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If bytes contains a 0x3D (=), then let name be the bytes from the start of bytes up to but excluding its first 0x3D (=), and let value be the bytes, if any, after the first 0x3D (=) up to the end of bytes. If 0x3D (=) is the first byte, then name will be the empty byte sequence. If it is the last, then value will be the empty byte sequence",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.no-equals",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "bytes does not contain 0x3D (=)",
+        "expression": {
+          "kind": "comparison",
+          "op": "notIn",
+          "left": {
+            "kind": "literal",
+            "value": 61,
+            "valueType": "byte"
+          },
+          "right": {
+            "kind": "ref",
+            "path": "bytes"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "name is all of bytes and value is the empty byte sequence.",
+          "target": "name, value"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Otherwise, let name have the value of bytes and let value be the empty byte sequence",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.plus-to-space",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Every 0x2B (+) in name and value becomes 0x20 (SP).",
+          "target": "name, value"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Replace any 0x2B (+) in name and value with 0x20 (SP)",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.decode",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "nameString and valueString are the UTF-8 decode (without BOM) of the percent-decoding of name and value.",
+          "target": "nameString, valueString"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let nameString and valueString be the result of running UTF-8 decode without BOM on the percent-decoding of name and value, respectively",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.append",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "The tuple (nameString, valueString) is appended to output.",
+          "target": "output"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Append (nameString, valueString) to output",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    },
+    {
+      "id": "urlencoded.parse.return",
+      "section": "urlencoded-parsing",
+      "subject": "concept-urlencoded-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The list output.",
+          "value": {
+            "kind": "ref",
+            "path": "output"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return output",
+          "anchor": "concept-urlencoded-parser"
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,12 @@
 [project]
 name = "nist-mrs"
 version = "0.1.0"
-description = "Machine-readable specification pipeline: spec HTML to MRS JSON and back, verified against the original."
+description = "Machine-readable specifications: WHATWG requirements captured as validated JSON records and checked against the original spec."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
   "beautifulsoup4>=4.12",
-  "lxml>=5.0",
   "html5lib>=1.1",
   "jsonschema>=4.22",
 ]

@@ -1,0 +1,126 @@
+{
+  "section": "the-collapsing-table-quirk",
+  "concepts": [
+    {
+      "id": "the-collapsing-table-quirk",
+      "name": "collapsing table quirk",
+      "kind": "behavior",
+      "anchor": "the-collapsing-table-quirk",
+      "description": "An empty table collapses to zero height with no border."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "collapsing-table.collapse",
+      "subject": "the-collapsing-table-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode; table's display is table; it has no child row group, header group, footer group, or caption box; and no child column group box that has a child column box.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "quirks",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "table.display"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "table",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "hasChildBox",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "table"
+                    },
+                    {
+                      "kind": "literal",
+                      "value": [
+                        "table-row-group",
+                        "table-header-group",
+                        "table-footer-group",
+                        "table-caption"
+                      ],
+                      "valueType": "list"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "hasChildColumnGroupWithColumn",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "table"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The table's used height is 0.",
+          "target": "table.height",
+          "value": {
+            "kind": "literal",
+            "value": 0,
+            "valueType": "integer"
+          }
+        },
+        {
+          "kind": "constrains",
+          "summary": "The table's used border-style is none.",
+          "target": "table.borderStyle",
+          "value": {
+            "kind": "literal",
+            "value": "none",
+            "valueType": "state"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode, an element table that matches all of the following conditions must have a used value of the height property of 0 and a used value of the border-style property of none",
+          "anchor": "the-collapsing-table-quirk"
+        }
+      ]
+    }
+  ]
+}

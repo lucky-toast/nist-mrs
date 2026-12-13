@@ -1,0 +1,71 @@
+{
+  "section": "api",
+  "concepts": [
+    {
+      "id": "api",
+      "name": "URL API",
+      "kind": "behavior",
+      "anchor": "api",
+      "description": "The Web IDL based API (URL and URLSearchParams) through which scripts use the URL Standard."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "api.browser-must-support",
+      "section": "api",
+      "subject": "api",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Browser user agents provide the URL API."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "This section uses terminology from Web IDL. Browser user agents must support this API. JavaScript implementations should support this API. Other user agents or programming languages are encouraged to use an API suitable to their needs, which might not be this one. [WEBIDL]"
+        }
+      ]
+    },
+    {
+      "id": "api.js-should-support",
+      "section": "api",
+      "subject": "api",
+      "conformanceClass": "implementation",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "JavaScript implementations provide the URL API."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "JavaScript implementations should support this API"
+        }
+      ]
+    },
+    {
+      "id": "api.other-encouraged",
+      "section": "api",
+      "subject": "api",
+      "conformanceClass": "implementation",
+      "level": "MAY",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Other user agents and programming languages are encouraged to use an API suited to their needs, which might not be this one."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Other user agents or programming languages are encouraged to use an API suitable to their needs, which might not be this one"
+        }
+      ]
+    }
+  ]
+}
