@@ -47,13 +47,13 @@ in `build/quirks/`:
 |---|---|
 | Spec | Title, status, metadata, abstract |
 | Sections | Number, title, flags, nested sections, content blocks |
-| Blocks | Paragraphs (with note, example, and issue variants), lists, definition lists, containers |
+| Blocks | Paragraphs, lists, definition lists, containers, tables, and preformatted Web IDL or code |
 | Inline | Text, definitions, links to defined terms, section and bibliography references, formatting |
 | Shared tables | Cross-references to other specs, bibliography, requirements |
 
 Anything that can be derived is generated rather than stored: section numbers in headings,
 the table of contents, self-links, `ref-for-…` back-reference ids, section-reference link
-text, and the index. Requirements carry an `appliesWhen` predicate in the abstract syntax tree
+text, the index of local and external terms, and the IDL index. Requirements carry an `appliesWhen` predicate in the abstract syntax tree
 shape from NIST IR 8616 Appendix A.2.
 
 See [docs/PLAN.md](docs/PLAN.md) for how each stage maps to the NIST process and
@@ -64,6 +64,13 @@ See [docs/PLAN.md](docs/PLAN.md) for how each stage maps to the NIST process and
 | Spec | Source | Status |
 |---|---|---|
 | [Quirks Mode](https://quirks.spec.whatwg.org/) | `specs/quirks` | Exact match |
+| [Storage](https://storage.spec.whatwg.org/) | `specs/storage` | Exact match |
+| [Fullscreen API](https://fullscreen.spec.whatwg.org/) | `specs/fullscreen` | Exact match |
+| [Console](https://console.spec.whatwg.org/) | `specs/console` | Exact match |
+
+Each source is rendered locally from the upstream Bikeshed file at a pinned commit; see the
+`SOURCE.md` beside it. To add a spec, render it the same way into
+`specs/<name>/source/<name>.html`, run `mrs extract`, then `mrs build`.
 
 ## Development
 

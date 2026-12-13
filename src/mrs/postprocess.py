@@ -19,17 +19,29 @@ def circled(number: int) -> str:
 
 def assign_backreference_ids(document: BeautifulSoup) -> int:
     seen: Counter = Counter()
-    assigned = 0
-    for anchor in document.select("a[data-link-type][href]"):
-        if anchor["data-link-type"] == "biblio" or anchor.has_attr("id"):
-            continue
-        fragment = anchor["href"].partition("#")[2]
-        base = f"ref-for-{fragment}"
+    anchors = [anchor for anchor in document.find_all("a", href=True) if not anchor.has_attr("id") and not in_generated_listing(anchor)]
+    links = [anchor for anchor in anchors if is_link_reference(anchor)]
+    heading_self_links = [anchor for anchor in anchors if is_dfn_heading_self_link(anchor)]
+    for anchor in links + heading_self_links:
+        base = f"ref-for-{anchor['href'].partition('#')[2]}"
         count = seen[base]
         anchor["id"] = base if count == 0 else f"{base}{circled(count)}"
         seen[base] += 1
-        assigned += 1
-    return assigned
+    return len(links) + len(heading_self_links)
+
+
+def is_link_reference(anchor) -> bool:
+    return anchor.has_attr("data-link-type") and anchor["data-link-type"] != "biblio"
+
+
+def is_dfn_heading_self_link(anchor) -> bool:
+    return "self-link" in anchor.get("class", []) and anchor.parent.has_attr("data-dfn-type")
+
+
+def in_generated_listing(anchor) -> bool:
+    for heading in anchor.find_all_previous(["h2"], limit=1):
+        return heading.get("id") == "idl-index"
+    return False
 
 
 def broken_internal_anchors(document: BeautifulSoup) -> list[str]:

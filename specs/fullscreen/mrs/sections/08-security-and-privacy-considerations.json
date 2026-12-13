@@ -1,0 +1,204 @@
+{
+  "id": "security-and-privacy-considerations",
+  "title": [
+    "Security and Privacy Considerations"
+  ],
+  "number": "8",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "User agents should ensure, e.g. by means of an overlay, that the end user is aware something is displayed fullscreen. User agents should provide a means of exiting fullscreen that always works and advertise this to the user. This is to prevent a site from spoofing the end user by recreating the user agent or even operating system environment when fullscreen. See also the definition of ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#dom-element-requestfullscreen",
+              "linkType": "idl",
+              "content": [
+                "requestFullscreen()"
+              ]
+            }
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "To enable content in a ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#child-navigable",
+          "linkType": "dfn",
+          "content": [
+            "child navigable"
+          ]
+        },
+        " to go fullscreen, it needs to be specifically allowed via permissions policy, either through the ",
+        {
+          "kind": "code",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-allowfullscreen",
+              "linkType": "element-sub",
+              "content": [
+                "allowfullscreen"
+              ]
+            }
+          ]
+        },
+        " attribute of the HTML ",
+        {
+          "kind": "code",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element",
+              "linkType": "element",
+              "content": [
+                "iframe"
+              ]
+            }
+          ]
+        },
+        " element, or an appropriate declaration in the ",
+        {
+          "kind": "code",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-allow",
+              "linkType": "element-sub",
+              "content": [
+                "allow"
+              ]
+            }
+          ]
+        },
+        " attribute of the HTML ",
+        {
+          "kind": "code",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element",
+              "linkType": "element",
+              "content": [
+                "iframe"
+              ]
+            }
+          ]
+        },
+        " element, or through a `",
+        {
+          "kind": "xref",
+          "href": "https://w3c.github.io/webappsec-permissions-policy/#permissions-policy-header",
+          "linkType": "http-header",
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "Permissions-Policy"
+              ]
+            }
+          ]
+        },
+        "` HTTP header delivered with the ",
+        {
+          "kind": "xref",
+          "href": "https://dom.spec.whatwg.org/#concept-document",
+          "linkType": "dfn",
+          "content": [
+            "document"
+          ]
+        },
+        " through which it is nested."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This prevents e.g. content from third parties to go fullscreen without explicit permission."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "When applying a ",
+        {
+          "kind": "xref",
+          "href": "#keyboard-lock",
+          "linkType": "dfn",
+          "content": [
+            "keyboard lock"
+          ]
+        },
+        ", only a limited set of keys, primarily those not involving system control or privacy risks (like Alt+Tab, Ctrl+Alt+Del), can be locked via the API."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "When applying a ",
+        {
+          "kind": "xref",
+          "href": "#keyboard-lock",
+          "linkType": "dfn",
+          "content": [
+            "keyboard lock"
+          ]
+        },
+        ", user agents should implement safeguards to prevent abuse of this feature, such as allowing users to override the lock."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "User agents may provide a user preference to ignore ",
+        {
+          "kind": "xref",
+          "href": "#keyboard-lock",
+          "linkType": "dfn",
+          "content": [
+            "keyboard lock"
+          ]
+        },
+        " (with any granularity, e.g. for a specific site, or globally). Similarly, some platforms might not have a keyboard, where user agents may ignore the ",
+        {
+          "kind": "xref",
+          "href": "#keyboard-lock",
+          "linkType": "dfn",
+          "content": [
+            "keyboard lock"
+          ]
+        },
+        " state. However, this should not affect the web-observable behavior of the ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#dom-element-requestfullscreen",
+              "linkType": "idl",
+              "content": [
+                "requestFullscreen()"
+              ]
+            }
+          ]
+        },
+        " method or be exposed in other ways, to avoid fingerprinting."
+      ]
+    }
+  ],
+  "sections": []
+}

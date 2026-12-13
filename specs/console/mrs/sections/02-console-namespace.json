@@ -1,0 +1,4388 @@
+{
+  "id": "console-namespace",
+  "title": [
+    "Namespace ",
+    {
+      "kind": "code",
+      "attrs": {
+        "class": "idl"
+      },
+      "content": [
+        {
+          "kind": "xref",
+          "href": "#namespacedef-console",
+          "linkType": "idl",
+          "content": [
+            "console"
+          ]
+        }
+      ]
+    }
+  ],
+  "number": "1",
+  "oldIds": [
+    "console-interface"
+  ],
+  "content": [
+    {
+      "kind": "preformatted",
+      "class": "def highlight idl",
+      "attrs": {
+        "data-language": "webidl"
+      },
+      "content": [
+        "[Exposed=*]\nnamespace ",
+        {
+          "kind": "dfn",
+          "id": "namespacedef-console",
+          "dfnType": "namespace",
+          "export": true,
+          "attrs": {
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "console"
+              ]
+            }
+          ]
+        },
+        " { // but see namespace object requirements below\n  // Logging\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#assert",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "assert"
+          ]
+        },
+        "(optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-boolean",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "boolean"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-assert-condition-data-condition",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/assert(condition, ...data), console/assert(condition), console/assert()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "condition"
+              ]
+            }
+          ]
+        },
+        " = false, ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-assert-condition-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/assert(condition, ...data), console/assert(condition), console/assert()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#clear",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "clear"
+          ]
+        },
+        "();\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#debug",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "debug"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-debug-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/debug(...data), console/debug()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#error",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "error"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-error-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/error(...data), console/error()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#info",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "info"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-info-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/info(...data), console/info()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#log",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "log"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-log-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/log(...data), console/log()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#table",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "table"
+          ]
+        },
+        "(optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-table-tabulardata-properties-tabulardata",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/table(tabularData, properties), console/table(tabularData), console/table()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "tabularData"
+              ]
+            }
+          ]
+        },
+        ", optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-sequence",
+          "linkType": "dfn",
+          "content": [
+            "sequence"
+          ]
+        },
+        "<",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-DOMString",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "DOMString"
+          ]
+        },
+        "> ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-table-tabulardata-properties-properties",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/table(tabularData, properties), console/table(tabularData), console/table()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "properties"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#trace",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "trace"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-trace-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/trace(...data), console/trace()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#warn",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "warn"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-warn-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/warn(...data), console/warn()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#dir",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "dir"
+          ]
+        },
+        "(optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-dir-item-options-item",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/dir(item, options), console/dir(item), console/dir()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "item"
+              ]
+            }
+          ]
+        },
+        ", optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-object",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "object"
+          ]
+        },
+        "? ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-dir-item-options-options",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/dir(item, options), console/dir(item), console/dir()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "options"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#dirxml",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "dirxml"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-dirxml-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/dirxml(...data), console/dirxml()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n\n  // Counting\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#count",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "count"
+          ]
+        },
+        "(optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-DOMString",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "DOMString"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-count-label-label",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/count(label), console/count()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "label"
+              ]
+            }
+          ]
+        },
+        " = \"default\");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#countreset",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "countReset"
+          ]
+        },
+        "(optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-DOMString",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "DOMString"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-countreset-label-label",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/countReset(label), console/countReset()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "label"
+              ]
+            }
+          ]
+        },
+        " = \"default\");\n\n  // Grouping\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#group",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "group"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-group-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/group(...data), console/group()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#groupcollapsed",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "groupCollapsed"
+          ]
+        },
+        "(",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-groupcollapsed-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/groupCollapsed(...data), console/groupCollapsed()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#groupend",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "groupEnd"
+          ]
+        },
+        "();\n\n  // Timing\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#time",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "time"
+          ]
+        },
+        "(optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-DOMString",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "DOMString"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-time-label-label",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/time(label), console/time()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "label"
+              ]
+            }
+          ]
+        },
+        " = \"default\");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#timelog",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "timeLog"
+          ]
+        },
+        "(optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-DOMString",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "DOMString"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-timelog-label-data-label",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/timeLog(label, ...data), console/timeLog(label), console/timeLog()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "label"
+              ]
+            }
+          ]
+        },
+        " = \"default\", ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-any",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "any"
+          ]
+        },
+        "... ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-timelog-label-data-data",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/timeLog(label, ...data), console/timeLog(label), console/timeLog()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "data"
+              ]
+            }
+          ]
+        },
+        ");\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "undefined"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#timeend",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "timeEnd"
+          ]
+        },
+        "(optional ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-DOMString",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "DOMString"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-console-timeend-label-label",
+          "dfnType": "argument",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "console/timeEnd(label), console/timeEnd()",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "label"
+              ]
+            }
+          ]
+        },
+        " = \"default\");\n};\n"
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "note",
+      "content": [
+        "For historical reasons, ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#namespacedef-console",
+              "linkType": "idl",
+              "content": [
+                "console"
+              ]
+            }
+          ]
+        },
+        " is lowercased."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "note",
+      "content": [
+        "It is important that ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#namespacedef-console",
+              "linkType": "idl",
+              "content": [
+                "console"
+              ]
+            }
+          ]
+        },
+        " is always visible and usable to scripts, even if the developer console has not been opened or does not exist."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "For historical web-compatibility reasons, the ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#dfn-namespace-object",
+          "linkType": "dfn",
+          "content": [
+            "namespace object"
+          ]
+        },
+        " for ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#namespacedef-console",
+              "linkType": "idl",
+              "content": [
+                "console"
+              ]
+            }
+          ]
+        },
+        " must have as its [[Prototype]] an empty object, created as if by ",
+        {
+          "kind": "xref",
+          "href": "https://tc39.github.io/ecma262/#sec-objectcreate",
+          "linkType": "abstract-op",
+          "content": [
+            "ObjectCreate"
+          ]
+        },
+        "(",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://tc39.github.io/ecma262/#sec-properties-of-the-object-prototype-object",
+              "linkType": "idl",
+              "content": [
+                "%ObjectPrototype%"
+              ]
+            }
+          ]
+        },
+        "), instead of ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://tc39.github.io/ecma262/#sec-properties-of-the-object-prototype-object",
+              "linkType": "idl",
+              "content": [
+                "%ObjectPrototype%"
+              ]
+            }
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "logging",
+      "title": [
+        "Logging functions"
+      ],
+      "number": "1.1",
+      "content": [],
+      "sections": [
+        {
+          "id": "assert",
+          "title": [
+            "assert(",
+            {
+              "kind": "var",
+              "content": [
+                "condition"
+              ]
+            },
+            ", ...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.1",
+          "oldIds": [
+            "dom-console-assert",
+            "assert-condition-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "assert(condition, ...data)|assert(condition)|assert()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "condition"
+                          ]
+                        },
+                        " is true, return."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "message"
+                          ]
+                        },
+                        " be a string without any formatting specifiers indicating generically an assertion failure (such as \"Assertion failed\")."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        " is ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list-is-empty",
+                          "linkType": "dfn",
+                          "content": [
+                            "empty"
+                          ]
+                        },
+                        ", ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list-append",
+                          "linkType": "dfn",
+                          "content": [
+                            "append"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "message"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Otherwise:"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "attrs": {
+                            "data-md": ""
+                          },
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "first"
+                                  ]
+                                },
+                                " be ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "data"
+                                  ]
+                                },
+                                "[0]."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "attrs": {
+                            "data-md": ""
+                          },
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "If ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "first"
+                                  ]
+                                },
+                                " ",
+                                {
+                                  "kind": "xref",
+                                  "href": "https://tc39.github.io/ecma262/#sec-ecmascript-language-types-string-type",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "is not a String"
+                                  ]
+                                },
+                                ", then ",
+                                {
+                                  "kind": "xref",
+                                  "href": "https://infra.spec.whatwg.org/#list-prepend",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "prepend"
+                                  ]
+                                },
+                                " ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "message"
+                                  ]
+                                },
+                                " to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "data"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "attrs": {
+                            "data-md": ""
+                          },
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Otherwise:"
+                              ]
+                            },
+                            {
+                              "kind": "list",
+                              "ordered": true,
+                              "items": [
+                                {
+                                  "attrs": {
+                                    "data-md": ""
+                                  },
+                                  "content": [
+                                    {
+                                      "kind": "paragraph",
+                                      "content": [
+                                        "Let ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "concat"
+                                          ]
+                                        },
+                                        " be the concatenation of ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "message"
+                                          ]
+                                        },
+                                        ", U+003A (:), U+0020 SPACE, and ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "first"
+                                          ]
+                                        },
+                                        "."
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "attrs": {
+                                    "data-md": ""
+                                  },
+                                  "content": [
+                                    {
+                                      "kind": "paragraph",
+                                      "content": [
+                                        "Set ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "data"
+                                          ]
+                                        },
+                                        "[0] to ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "concat"
+                                          ]
+                                        },
+                                        "."
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#logger",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Logger"
+                          ]
+                        },
+                        "(\"assert\", ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        ")."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "clear",
+          "title": [
+            "clear()"
+          ],
+          "number": "1.1.2",
+          "oldIds": [
+            "dom-console-clear"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "clear()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list-empty",
+                          "linkType": "dfn",
+                          "content": [
+                            "Empty"
+                          ]
+                        },
+                        " the appropriate ",
+                        {
+                          "kind": "xref",
+                          "href": "#group-stack",
+                          "linkType": "dfn",
+                          "content": [
+                            "group stack"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If possible for the environment, clear the console. (Otherwise, do nothing.)"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "debug",
+          "title": [
+            "debug(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.3",
+          "oldIds": [
+            "dom-console-debug",
+            "debug-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "debug(...data)|debug()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#logger",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Logger"
+                          ]
+                        },
+                        "(\"debug\", ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        ")."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "error",
+          "title": [
+            "error(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.4",
+          "oldIds": [
+            "dom-console-error",
+            "error-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "error(...data)|error()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#logger",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Logger"
+                          ]
+                        },
+                        "(\"error\", ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        ")."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "info",
+          "title": [
+            "info(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.5",
+          "oldIds": [
+            "dom-console-info",
+            "info-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "info(...data)|info()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#logger",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Logger"
+                          ]
+                        },
+                        "(\"info\", ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        ")."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "log",
+          "title": [
+            "log(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.6",
+          "oldIds": [
+            "dom-console-log",
+            "log-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "log(...data)|log()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#logger",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Logger"
+                          ]
+                        },
+                        "(\"log\", ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        ")."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "table",
+          "title": [
+            "table(",
+            {
+              "kind": "var",
+              "content": [
+                "tabularData"
+              ]
+            },
+            ", ",
+            {
+              "kind": "var",
+              "content": [
+                "properties"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.7",
+          "oldIds": [
+            "dom-console-table",
+            "table-tabulardata-properties"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "table(tabularData, properties)|table(tabularData)|table()"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Try to construct a table with the columns of the properties of ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "tabularData"
+                  ]
+                },
+                " (or use ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "properties"
+                  ]
+                },
+                ") and rows of ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "tabularData"
+                  ]
+                },
+                " and log it with a logLevel of \"log\". Fall back to just logging the argument if it can’t be parsed as tabular."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "class": "XXX",
+              "id": "issue-08647377",
+              "content": [
+                "TODO: This will need a good algorithm."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "trace",
+          "title": [
+            "trace(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.8",
+          "oldIds": [
+            "dom-console-trace",
+            "trace-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "trace(...data)|trace()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "trace"
+                          ]
+                        },
+                        " be some ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#implementation-defined",
+                          "linkType": "dfn",
+                          "content": [
+                            "implementation-defined"
+                          ]
+                        },
+                        ", potentially-interactive representation of the callstack from where this function was called."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Optionally, let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "formattedData"
+                          ]
+                        },
+                        " be the result of ",
+                        {
+                          "kind": "xref",
+                          "href": "#formatter",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Formatter"
+                          ]
+                        },
+                        "(",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        "), and incorporate ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "formattedData"
+                          ]
+                        },
+                        " as a label for ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "trace"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#printer",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Printer"
+                          ]
+                        },
+                        "(\"trace\", « ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "trace"
+                          ]
+                        },
+                        " »)."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "class": "note",
+              "content": [
+                "The identifier of a function printed in a stack trace is ",
+                {
+                  "kind": "xref",
+                  "href": "https://infra.spec.whatwg.org/#implementation-defined",
+                  "linkType": "dfn",
+                  "content": [
+                    "implementation-defined"
+                  ]
+                },
+                ". It is also not guaranteed to be the same identifier that would be seen in ",
+                {
+                  "kind": "code",
+                  "content": [
+                    "new Error().stack"
+                  ]
+                },
+                "."
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "warn",
+          "title": [
+            "warn(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.9",
+          "oldIds": [
+            "dom-console-warn",
+            "warn-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "warn(...data)|warn()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#logger",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Logger"
+                          ]
+                        },
+                        "(\"warn\", ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        ")."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "dir",
+          "title": [
+            "dir(",
+            {
+              "kind": "var",
+              "content": [
+                "item"
+              ]
+            },
+            ", ",
+            {
+              "kind": "var",
+              "content": [
+                "options"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.10",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "dir(item, options)|dir(item)|dir()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "object"
+                          ]
+                        },
+                        " be ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "item"
+                          ]
+                        },
+                        " with ",
+                        {
+                          "kind": "xref",
+                          "href": "#generic-javascript-object-formatting",
+                          "linkType": "dfn",
+                          "content": [
+                            "generic JavaScript object formatting"
+                          ]
+                        },
+                        " applied."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#printer",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Printer"
+                          ]
+                        },
+                        "(\"dir\", « ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "object"
+                          ]
+                        },
+                        " », ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "options"
+                          ]
+                        },
+                        ")."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "dirxml",
+          "title": [
+            "dirxml(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.1.11",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "dirxml(...data)|dirxml()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "finalList"
+                          ]
+                        },
+                        " be a new ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list",
+                          "linkType": "dfn",
+                          "content": [
+                            "list"
+                          ]
+                        },
+                        ", initially empty."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list-iterate",
+                          "linkType": "dfn",
+                          "content": [
+                            "For each"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "item"
+                          ]
+                        },
+                        " of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        ":"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "attrs": {
+                            "data-md": ""
+                          },
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "converted"
+                                  ]
+                                },
+                                " be a DOM tree representation of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "item"
+                                  ]
+                                },
+                                " if possible; otherwise let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "converted"
+                                  ]
+                                },
+                                " be ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "item"
+                                  ]
+                                },
+                                " with ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#optimally-useful-formatting",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "optimally useful formatting"
+                                  ]
+                                },
+                                " applied."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "attrs": {
+                            "data-md": ""
+                          },
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Append ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "converted"
+                                  ]
+                                },
+                                " to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "finalList"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#logger",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Logger"
+                          ]
+                        },
+                        "(\"dirxml\", ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "finalList"
+                          ]
+                        },
+                        ")."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "counting",
+      "title": [
+        "Counting functions"
+      ],
+      "number": "1.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Each ",
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "idl"
+              },
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#namespacedef-console",
+                  "linkType": "idl",
+                  "content": [
+                    "console"
+                  ]
+                }
+              ]
+            },
+            " namespace object has an associated ",
+            {
+              "kind": "dfn",
+              "id": "count-map",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "count map"
+              ]
+            },
+            ", which is a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "map"
+              ]
+            },
+            " of ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#string",
+              "linkType": "dfn",
+              "content": [
+                "strings"
+              ]
+            },
+            " to numbers, initially empty."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "count",
+          "title": [
+            "count(",
+            {
+              "kind": "var",
+              "content": [
+                "label"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.2.1",
+          "oldIds": [
+            "dom-console-count",
+            "count-label"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "count(label)|count()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        " be the associated ",
+                        {
+                          "kind": "xref",
+                          "href": "#count-map",
+                          "linkType": "dfn",
+                          "content": [
+                            "count map"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "] ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#map-exists",
+                          "linkType": "dfn",
+                          "content": [
+                            "exists"
+                          ]
+                        },
+                        ", ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#map-set",
+                          "linkType": "dfn",
+                          "content": [
+                            "set"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "] to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "] + 1."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Otherwise, ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#map-set",
+                          "linkType": "dfn",
+                          "content": [
+                            "set"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "] to 1."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "concat"
+                          ]
+                        },
+                        " be the concatenation of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        ", U+003A (:), U+0020 SPACE, and ",
+                        {
+                          "kind": "xref",
+                          "href": "https://tc39.github.io/ecma262/#sec-tostring",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "ToString"
+                          ]
+                        },
+                        "(",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "])."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#logger",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Logger"
+                          ]
+                        },
+                        "(\"count\", « ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "concat"
+                          ]
+                        },
+                        " »)."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "countreset",
+          "title": [
+            "countReset(",
+            {
+              "kind": "var",
+              "content": [
+                "label"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.2.2",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "countReset(label)|countReset()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        " be the associated ",
+                        {
+                          "kind": "xref",
+                          "href": "#count-map",
+                          "linkType": "dfn",
+                          "content": [
+                            "count map"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "] ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#map-exists",
+                          "linkType": "dfn",
+                          "content": [
+                            "exists"
+                          ]
+                        },
+                        ", ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#map-set",
+                          "linkType": "dfn",
+                          "content": [
+                            "set"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "map"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "] to 0."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Otherwise:"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "attrs": {
+                            "data-md": ""
+                          },
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "message"
+                                  ]
+                                },
+                                " be a string without any formatting specifiers indicating generically that the given label does not have an associated count."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "attrs": {
+                            "data-md": ""
+                          },
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Perform ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#logger",
+                                  "linkType": "abstract-op",
+                                  "content": [
+                                    "Logger"
+                                  ]
+                                },
+                                "(\"countReset\", « ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "message"
+                                  ]
+                                },
+                                " »);"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "grouping",
+      "title": [
+        "Grouping functions"
+      ],
+      "number": "1.3",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "concept-group",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "group"
+              ]
+            },
+            " is an ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#implementation-defined",
+              "linkType": "dfn",
+              "content": [
+                "implementation-defined"
+              ]
+            },
+            ", potentially-interactive view for output produced by calls to ",
+            {
+              "kind": "xref",
+              "href": "#printer",
+              "linkType": "abstract-op",
+              "content": [
+                "Printer"
+              ]
+            },
+            ", with one further level of indentation than its parent. Each ",
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "idl"
+              },
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#namespacedef-console",
+                  "linkType": "idl",
+                  "content": [
+                    "console"
+                  ]
+                }
+              ]
+            },
+            " namespace object has an associated ",
+            {
+              "kind": "dfn",
+              "id": "group-stack",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-lt": "group stack"
+              },
+              "content": [
+                "group stack"
+              ]
+            },
+            ", which is a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#stack",
+              "linkType": "dfn",
+              "content": [
+                "stack"
+              ]
+            },
+            ", initially empty. Only the last ",
+            {
+              "kind": "xref",
+              "href": "#concept-group",
+              "linkType": "dfn",
+              "content": [
+                "group"
+              ]
+            },
+            " in a ",
+            {
+              "kind": "xref",
+              "href": "#group-stack",
+              "linkType": "dfn",
+              "content": [
+                "group stack"
+              ]
+            },
+            " will host output produced by calls to ",
+            {
+              "kind": "xref",
+              "href": "#printer",
+              "linkType": "abstract-op",
+              "content": [
+                "Printer"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "group",
+          "title": [
+            "group(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.3.1",
+          "oldIds": [
+            "dom-console-group",
+            "group-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "group(...data)|group()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " be a new ",
+                        {
+                          "kind": "xref",
+                          "href": "#concept-group",
+                          "linkType": "dfn",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        " is not ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list-is-empty",
+                          "linkType": "dfn",
+                          "content": [
+                            "empty"
+                          ]
+                        },
+                        ", let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "groupLabel"
+                          ]
+                        },
+                        " be the result of ",
+                        {
+                          "kind": "xref",
+                          "href": "#formatter",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Formatter"
+                          ]
+                        },
+                        "(",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        "). Otherwise, let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "groupLabel"
+                          ]
+                        },
+                        " be an implementation-chosen label representing a ",
+                        {
+                          "kind": "xref",
+                          "href": "#concept-group",
+                          "linkType": "dfn",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Incorporate ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "groupLabel"
+                          ]
+                        },
+                        " as a label for ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Optionally, if the environment supports interactive groups, ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " should be expanded by default."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#printer",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Printer"
+                          ]
+                        },
+                        "(\"group\", « ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " »)."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#stack-push",
+                          "linkType": "dfn",
+                          "content": [
+                            "Push"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " onto the appropriate ",
+                        {
+                          "kind": "xref",
+                          "href": "#group-stack",
+                          "linkType": "dfn",
+                          "content": [
+                            "group stack"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "groupcollapsed",
+          "title": [
+            "groupCollapsed(...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.3.2",
+          "oldIds": [
+            "dom-console-groupcollapsed",
+            "groupcollapsed-data"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "groupCollapsed(...data)|groupCollapsed()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " be a new ",
+                        {
+                          "kind": "xref",
+                          "href": "#concept-group",
+                          "linkType": "dfn",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        " is not empty, let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "groupLabel"
+                          ]
+                        },
+                        " be the result of ",
+                        {
+                          "kind": "xref",
+                          "href": "#formatter",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Formatter"
+                          ]
+                        },
+                        "(",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        "). Otherwise, let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "groupLabel"
+                          ]
+                        },
+                        " be an implementation-chosen label representing a ",
+                        {
+                          "kind": "xref",
+                          "href": "#concept-group",
+                          "linkType": "dfn",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Incorporate ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "groupLabel"
+                          ]
+                        },
+                        " as a label for ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Optionally, if the environment supports interactive groups, ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " should be collapsed by default."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#printer",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Printer"
+                          ]
+                        },
+                        "(\"groupCollapsed\", « ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " »)."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#stack-push",
+                          "linkType": "dfn",
+                          "content": [
+                            "Push"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " onto the appropriate ",
+                        {
+                          "kind": "xref",
+                          "href": "#group-stack",
+                          "linkType": "dfn",
+                          "content": [
+                            "group stack"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "groupend",
+          "title": [
+            "groupEnd()"
+          ],
+          "number": "1.3.3",
+          "oldIds": [
+            "dom-console-groupend"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "groupEnd()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#stack-pop",
+                          "linkType": "dfn",
+                          "content": [
+                            "Pop"
+                          ]
+                        },
+                        " the last ",
+                        {
+                          "kind": "xref",
+                          "href": "#concept-group",
+                          "linkType": "dfn",
+                          "content": [
+                            "group"
+                          ]
+                        },
+                        " from the ",
+                        {
+                          "kind": "xref",
+                          "href": "#group-stack",
+                          "linkType": "dfn",
+                          "content": [
+                            "group stack"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "title": [
+        "Timing functions"
+      ],
+      "number": "1.4",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Each ",
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "idl"
+              },
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#namespacedef-console",
+                  "linkType": "idl",
+                  "content": [
+                    "console"
+                  ]
+                }
+              ]
+            },
+            " namespace object has an associated ",
+            {
+              "kind": "dfn",
+              "id": "timer-table",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "timer table"
+              ]
+            },
+            ", which is a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "map"
+              ]
+            },
+            " of ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#string",
+              "linkType": "dfn",
+              "content": [
+                "strings"
+              ]
+            },
+            " to times, initially empty."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "time",
+          "title": [
+            "time(",
+            {
+              "kind": "var",
+              "content": [
+                "label"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.4.1",
+          "oldIds": [
+            "dom-console-time",
+            "time-label"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "time(label)|time()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If the associated ",
+                        {
+                          "kind": "xref",
+                          "href": "#timer-table",
+                          "linkType": "dfn",
+                          "content": [
+                            "timer table"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#map-exists",
+                          "linkType": "dfn",
+                          "content": [
+                            "contains"
+                          ]
+                        },
+                        " an entry with key ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        ", return, optionally reporting a warning to the console indicating that a timer with label ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        " has already been started."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Otherwise, ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#map-set",
+                          "linkType": "dfn",
+                          "content": [
+                            "set"
+                          ]
+                        },
+                        " the value of the entry with key ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        " in the associated ",
+                        {
+                          "kind": "xref",
+                          "href": "#timer-table",
+                          "linkType": "dfn",
+                          "content": [
+                            "timer table"
+                          ]
+                        },
+                        " to the current time."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "timelog",
+          "title": [
+            "timeLog(",
+            {
+              "kind": "var",
+              "content": [
+                "label"
+              ]
+            },
+            ", ...",
+            {
+              "kind": "var",
+              "content": [
+                "data"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.4.2",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "timeLog(label, ...data)|timeLog(label)|timeLog()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "timerTable"
+                          ]
+                        },
+                        " be the associated ",
+                        {
+                          "kind": "xref",
+                          "href": "#timer-table",
+                          "linkType": "dfn",
+                          "content": [
+                            "timer table"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "startTime"
+                          ]
+                        },
+                        " be ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "timerTable"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "]."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "duration"
+                          ]
+                        },
+                        " be a string representing the difference between the current time and ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "startTime"
+                          ]
+                        },
+                        ", in an ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#implementation-defined",
+                          "linkType": "dfn",
+                          "content": [
+                            "implementation-defined"
+                          ]
+                        },
+                        " format."
+                      ]
+                    },
+                    {
+                      "kind": "paragraph",
+                      "class": "example",
+                      "id": "duration-string-example",
+                      "content": [
+                        "\"4650\", \"4650.69 ms\", \"5 seconds\", and \"00:05\" are all reasonable ways of displaying a 4650.69 ms duration."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "concat"
+                          ]
+                        },
+                        " be the concatenation of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        ", U+003A (:), U+0020 SPACE, and ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "duration"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list-prepend",
+                          "linkType": "dfn",
+                          "content": [
+                            "Prepend"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "concat"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "data"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#printer",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Printer"
+                          ]
+                        },
+                        "(\"timeLog\", data)."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "container",
+              "class": "example",
+              "id": "timelog-example",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "data"
+                      ]
+                    },
+                    " parameter in calls to ",
+                    {
+                      "kind": "code",
+                      "attrs": {
+                        "class": "idl"
+                      },
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#timelog",
+                          "linkType": "idl",
+                          "content": [
+                            "timeLog()"
+                          ]
+                        }
+                      ]
+                    },
+                    " is included in the call to ",
+                    {
+                      "kind": "xref",
+                      "href": "#logger",
+                      "linkType": "abstract-op",
+                      "content": [
+                        "Logger"
+                      ]
+                    },
+                    " to make it easier for users to supply intermediate timer logs with some extra data throughout the life of a timer. For example:"
+                  ]
+                },
+                {
+                  "kind": "preformatted",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "attrs": {
+                        "class": "highlight lang-javascript",
+                        "data-language": "javascript"
+                      },
+                      "content": [
+                        "console.time(\"MyTimer\");\nconsole.timeLog(\"MyTimer\", \"Starting application up…\");\n// Perhaps some code runs to bootstrap a complex app\n// ...\nconsole.timeLog(\"MyTimer\", \"UI is setup, making API calls now\");\n// Perhaps some fetch()'s here filling the app with data\n// ...\nconsole.timeEnd(\"MyTimer\");\n"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "timeend",
+          "title": [
+            "timeEnd(",
+            {
+              "kind": "var",
+              "content": [
+                "label"
+              ]
+            },
+            ")"
+          ],
+          "number": "1.4.3",
+          "oldIds": [
+            "dom-console-timeend",
+            "timeend-label"
+          ],
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-for": "console",
+            "data-dfn-type": "method",
+            "data-export": "",
+            "data-lt": "timeEnd(label)|timeEnd()"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "timerTable"
+                          ]
+                        },
+                        " be the associated ",
+                        {
+                          "kind": "xref",
+                          "href": "#timer-table",
+                          "linkType": "dfn",
+                          "content": [
+                            "timer table"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "startTime"
+                          ]
+                        },
+                        " be ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "timerTable"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "]."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#map-remove",
+                          "linkType": "dfn",
+                          "content": [
+                            "Remove"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "timerTable"
+                          ]
+                        },
+                        "[",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        "]."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "duration"
+                          ]
+                        },
+                        " be a string representing the difference between the current time and ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "startTime"
+                          ]
+                        },
+                        ", in an ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#implementation-defined",
+                          "linkType": "dfn",
+                          "content": [
+                            "implementation-defined"
+                          ]
+                        },
+                        " format."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "concat"
+                          ]
+                        },
+                        " be the concatenation of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "label"
+                          ]
+                        },
+                        ", U+003A (:), U+0020 SPACE, and ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "duration"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "attrs": {
+                    "data-md": ""
+                  },
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Perform ",
+                        {
+                          "kind": "xref",
+                          "href": "#printer",
+                          "linkType": "abstract-op",
+                          "content": [
+                            "Printer"
+                          ]
+                        },
+                        "(\"timeEnd\", « ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "concat"
+                          ]
+                        },
+                        " »)."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "class": "note",
+              "content": [
+                "See ",
+                {
+                  "kind": "link",
+                  "href": "https://github.com/whatwg/console/issues/134",
+                  "content": [
+                    "whatwg/console#134"
+                  ]
+                },
+                " for plans to make ",
+                {
+                  "kind": "code",
+                  "attrs": {
+                    "class": "idl"
+                  },
+                  "content": [
+                    {
+                      "kind": "xref",
+                      "href": "#timeend",
+                      "linkType": "idl",
+                      "content": [
+                        "timeEnd()"
+                      ]
+                    }
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "code",
+                  "attrs": {
+                    "class": "idl"
+                  },
+                  "content": [
+                    {
+                      "kind": "xref",
+                      "href": "#timelog",
+                      "linkType": "idl",
+                      "content": [
+                        "timeLog()"
+                      ]
+                    }
+                  ]
+                },
+                " formally report warnings to the console when a given ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "label"
+                  ]
+                },
+                " does not exist in the associated ",
+                {
+                  "kind": "xref",
+                  "href": "#timer-table",
+                  "linkType": "dfn",
+                  "content": [
+                    "timer table"
+                  ]
+                },
+                "."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    }
+  ]
+}

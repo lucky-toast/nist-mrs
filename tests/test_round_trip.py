@@ -1,5 +1,9 @@
 import copy
 
+import pytest
+
+from conftest import SPEC_NAMES, partials, source_html
+
 from mrs.document import MrsDocument
 from mrs.extract import extract
 from mrs.partials import combine, split
@@ -12,23 +16,26 @@ def regenerate(document: dict) -> str:
     return postprocess(render(MrsDocument(document))).html
 
 
-def test_committed_partials_regenerate_the_original_exactly(quirks_html, quirks_partials):
-    report = compare(quirks_html, regenerate(combine(quirks_partials)))
+@pytest.mark.parametrize("name", SPEC_NAMES)
+def test_committed_partials_regenerate_the_original_exactly(name):
+    report = compare(source_html(name), regenerate(combine(partials(name))))
 
     assert report.is_exact, "\n".join(report.diff[:40])
 
 
-def test_extraction_is_lossless_through_split_and_combine(quirks_html, tmp_path):
-    document, unmodeled = extract(quirks_html)
+@pytest.mark.parametrize("name", SPEC_NAMES)
+def test_extraction_is_lossless_through_split_and_combine(name, tmp_path):
+    document, unmodeled = extract(source_html(name))
     split(document, tmp_path)
 
     assert unmodeled == []
     assert combine(tmp_path) == document
 
 
-def test_committed_partials_match_a_fresh_extraction(quirks_html, quirks_partials):
-    document, _ = extract(quirks_html)
-    committed = combine(quirks_partials)
+@pytest.mark.parametrize("name", SPEC_NAMES)
+def test_committed_partials_match_a_fresh_extraction(name):
+    document, _ = extract(source_html(name))
+    committed = combine(partials(name))
     committed.pop("requirements")
 
     assert committed == document

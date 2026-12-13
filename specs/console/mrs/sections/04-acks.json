@@ -1,0 +1,96 @@
+{
+  "id": "acks",
+  "title": [
+    "Acknowledgments"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "The editors would like to thank Boris Zbarsky, Brent S.A. Cowgill, Brian Grinstead, Corey Farwell, Ian Kilpatrick, Jeff Carpenter, Joseph Pecoraro, Justin Woo, Luc Martin, Noah Bass, Paul Irish, Raphaël, and Victor Costan for their contributions to this specification. You are awesome!"
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This standard is written by ",
+        {
+          "kind": "link",
+          "href": "https://terinstock.com",
+          "content": [
+            "Terin Stock"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "mailto:terin@terinstock.com",
+          "content": [
+            "terin@terinstock.com"
+          ]
+        },
+        "), ",
+        {
+          "kind": "link",
+          "href": "http://kowalski.gd",
+          "content": [
+            "Robert Kowalski"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "mailto:rok@kowalski.gd",
+          "content": [
+            "rok@kowalski.gd"
+          ]
+        },
+        "), and ",
+        {
+          "kind": "link",
+          "href": "https://domfarolino.com",
+          "content": [
+            "Dominic Farolino"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "mailto:domfarolino@gmail.com",
+          "content": [
+            "domfarolino@gmail.com"
+          ]
+        },
+        ") with major help from ",
+        {
+          "kind": "link",
+          "href": "https://domenic.me/",
+          "content": [
+            "Domenic Denicola"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "https://google.com",
+          "content": [
+            "Google"
+          ]
+        },
+        ", ",
+        {
+          "kind": "link",
+          "href": "mailto:d@domenic.me",
+          "content": [
+            "d@domenic.me"
+          ]
+        },
+        ")."
+      ]
+    }
+  ],
+  "sections": []
+}

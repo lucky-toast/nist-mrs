@@ -1,0 +1,255 @@
+{
+  "id": "management",
+  "title": [
+    "Management"
+  ],
+  "number": "7",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "Whenever a ",
+        {
+          "kind": "xref",
+          "href": "#storage-bucket",
+          "linkType": "dfn",
+          "content": [
+            "storage bucket"
+          ]
+        },
+        " is cleared by the user agent, it must be cleared in its entirety. User agents should avoid clearing ",
+        {
+          "kind": "xref",
+          "href": "#storage-bucket",
+          "linkType": "dfn",
+          "content": [
+            "storage buckets"
+          ]
+        },
+        " while script that is able to access them is running, unless instructed otherwise by the user."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "If removal of ",
+        {
+          "kind": "xref",
+          "href": "#storage-bucket",
+          "linkType": "dfn",
+          "content": [
+            "storage buckets"
+          ]
+        },
+        " leaves the encompassing ",
+        {
+          "kind": "xref",
+          "href": "#storage-shelf",
+          "linkType": "dfn",
+          "content": [
+            "storage shelf"
+          ]
+        },
+        "’s ",
+        {
+          "kind": "xref",
+          "href": "#bucket-map",
+          "linkType": "dfn",
+          "content": [
+            "bucket map"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#map-is-empty",
+          "linkType": "dfn",
+          "content": [
+            "empty"
+          ]
+        },
+        ", then ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#map-remove",
+          "linkType": "dfn",
+          "content": [
+            "remove"
+          ]
+        },
+        " that ",
+        {
+          "kind": "xref",
+          "href": "#storage-shelf",
+          "linkType": "dfn",
+          "content": [
+            "storage shelf"
+          ]
+        },
+        " and corresponding ",
+        {
+          "kind": "xref",
+          "href": "#storage-key",
+          "linkType": "dfn",
+          "content": [
+            "storage key"
+          ]
+        },
+        " from the encompassing ",
+        {
+          "kind": "xref",
+          "href": "#storage-shed",
+          "linkType": "dfn",
+          "content": [
+            "storage shed"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "storage-pressure",
+      "title": [
+        "Storage pressure"
+      ],
+      "number": "7.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A user agent that comes under storage pressure should clear network state and ",
+            {
+              "kind": "xref",
+              "href": "#bucket",
+              "linkType": "dfn",
+              "content": [
+                "local storage buckets"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#bucket-mode",
+              "linkType": "dfn",
+              "content": [
+                "mode"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "best-effort"
+              ]
+            },
+            "\", ideally prioritizing removal in a manner that least impacts the user."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "If a user agent continues to be under storage pressure, then the user agent should inform the user and offer a way to clear the remaining ",
+            {
+              "kind": "xref",
+              "href": "#bucket",
+              "linkType": "dfn",
+              "content": [
+                "local storage buckets"
+              ]
+            },
+            ", i.e., those whose ",
+            {
+              "kind": "xref",
+              "href": "#bucket-mode",
+              "linkType": "dfn",
+              "content": [
+                "mode"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "persistent"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#session-storage-bucket",
+              "linkType": "dfn",
+              "content": [
+                "Session storage buckets"
+              ]
+            },
+            " must be cleared as ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#traversable-navigable",
+              "linkType": "dfn",
+              "content": [
+                "traversable navigables"
+              ]
+            },
+            " are closed."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "If the user agent allows for revival of ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#traversable-navigable",
+              "linkType": "dfn",
+              "content": [
+                "traversable navigables"
+              ]
+            },
+            ", e.g., through reopening ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#traversable-navigable",
+              "linkType": "dfn",
+              "content": [
+                "traversable navigables"
+              ]
+            },
+            " or continued use of them after restarting the user agent, then clearing necessarily involves a more complex set of heuristics."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "ui-guidelines",
+      "title": [
+        "User interface guidelines"
+      ],
+      "number": "7.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "User agents should offer users the ability to clear network state and storage for individual websites. User agents should not distinguish between network state and storage in their user interface. This ensures network state cannot be used to revive storage and reduces the number of concepts users need to be mindful of."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Credentials should be separated as they contain data the user might not be able to revive, such as an autogenerated password. Permissions are best separated too to avoid inconveniencing the user."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

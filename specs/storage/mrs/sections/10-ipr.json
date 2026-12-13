@@ -1,0 +1,54 @@
+{
+  "id": "ipr",
+  "title": [
+    "Intellectual property rights"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "Copyright © WHATWG (Apple, Google, Mozilla, Microsoft). This work is licensed under a ",
+        {
+          "kind": "link",
+          "href": "https://creativecommons.org/licenses/by/4.0/",
+          "attrs": {
+            "rel": "license"
+          },
+          "content": [
+            "Creative Commons Attribution 4.0 International License"
+          ]
+        },
+        ". To the extent portions of it are incorporated into source code, such portions in the source code are licensed under the ",
+        {
+          "kind": "link",
+          "href": "https://opensource.org/licenses/BSD-3-Clause",
+          "attrs": {
+            "rel": "license"
+          },
+          "content": [
+            "BSD 3-Clause License"
+          ]
+        },
+        " instead."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This is the Living Standard. Those interested in the patent-review version should view the ",
+        {
+          "kind": "link",
+          "href": "/review-drafts/2026-02/",
+          "content": [
+            "Living Standard Review Draft"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "sections": []
+}

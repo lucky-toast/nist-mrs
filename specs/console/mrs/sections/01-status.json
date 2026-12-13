@@ -1,0 +1,33 @@
+{
+  "id": "status",
+  "title": [
+    "Status"
+  ],
+  "flags": [
+    "no-num",
+    "no-toc"
+  ],
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "This specification is an early work in progress that welcomes feedback to refine toward more precise and compatible definitions. It is also the editors' first specification, so please be kind and constructive."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Please join us in the ",
+        {
+          "kind": "link",
+          "href": "https://github.com/whatwg/console/issues",
+          "content": [
+            "issue tracker"
+          ]
+        },
+        " for more discussion."
+      ]
+    }
+  ],
+  "sections": []
+}

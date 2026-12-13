@@ -45,8 +45,30 @@ class Section:
 @dataclass(frozen=True)
 class LocalDefinition:
     id: str
-    content: list
+    text: str
     section_label: str
+    dfn_type: str
+    dfn_for: str | None
+
+    @property
+    def disambiguation(self) -> str:
+        if self.dfn_for is not None:
+            return f"{self.dfn_type} for {', '.join(split_for_values(self.dfn_for))}"
+        return "definition of" if self.dfn_type == "dfn" else f"({self.dfn_type})"
+
+
+def split_for_values(value: str) -> list[str]:
+    values, depth, current = [], 0, ""
+    for character in value:
+        depth += {"(": 1, ")": -1}.get(character, 0)
+        if character == "," and depth == 0:
+            values.append(current.strip())
+            current = ""
+        else:
+            current += character
+    if current.strip():
+        values.append(current.strip())
+    return values
 
 
 class MrsDocument:
@@ -103,12 +125,26 @@ class MrsDocument:
 
     def local_definitions(self) -> list[LocalDefinition]:
         definitions = []
+        previous: Section | None = None
         for section in self.walk():
+            heading_attrs = section.data.get("attrs", {})
+            if "data-dfn-type" in heading_attrs:
+                label = (previous.number if previous else None) or "Unnumbered section"
+                definitions.extend(self._definitions(section.id, heading_attrs, section.title, label))
             label = section.number or "Unnumbered section"
             for node in iter_inline(section.content):
                 if node.get("kind") == "dfn":
-                    definitions.append(LocalDefinition(node["id"], node["content"], label))
-        return sorted(definitions, key=lambda definition: plain_text(definition.content).lower())
+                    attrs = {**node.get("attrs", {}), "data-dfn-type": node["dfnType"]}
+                    definitions.extend(self._definitions(node["id"], attrs, node["content"], label))
+            previous = section
+        return definitions
+
+    @staticmethod
+    def _definitions(definition_id: str, attrs: dict, content: list, label: str) -> list[LocalDefinition]:
+        if attrs["data-dfn-type"] == "argument":
+            return []
+        texts = attrs["data-lt"].split("|") if "data-lt" in attrs else [" ".join(plain_text(content).split())]
+        return [LocalDefinition(definition_id, text, label, attrs["data-dfn-type"], attrs.get("data-dfn-for")) for text in texts]
 
 
 def iter_inline(blocks: list[dict]) -> Iterator[dict]:
@@ -119,7 +155,7 @@ def iter_inline(blocks: list[dict]) -> Iterator[dict]:
 def _iter_nodes(node) -> Iterator[dict]:
     if isinstance(node, dict):
         yield node
-        for key in ("content", "items"):
+        for key in ("content", "items", "groups", "rows", "cells"):
             for child in node.get(key, []) if isinstance(node.get(key), list) else []:
                 yield from _iter_nodes(child)
 
@@ -132,3 +168,16 @@ def plain_text(nodes: list) -> str:
         elif isinstance(node, dict):
             parts.append(plain_text(node.get("content", [])))
     return "".join(parts)
+
+
+def iter_blocks(blocks: list[dict]) -> Iterator[dict]:
+    for block in blocks:
+        yield block
+        for item in block.get("items", []):
+            yield from iter_blocks(item["content"])
+        for group in block.get("groups", []):
+            for row in group["rows"]:
+                for cell in row["cells"]:
+                    yield from iter_blocks(cell["content"])
+        if block["kind"] in ("container", "element"):
+            yield from iter_blocks(block["content"])

@@ -23,3 +23,15 @@ def test_broken_internal_anchors_are_reported():
     document = BeautifulSoup('<p id="here"></p><a href="#here"></a><a href="#gone"></a>', "html5lib")
 
     assert broken_internal_anchors(document) == ["#gone"]
+
+
+def test_heading_self_links_are_numbered_after_every_link():
+    document = BeautifulSoup(
+        '<h4 data-dfn-type="method" id="log">log()<a class="self-link" href="#log"></a></h4>'
+        '<a data-link-type="idl" href="#log"></a>',
+        "html5lib",
+    )
+
+    assign_backreference_ids(document)
+
+    assert document.select_one("a.self-link")["id"] == "ref-for-log①"

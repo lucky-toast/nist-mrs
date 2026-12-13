@@ -45,6 +45,29 @@
       "items": {
         "$ref": "#/$defs/requirement"
       }
+    },
+    "annotations": {
+      "type": "array",
+      "description": "Implementation-status annotations, such as MDN browser compatibility panels.",
+      "items": {
+        "type": "object",
+        "required": [
+          "attrs",
+          "summary"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "attrs": {
+            "$ref": "#/$defs/attrs"
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/inlineNode"
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -244,7 +267,8 @@
         "generated": {
           "enum": [
             "index",
-            "references"
+            "references",
+            "idl-index"
           ],
           "description": "Back matter rebuilt from data rather than stored."
         },
@@ -259,6 +283,21 @@
           "items": {
             "$ref": "#/$defs/section"
           }
+        },
+        "class": {
+          "type": "string",
+          "description": "Extra heading classes, such as dfn-paneled for a heading that defines a term."
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs",
+          "description": "Extra heading attributes, such as data-dfn-type for a heading that defines a term."
+        },
+        "oldIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idType"
+          },
+          "description": "Former ids kept so old links still resolve."
         }
       }
     },
@@ -274,6 +313,10 @@
             "list",
             "definitionList",
             "container",
+            "preformatted",
+            "table",
+            "rule",
+            "element",
             "inline",
             "html"
           ]
@@ -344,6 +387,66 @@
           "if": {
             "properties": {
               "kind": {
+                "const": "preformatted"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/preformatted"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "table"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/table"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "rule"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/rule"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/genericBlock"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
                 "const": "inline"
               }
             },
@@ -379,16 +482,19 @@
         "content"
       ],
       "additionalProperties": false,
+      "description": "Paragraph; class carries roles such as note, example, or issue.",
       "properties": {
         "kind": {
           "const": "paragraph"
         },
-        "variant": {
-          "type": "string",
-          "description": "Paragraph role such as note, example, or big-issue."
+        "class": {
+          "type": "string"
         },
         "id": {
           "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
         },
         "content": {
           "type": "array",
@@ -416,22 +522,16 @@
         "class": {
           "type": "string"
         },
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
+        },
         "items": {
           "type": "array",
           "items": {
-            "type": "object",
-            "required": [
-              "content"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "content": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/block"
-                }
-              }
-            }
+            "$ref": "#/$defs/listItem"
           }
         }
       }
@@ -446,6 +546,15 @@
       "properties": {
         "kind": {
           "const": "definitionList"
+        },
+        "class": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
         },
         "items": {
           "type": "array",
@@ -462,6 +571,15 @@
                   "term",
                   "description"
                 ]
+              },
+              "class": {
+                "type": "string"
+              },
+              "id": {
+                "$ref": "#/$defs/idType"
+              },
+              "attrs": {
+                "$ref": "#/$defs/attrs"
               },
               "content": {
                 "type": "array",
@@ -490,6 +608,9 @@
         },
         "id": {
           "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
         },
         "content": {
           "type": "array",
@@ -579,11 +700,27 @@
             "time",
             "mark",
             "q",
-            "bdi"
+            "bdi",
+            "element"
           ]
         }
       },
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "element"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/genericInline"
+          }
+        },
         {
           "if": {
             "properties": {
@@ -812,6 +949,9 @@
           "items": {
             "$ref": "#/$defs/inlineNode"
           }
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
         }
       }
     },
@@ -830,20 +970,8 @@
         "href": {
           "type": "string"
         },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "rel": {
-          "type": "string"
-        },
-        "hreflang": {
-          "type": "string"
-        },
-        "lang": {
-          "type": "string"
-        },
-        "title": {
-          "type": "string"
+        "attrs": {
+          "$ref": "#/$defs/attrs"
         },
         "content": {
           "type": "array",
@@ -952,6 +1080,7 @@
       "required": [
         "href",
         "term",
+        "linkText",
         "type",
         "spec",
         "biblioKey"
@@ -975,6 +1104,11 @@
         },
         "biblioKey": {
           "type": "string"
+        },
+        "linkText": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical linking text; orders the index."
         }
       }
     },
@@ -990,7 +1124,12 @@
             "authors",
             "title",
             "url"
-          ]
+          ],
+          "not": {
+            "required": [
+              "content"
+            ]
+          }
         },
         {
           "required": [
@@ -1341,6 +1480,234 @@
           "$ref": "#/$defs/logicalExpression"
         }
       ]
+    },
+    "listItem": {
+      "type": "object",
+      "required": [
+        "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      }
+    },
+    "preformatted": {
+      "type": "object",
+      "required": [
+        "kind",
+        "content"
+      ],
+      "additionalProperties": false,
+      "description": "Preformatted text such as Web IDL or code samples; whitespace is significant.",
+      "properties": {
+        "kind": {
+          "const": "preformatted"
+        },
+        "class": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/inlineNode"
+          }
+        }
+      }
+    },
+    "tableCell": {
+      "type": "object",
+      "required": [
+        "header",
+        "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "type": "boolean"
+        },
+        "class": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      }
+    },
+    "tableRow": {
+      "type": "object",
+      "required": [
+        "cells"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tableCell"
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "required": [
+        "kind",
+        "groups"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "table"
+        },
+        "class": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "group",
+              "rows"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "group": {
+                "enum": [
+                  "thead",
+                  "tbody",
+                  "tfoot"
+                ]
+              },
+              "class": {
+                "type": "string"
+              },
+              "id": {
+                "$ref": "#/$defs/idType"
+              },
+              "attrs": {
+                "$ref": "#/$defs/attrs"
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/tableRow"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "rule"
+        }
+      }
+    },
+    "genericBlock": {
+      "type": "object",
+      "required": [
+        "kind",
+        "tag",
+        "content"
+      ],
+      "additionalProperties": false,
+      "description": "An element the model has no specific kind for yet; counted as unmodeled.",
+      "properties": {
+        "kind": {
+          "const": "element"
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        }
+      }
+    },
+    "genericInline": {
+      "type": "object",
+      "required": [
+        "kind",
+        "tag",
+        "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "element"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/inlineNode"
+          }
+        }
+      }
     }
   }
 }

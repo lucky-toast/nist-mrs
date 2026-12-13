@@ -1,7 +1,8 @@
+import re
 from html import escape
 from itertools import groupby
 
-from mrs.document import MrsDocument, Section, plain_text
+from mrs.document import MrsDocument, Section, iter_blocks, plain_text
 
 SECTION_CLASS_ORDER = ("no-num", "no-ref", "no-toc")
 GENERATOR = "nist-mrs (machine-readable specification renderer)"
@@ -38,6 +39,7 @@ class Renderer:
                 *(self._section(section) for section in self.document.authored_sections()),
                 "  </main>",
                 *(self._generated_section(section) for section in self.document.generated_sections()),
+                self._annotations(),
                 " </body>",
                 "</html>",
                 "",
@@ -118,18 +120,22 @@ class Renderer:
     def _heading(self, section: Section) -> str:
         classes = (["algorithm"] if section.algorithm is not None else []) + ["heading"]
         classes += [flag for flag in SECTION_CLASS_ORDER if flag in section.flags] + ["settled"]
+        if section.data.get("class"):
+            classes.append(section.data["class"])
         heading_attributes = {"class": " ".join(classes)}
         if section.algorithm is not None:
             heading_attributes["data-algorithm"] = section.algorithm
         if section.number:
             heading_attributes["data-level"] = section.number
+        heading_attributes.update(section.data.get("attrs", {}))
         heading_attributes["id"] = section.id
         secno = f'<span class="secno">{escape(section.number)}. </span>' if section.number else ""
+        secno += "".join(f'<span class="bs-old-id" id="{attr(old_id)}"></span>' for old_id in section.data.get("oldIds", []))
+        self_link = "" if "no-toc" in section.flags else f'<a class="self-link" href="#{attr(section.id)}"></a>'
         tag = f"h{section.depth + 1}"
         return (
             f"<{tag}{attributes(heading_attributes)}>{secno}"
-            f'<span class="content">{self.inline(section.title)}</span>'
-            f'<a class="self-link" href="#{attr(section.id)}"></a></{tag}>'
+            f'<span class="content">{self.inline(section.title)}</span>{self_link}</{tag}>'
         )
 
     def _section(self, section: Section) -> str:
@@ -142,6 +148,8 @@ class Renderer:
             return self._index(section)
         if section.generated == "references":
             return self._references(section)
+        if section.generated == "idl-index":
+            return self._idl_index(section)
         raise ValueError(f"Unknown generated section {section.generated!r}")
 
     def _child_title(self, section: Section, child_id: str) -> str:
@@ -154,26 +162,58 @@ class Renderer:
         )
 
     def _index(self, section: Section) -> str:
-        local = "".join(
-            f'<li><a href="#{attr(entry.id)}">{self.inline(entry.content)}</a><span>, in § {escape(entry.section_label)}</span>'
-            for entry in self.document.local_definitions()
-        )
-        groups = []
-        references = sorted(self.document.cross_references, key=lambda reference: reference["biblioKey"])
-        for key, members in groupby(references, key=lambda reference: reference["biblioKey"]):
-            terms = "".join(
-                f'<li><span class="dfn-paneled">{escape(term)}</span>'
-                for term in sorted({member["term"] for member in members}, key=index_sort_key)
-            )
-            groups.append(f'<li><a data-link-type="biblio">[{escape(key)}]</a> defines the following terms:<ul>{terms}</ul>')
         return "\n".join(
             [
                 self._back_matter_heading("h2", section.id, plain_text(section.title)),
                 self._back_matter_heading("h3", "index-defined-here", self._child_title(section, "index-defined-here")),
-                f'<ul class="index">{local}</ul>',
+                f'<ul class="index">{self._local_index()}</ul>',
                 self._back_matter_heading("h3", "index-defined-elsewhere", self._child_title(section, "index-defined-elsewhere")),
-                f'<ul class="index">{"".join(groups)}</ul>',
+                f'<ul class="index">{self._external_index()}</ul>',
             ]
+        )
+
+    def _local_index(self) -> str:
+        definitions = sorted(self.document.local_definitions(), key=lambda definition: index_sort_key(definition.text))
+        items = []
+        for text, group in groupby(definitions, key=lambda definition: definition.text):
+            members = list(group)
+            if len(members) == 1:
+                [member] = members
+                items.append(f'<li><a href="#{attr(member.id)}">{escape(text)}</a><span>, in §\u202f{escape(member.section_label)}</span>')
+                continue
+            entries = "".join(
+                f'<li><a href="#{attr(member.id)}">{escape(member.disambiguation)}</a><span>, in §\u202f{escape(member.section_label)}</span>'
+                for member in sorted(members, key=lambda member: member.disambiguation)
+            )
+            items.append(f"<li>{escape(text)}<ul>{entries}</ul>")
+        return "".join(items)
+
+    def _external_index(self) -> str:
+        groups = []
+        references = sorted(self.document.cross_references, key=lambda reference: reference["spec"].upper())
+        for _, grouped in groupby(references, key=lambda reference: reference["spec"].upper()):
+            members = list(grouped)
+            key = members[0]["biblioKey"]
+            ordered = sorted({(member["linkText"], member["term"]) for member in members})
+            terms = "".join(f'<li><span class="dfn-paneled">{external_term(term)}</span>' for _, term in ordered)
+            groups.append(f'<li><a data-link-type="biblio">[{escape(key)}]</a> defines the following terms:<ul>{terms}</ul>')
+        return "".join(groups)
+
+    def _idl_index(self, section: Section) -> str:
+        blocks = [
+            block
+            for owner in self.document.walk()
+            for block in iter_blocks(owner.content)
+            if block["kind"] == "preformatted" and "idl" in block.get("class", "").split()
+        ]
+        listing = "\n\n".join(self.inline(as_index_listing(block["content"])).rstrip() for block in blocks)
+        pre = self._wrap("pre", blocks[0], f"{listing}\n\n") if blocks else ""
+        return "\n".join([self._back_matter_heading("h2", section.id, plain_text(section.title)), pre])
+
+    def _annotations(self) -> str:
+        return "\n".join(
+            f"<details{attributes(annotation['attrs'])}><summary>{self.inline(annotation['summary'])}</summary></details>"
+            for annotation in self.document.data.get("annotations", [])
         )
 
     def _references(self, section: Section) -> str:
@@ -204,33 +244,53 @@ class Renderer:
     def block(self, block: dict) -> str:
         kind = block["kind"]
         if kind == "paragraph":
-            return self._paragraph(block)
+            return self._wrap("p", block, self.inline(block["content"]))
         if kind == "list":
             tag = "ol" if block["ordered"] else "ul"
-            items = "".join(f"<li>{self.blocks(item['content'])}" for item in block["items"])
-            return f"<{tag}{attributes({'class': block.get('class')})}>{items}</{tag}>"
+            items = "".join(self._wrap("li", item, self.blocks(item["content"]), close=False) for item in block["items"])
+            return self._wrap(tag, block, items)
         if kind == "definitionList":
             items = "".join(
-                f"<{'dt' if item['role'] == 'term' else 'dd'}>{self.blocks(item['content'])}" for item in block["items"]
+                self._wrap("dt" if item["role"] == "term" else "dd", item, self.blocks(item["content"]), close=False)
+                for item in block["items"]
             )
-            return f"<dl>{items}</dl>"
+            return self._wrap("dl", block, items)
         if kind == "container":
-            return f"<div{attributes({'class': block.get('class'), 'id': block.get('id')})}>{self.blocks(block['content'])}</div>"
+            return self._wrap("div", block, self.blocks(block["content"]))
+        if kind == "preformatted":
+            return self._wrap("pre", block, self.inline(block["content"]))
+        if kind == "table":
+            return self._wrap("table", block, "".join(self._table_group(group) for group in block["groups"]))
+        if kind == "rule":
+            return "<hr>"
+        if kind == "element":
+            return self._wrap(block["tag"], block, self.blocks(block["content"]))
         if kind == "inline":
             return self.inline(block["content"])
         if kind == "html":
             return block["html"]
         raise ValueError(f"Unknown block kind {kind!r}")
 
-    def _paragraph(self, block: dict) -> str:
-        variant = block.get("variant")
-        paragraph_attributes = {
-            "class": variant,
-            "id": block.get("id"),
-            "role": "note" if variant == "note" else None,
-        }
-        self_link = f'<a class="self-link" href="#{attr(block["id"])}"></a>' if block.get("id") and variant == "example" else ""
-        return f"<p{attributes(paragraph_attributes)}>{self_link}{self.inline(block['content'])}</p>"
+    def _table_group(self, group: dict) -> str:
+        rows = "".join(
+            self._wrap(
+                "tr",
+                row,
+                "".join(self._wrap("th" if cell["header"] else "td", cell, self.blocks(cell["content"])) for cell in row["cells"]),
+            )
+            for row in group["rows"]
+        )
+        return self._wrap(group["group"], group, rows)
+
+    def _wrap(self, tag: str, block: dict, inner: str, close: bool = True) -> str:
+        classes = block.get("class", "")
+        pairs = {"class": classes or None, "id": block.get("id")}
+        if "note" in classes.split():
+            pairs["role"] = "note"
+        pairs.update(block.get("attrs", {}))
+        self_link = f'<a class="self-link" href="#{attr(block["id"])}"></a>' if has_self_link(tag, block) else ""
+        closing = f"</{tag}>" if close else ""
+        return f"<{tag}{attributes(pairs)}>{self_link}{inner}{closing}"
 
     def inline(self, nodes: list, linked: bool = True) -> str:
         return "".join(self._inline_node(node, linked) for node in nodes)
@@ -242,11 +302,10 @@ class Renderer:
         if not linked and kind in ("xref", "link"):
             return f"<span>{self.inline(node['content'], linked)}</span>"
         if kind == "xref":
-            link_attributes = {"class": node.get("class"), "data-link-type": node["linkType"], "href": node["href"]}
-            return f"<a{attributes(link_attributes)}>{self.inline(node['content'])}</a>"
+            link_attributes = {"class": node.get("class"), "data-link-type": node["linkType"], "href": node["href"], **node.get("attrs", {})}
+            return f"<a{attributes(link_attributes)}>{self.inline(node['content'], linked)}</a>"
         if kind == "link":
-            link_attributes = {key: node.get(key) for key in ("href", "id", "rel", "hreflang", "lang", "title")}
-            return f"<a{attributes(link_attributes)}>{self.inline(node['content'])}</a>"
+            return f"<a{attributes({'href': node['href'], **node.get('attrs', {})})}>{self.inline(node['content'], linked)}</a>"
         if kind == "sectionRef":
             target = self.document.section(node["target"])
             label = f"§ {target.number} " if target.number else "§ "
@@ -261,7 +320,8 @@ class Renderer:
             return "<br>"
         if kind == "html":
             return node["html"]
-        return f"<{kind}{attributes(node.get('attrs', {}))}>{self.inline(node['content'], linked)}</{kind}>"
+        tag = node.get("tag", kind)
+        return f"<{tag}{attributes(node.get('attrs', {}))}>{self.inline(node['content'], linked)}</{tag}>"
 
     def _biblio_ref(self, key: str) -> str:
         entry = self.document.biblio_entry(key)
@@ -271,18 +331,52 @@ class Renderer:
         return f'<a{attributes({"data-link-type": "biblio", "href": f"#biblio-{key.lower()}", "title": title})}>[{escape(key)}]</a>'
 
     def _dfn(self, node: dict) -> str:
-        dfn_attributes = {"class": "dfn-paneled", "data-dfn-type": node["dfnType"]}
+        extra = dict(node.get("attrs", {}))
+        dfn_attributes = {"class": " ".join(["dfn-paneled", *filter(None, [extra.pop("class", None)])]), "data-dfn-type": node["dfnType"]}
         if node.get("export") is True:
             dfn_attributes["data-export"] = ""
         elif node.get("export") is False:
             dfn_attributes["data-noexport"] = ""
-        dfn_attributes.update(node.get("attrs", {}))
+        dfn_attributes.update(extra)
         dfn_attributes["id"] = node["id"]
         return f"<dfn{attributes(dfn_attributes)}>{self.inline(node['content'])}</dfn>"
 
 
+SELF_LINKED_CLASSES = frozenset({"example", "issue", "XXX"})
+
+
+def has_self_link(tag: str, block: dict) -> bool:
+    if not block.get("id"):
+        return False
+    return tag == "dt" or bool(SELF_LINKED_CLASSES & set(block.get("class", "").split()))
+
+
+def as_index_listing(nodes: list) -> list:
+    listing = []
+    for node in nodes:
+        if isinstance(node, str):
+            listing.append(node)
+        elif node["kind"] == "dfn":
+            listing.append({"kind": "link", "href": f"#{node['id']}", "content": as_index_listing(node["content"])})
+        elif "content" in node:
+            listing.append({**node, "content": as_index_listing(node["content"])})
+        else:
+            listing.append(node)
+    return listing
+
+
 def index_sort_key(term: str) -> tuple:
-    return (term.lower(), term)
+    return (re.sub(r"[^a-z0-9]", "", term.lower()), term.lower(), term)
+
+
+FOR_SUFFIX = re.compile(r"^(?P<term>.*) (?P<qualifier>\(for .*\))$")
+
+
+def external_term(term: str) -> str:
+    match = FOR_SUFFIX.match(term)
+    if not match:
+        return escape(term)
+    return f"{escape(match.group('term'))} <small>{escape(match.group('qualifier'))}</small>"
 
 
 def render(document: MrsDocument) -> str:

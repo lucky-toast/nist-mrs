@@ -1,0 +1,332 @@
+{
+  "id": "persistence",
+  "title": [
+    "Persistence permission"
+  ],
+  "number": "5",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "A ",
+        {
+          "kind": "xref",
+          "href": "#bucket",
+          "linkType": "dfn",
+          "content": [
+            "local storage bucket"
+          ]
+        },
+        " can only have its ",
+        {
+          "kind": "xref",
+          "href": "#bucket-mode",
+          "linkType": "dfn",
+          "content": [
+            "mode"
+          ]
+        },
+        " change to \"",
+        {
+          "kind": "code",
+          "content": [
+            "persistent"
+          ]
+        },
+        "\" if the user (or user agent on behalf of the user) has granted permission to use the \"",
+        {
+          "kind": "code",
+          "content": [
+            "persistent-storage"
+          ]
+        },
+        "\" ",
+        {
+          "kind": "xref",
+          "href": "https://w3c.github.io/permissions/#dfn-powerful-feature",
+          "linkType": "dfn",
+          "content": [
+            "powerful feature"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "note",
+      "content": [
+        "When granted to an ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin",
+          "linkType": "dfn",
+          "content": [
+            "origin"
+          ]
+        },
+        ", the persistence permission can be used to protect storage from the user agent’s clearing policies. The user agent cannot clear storage marked as persistent without involvement from the ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin",
+          "linkType": "dfn",
+          "content": [
+            "origin"
+          ]
+        },
+        " or user. This makes it particularly useful for resources the user needs to have available while offline or resources the user creates locally."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The \"",
+        {
+          "kind": "code",
+          "content": [
+            "persistent-storage"
+          ]
+        },
+        "\" ",
+        {
+          "kind": "xref",
+          "href": "https://w3c.github.io/permissions/#dfn-powerful-feature",
+          "linkType": "dfn",
+          "content": [
+            "powerful feature"
+          ]
+        },
+        "’s permission-related algorithms, and types are defaulted, except for:"
+      ]
+    },
+    {
+      "kind": "definitionList",
+      "items": [
+        {
+          "role": "term",
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "https://w3c.github.io/permissions/#dfn-permission-state",
+                  "linkType": "dfn",
+                  "content": [
+                    "permission state"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "description",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "\"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "persistent-storage"
+                  ]
+                },
+                "\"'s ",
+                {
+                  "kind": "xref",
+                  "href": "https://w3c.github.io/permissions/#dfn-permission-state",
+                  "linkType": "dfn",
+                  "content": [
+                    "permission state"
+                  ]
+                },
+                " must have the same value for all ",
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+                  "linkType": "dfn",
+                  "content": [
+                    "environment settings objects"
+                  ]
+                },
+                " with a given ",
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin",
+                  "linkType": "dfn",
+                  "content": [
+                    "origin"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "role": "term",
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "https://w3c.github.io/permissions/#dfn-permission-revocation-algorithm",
+                  "linkType": "dfn",
+                  "content": [
+                    "permission revocation algorithm"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "description",
+          "class": "algorithm",
+          "attrs": {
+            "data-algorithm": "permission-revocation"
+          },
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If the result of ",
+                        {
+                          "kind": "xref",
+                          "href": "https://w3c.github.io/permissions/#dfn-getting-the-current-permission-state",
+                          "linkType": "dfn",
+                          "content": [
+                            "getting the current permission state"
+                          ]
+                        },
+                        " with \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "persistent-storage"
+                          ]
+                        },
+                        "\" is \"",
+                        {
+                          "kind": "code",
+                          "attrs": {
+                            "class": "idl"
+                          },
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "https://w3c.github.io/permissions/#dom-permissionstate-granted",
+                              "linkType": "idl",
+                              "content": [
+                                "granted"
+                              ]
+                            }
+                          ]
+                        },
+                        "\", then return."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "shelf"
+                          ]
+                        },
+                        " be the result of running ",
+                        {
+                          "kind": "xref",
+                          "href": "#obtain-a-local-storage-shelf",
+                          "linkType": "dfn",
+                          "content": [
+                            "obtain a local storage shelf"
+                          ]
+                        },
+                        " with ",
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#current-settings-object",
+                          "linkType": "dfn",
+                          "content": [
+                            "current settings object"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "shelf"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "#bucket-map",
+                          "linkType": "dfn",
+                          "content": [
+                            "bucket map"
+                          ]
+                        },
+                        "[\"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "default"
+                          ]
+                        },
+                        "\"]'s ",
+                        {
+                          "kind": "xref",
+                          "href": "#bucket-mode",
+                          "linkType": "dfn",
+                          "content": [
+                            "mode"
+                          ]
+                        },
+                        " to \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "best-effort"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": []
+}

@@ -1,0 +1,4148 @@
+{
+  "id": "model",
+  "title": [
+    "Model"
+  ],
+  "number": "4",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "Standards defining local or session storage APIs will define a ",
+        {
+          "kind": "xref",
+          "href": "#storage-endpoint",
+          "linkType": "dfn",
+          "content": [
+            "storage endpoint"
+          ]
+        },
+        " and ",
+        {
+          "kind": "xref",
+          "href": "#registered-storage-endpoints",
+          "linkType": "dfn",
+          "content": [
+            "register"
+          ]
+        },
+        " it by changing this standard. They will invoke either the ",
+        {
+          "kind": "xref",
+          "href": "#obtain-a-local-storage-bottle-map",
+          "linkType": "dfn",
+          "content": [
+            "obtain a local storage bottle map"
+          ]
+        },
+        " or the ",
+        {
+          "kind": "xref",
+          "href": "#obtain-a-session-storage-bottle-map",
+          "linkType": "dfn",
+          "content": [
+            "obtain a session storage bottle map"
+          ]
+        },
+        " algorithm, which will give them:"
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Failure, which might mean the API has to throw or otherwise indicate there is no storage available for that ",
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+                  "linkType": "dfn",
+                  "content": [
+                    "environment settings object"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "A ",
+                {
+                  "kind": "xref",
+                  "href": "#storage-proxy-map",
+                  "linkType": "dfn",
+                  "content": [
+                    "storage proxy map"
+                  ]
+                },
+                " that operates analogously to a ",
+                {
+                  "kind": "xref",
+                  "href": "https://infra.spec.whatwg.org/#ordered-map",
+                  "linkType": "dfn",
+                  "content": [
+                    "map"
+                  ]
+                },
+                ", which can be used to store data in a manner that suits the API. This standard takes care of isolating that data from other APIs, ",
+                {
+                  "kind": "xref",
+                  "href": "#storage-key",
+                  "linkType": "dfn",
+                  "content": [
+                    "storage keys"
+                  ]
+                },
+                ", and ",
+                {
+                  "kind": "xref",
+                  "href": "#storage-type",
+                  "linkType": "dfn",
+                  "content": [
+                    "storage types"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "note",
+      "content": [
+        "If you are defining a standard for such an API, consider filing an issue against this standard for assistance and review."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        {
+          "kind": "img",
+          "attrs": {
+            "alt": "Storage model diagram (described in the next paragraph).",
+            "crossorigin": "",
+            "height": "815",
+            "src": "assets/model-diagram.svg",
+            "width": "434"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "To isolate this data this standard defines a ",
+        {
+          "kind": "xref",
+          "href": "#storage-shed",
+          "linkType": "dfn",
+          "content": [
+            "storage shed"
+          ]
+        },
+        " which segments ",
+        {
+          "kind": "xref",
+          "href": "#storage-shelf",
+          "linkType": "dfn",
+          "content": [
+            "storage shelves"
+          ]
+        },
+        " by a ",
+        {
+          "kind": "xref",
+          "href": "#storage-key",
+          "linkType": "dfn",
+          "content": [
+            "storage key"
+          ]
+        },
+        ". A ",
+        {
+          "kind": "xref",
+          "href": "#storage-shelf",
+          "linkType": "dfn",
+          "content": [
+            "storage shelf"
+          ]
+        },
+        " in turn consists of a ",
+        {
+          "kind": "xref",
+          "href": "#storage-bucket",
+          "linkType": "dfn",
+          "content": [
+            "storage bucket"
+          ]
+        },
+        " and will likely consist of multiple ",
+        {
+          "kind": "xref",
+          "href": "#storage-bucket",
+          "linkType": "dfn",
+          "content": [
+            "storage buckets"
+          ]
+        },
+        " in the future to allow for different storage policies. And lastly, a ",
+        {
+          "kind": "xref",
+          "href": "#storage-bucket",
+          "linkType": "dfn",
+          "content": [
+            "storage bucket"
+          ]
+        },
+        " consists of ",
+        {
+          "kind": "xref",
+          "href": "#storage-bottle",
+          "linkType": "dfn",
+          "content": [
+            "storage bottles"
+          ]
+        },
+        ", one for each ",
+        {
+          "kind": "xref",
+          "href": "#storage-endpoint",
+          "linkType": "dfn",
+          "content": [
+            "storage endpoint"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "storage-endpoints",
+      "title": [
+        "Storage endpoints"
+      ],
+      "number": "4.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-endpoint",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "storage endpoint"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "#local-storage",
+              "linkType": "dfn",
+              "content": [
+                "local"
+              ]
+            },
+            " or ",
+            {
+              "kind": "xref",
+              "href": "#session-storage",
+              "linkType": "dfn",
+              "content": [
+                "session storage"
+              ]
+            },
+            " API that uses the infrastructure defined by this standard, most notably ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle",
+              "linkType": "dfn",
+              "content": [
+                "storage bottles"
+              ]
+            },
+            ", to keep track of its storage needs."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoint"
+              ]
+            },
+            " has an ",
+            {
+              "kind": "dfn",
+              "id": "storage-endpoint-identifier",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "storage endpoint"
+              },
+              "content": [
+                "identifier"
+              ]
+            },
+            ", which is a ",
+            {
+              "kind": "xref",
+              "href": "#storage-identifier",
+              "linkType": "dfn",
+              "content": [
+                "storage identifier"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoint"
+              ]
+            },
+            " also has ",
+            {
+              "kind": "dfn",
+              "id": "storage-endpoint-types",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "storage endpoint"
+              },
+              "content": [
+                "types"
+              ]
+            },
+            ", which is a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-set",
+              "linkType": "dfn",
+              "content": [
+                "set"
+              ]
+            },
+            " of ",
+            {
+              "kind": "xref",
+              "href": "#storage-type",
+              "linkType": "dfn",
+              "content": [
+                "storage types"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoint"
+              ]
+            },
+            " also has a ",
+            {
+              "kind": "dfn",
+              "id": "storage-endpoint-quota",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "storage endpoint"
+              },
+              "content": [
+                "quota"
+              ]
+            },
+            ", which is null or a number representing a recommended ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle-quota",
+              "linkType": "dfn",
+              "content": [
+                "quota"
+              ]
+            },
+            " (in bytes) for each ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle",
+              "linkType": "dfn",
+              "content": [
+                "storage bottle"
+              ]
+            },
+            " corresponding to this ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoint"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-identifier",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "storage identifier"
+              ]
+            },
+            " is an ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ascii-string",
+              "linkType": "dfn",
+              "content": [
+                "ASCII string"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-type",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "storage type"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "local"
+              ]
+            },
+            "\" or \"",
+            {
+              "kind": "code",
+              "content": [
+                "session"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "registered-storage-endpoints",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "registered storage endpoints"
+              ]
+            },
+            " are a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-set",
+              "linkType": "dfn",
+              "content": [
+                "set"
+              ]
+            },
+            " of ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoints"
+              ]
+            },
+            " defined by the following table:"
+          ]
+        },
+        {
+          "kind": "table",
+          "groups": [
+            {
+              "group": "tbody",
+              "rows": [
+                {
+                  "cells": [
+                    {
+                      "header": true,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#storage-endpoint-identifier",
+                              "linkType": "dfn",
+                              "content": [
+                                "Identifier"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#storage-endpoint-types",
+                              "linkType": "dfn",
+                              "content": [
+                                "Type"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#storage-endpoint-quota",
+                              "linkType": "dfn",
+                              "content": [
+                                "Quota"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "caches"
+                              ]
+                            },
+                            "\""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "« \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "local"
+                              ]
+                            },
+                            "\" »"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "null"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "indexedDB"
+                              ]
+                            },
+                            "\""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "« \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "local"
+                              ]
+                            },
+                            "\" »"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "null"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "localStorage"
+                              ]
+                            },
+                            "\""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "« \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "local"
+                              ]
+                            },
+                            "\" »"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "5 × 2",
+                            {
+                              "kind": "sup",
+                              "content": [
+                                "20"
+                              ]
+                            },
+                            " (i.e., 5 mebibytes)"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "serviceWorkerRegistrations"
+                              ]
+                            },
+                            "\""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "« \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "local"
+                              ]
+                            },
+                            "\" »"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "null"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "sessionStorage"
+                              ]
+                            },
+                            "\""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "« \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "session"
+                              ]
+                            },
+                            "\" »"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "5 × 2",
+                            {
+                              "kind": "sup",
+                              "content": [
+                                "20"
+                              ]
+                            },
+                            " (i.e., 5 mebibytes)"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "As mentioned, standards can use these ",
+            {
+              "kind": "xref",
+              "href": "#storage-identifier",
+              "linkType": "dfn",
+              "content": [
+                "storage identifiers"
+              ]
+            },
+            " with ",
+            {
+              "kind": "xref",
+              "href": "#obtain-a-local-storage-bottle-map",
+              "linkType": "dfn",
+              "content": [
+                "obtain a local storage bottle map"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "#obtain-a-session-storage-bottle-map",
+              "linkType": "dfn",
+              "content": [
+                "obtain a session storage bottle map"
+              ]
+            },
+            ". It is anticipated that some APIs will be applicable to both ",
+            {
+              "kind": "xref",
+              "href": "#storage-type",
+              "linkType": "dfn",
+              "content": [
+                "storage types"
+              ]
+            },
+            " going forward."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "storage-keys",
+      "title": [
+        "Storage keys"
+      ],
+      "number": "4.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-key",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "storage key"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#tuple",
+              "linkType": "dfn",
+              "content": [
+                "tuple"
+              ]
+            },
+            " consisting of an ",
+            {
+              "kind": "dfn",
+              "id": "storage-key-origin",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "storage key"
+              },
+              "content": [
+                "origin"
+              ]
+            },
+            " (an ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin",
+              "linkType": "dfn",
+              "content": [
+                "origin"
+              ]
+            },
+            "). ",
+            {
+              "kind": "biblioRef",
+              "key": "HTML"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#storage-key",
+              "linkType": "dfn",
+              "content": [
+                "storage key"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "u",
+              "attrs": {
+                "class": "link-error",
+                "title": "LINK ERROR: No 'dfn' refs found for 'equality'."
+              },
+              "content": [
+                "equality"
+              ]
+            },
+            ", given ",
+            {
+              "kind": "xref",
+              "href": "#storage-key",
+              "linkType": "dfn",
+              "content": [
+                "storage keys"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "A"
+              ]
+            },
+            " and ",
+            {
+              "kind": "var",
+              "content": [
+                "B"
+              ]
+            },
+            ", returns true if ",
+            {
+              "kind": "var",
+              "content": [
+                "A"
+              ]
+            },
+            " ",
+            {
+              "kind": "xref",
+              "href": "#storage-key-equal",
+              "linkType": "dfn",
+              "content": [
+                "equals"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "B"
+              ]
+            },
+            "; otherwise false."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "XXX",
+          "id": "issue-a7c59b10",
+          "content": [
+            "This is expected to change; see ",
+            {
+              "kind": "link",
+              "href": "https://privacycg.github.io/storage-partitioning/",
+              "content": [
+                "Client-Side Storage Partitioning"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "algorithm",
+          "attrs": {
+            "data-algorithm": "obtain a storage key"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "To ",
+                {
+                  "kind": "dfn",
+                  "id": "obtain-a-storage-key",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "content": [
+                    "obtain a storage key"
+                  ]
+                },
+                ", given an ",
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment",
+                  "linkType": "dfn",
+                  "content": [
+                    "environment"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "environment"
+                  ]
+                },
+                ":"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "key"
+                          ]
+                        },
+                        " be the result of running ",
+                        {
+                          "kind": "xref",
+                          "href": "#obtain-a-storage-key-for-non-storage-purposes",
+                          "linkType": "dfn",
+                          "content": [
+                            "obtain a storage key for non-storage purposes"
+                          ]
+                        },
+                        " with ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "environment"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "key"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "#storage-key-origin",
+                          "linkType": "dfn",
+                          "content": [
+                            "origin"
+                          ]
+                        },
+                        " is an ",
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin-opaque",
+                          "linkType": "dfn",
+                          "content": [
+                            "opaque origin"
+                          ]
+                        },
+                        ", then return failure."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If the user has disabled storage, then return failure."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "key"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "algorithm",
+          "attrs": {
+            "data-algorithm": "obtain a storage key for non-storage purposes"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "To ",
+                {
+                  "kind": "dfn",
+                  "id": "obtain-a-storage-key-for-non-storage-purposes",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "content": [
+                    "obtain a storage key for non-storage purposes"
+                  ]
+                },
+                ", given an ",
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment",
+                  "linkType": "dfn",
+                  "content": [
+                    "environment"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "environment"
+                  ]
+                },
+                ":"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "origin"
+                          ]
+                        },
+                        " be ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "environment"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin",
+                          "linkType": "dfn",
+                          "content": [
+                            "origin"
+                          ]
+                        },
+                        " if ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "environment"
+                          ]
+                        },
+                        " is an ",
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+                          "linkType": "dfn",
+                          "content": [
+                            "environment settings object"
+                          ]
+                        },
+                        "; otherwise ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "environment"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-environment-creation-url",
+                          "linkType": "dfn",
+                          "content": [
+                            "creation URL"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "https://url.spec.whatwg.org/#concept-url-origin",
+                          "linkType": "dfn",
+                          "content": [
+                            "origin"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return a ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#tuple",
+                          "linkType": "dfn",
+                          "content": [
+                            "tuple"
+                          ]
+                        },
+                        " consisting of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "origin"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "algorithm",
+          "attrs": {
+            "data-algorithm": "equal",
+            "data-algorithm-for": "storage key"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "To determine whether a ",
+                {
+                  "kind": "xref",
+                  "href": "#storage-key",
+                  "linkType": "dfn",
+                  "content": [
+                    "storage key"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "A"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "dfn",
+                  "id": "storage-key-equal",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "attrs": {
+                    "data-dfn-for": "storage key",
+                    "data-lt": "equal"
+                  },
+                  "content": [
+                    "equals"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "xref",
+                  "href": "#storage-key",
+                  "linkType": "dfn",
+                  "content": [
+                    "storage key"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "B"
+                  ]
+                },
+                ":"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "A"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "#storage-key-origin",
+                          "linkType": "dfn",
+                          "content": [
+                            "origin"
+                          ]
+                        },
+                        " is not ",
+                        {
+                          "kind": "xref",
+                          "href": "https://html.spec.whatwg.org/multipage/browsers.html#same-origin",
+                          "linkType": "dfn",
+                          "content": [
+                            "same origin"
+                          ]
+                        },
+                        " with ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "B"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "#storage-key-origin",
+                          "linkType": "dfn",
+                          "content": [
+                            "origin"
+                          ]
+                        },
+                        ", then return false."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return true."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "storage-sheds",
+      "title": [
+        "Storage sheds"
+      ],
+      "number": "4.3",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-shed",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "storage shed"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "map"
+              ]
+            },
+            " of ",
+            {
+              "kind": "xref",
+              "href": "#storage-key",
+              "linkType": "dfn",
+              "content": [
+                "storage keys"
+              ]
+            },
+            " to ",
+            {
+              "kind": "xref",
+              "href": "#storage-shelf",
+              "linkType": "dfn",
+              "content": [
+                "storage shelves"
+              ]
+            },
+            ". It is initially empty."
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#user-agent",
+              "linkType": "dfn",
+              "content": [
+                "user agent"
+              ]
+            },
+            " holds a ",
+            {
+              "kind": "dfn",
+              "id": "user-agent-storage-shed",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "user agent"
+              },
+              "content": [
+                "storage shed"
+              ]
+            },
+            ", which is a ",
+            {
+              "kind": "xref",
+              "href": "#storage-shed",
+              "linkType": "dfn",
+              "content": [
+                "storage shed"
+              ]
+            },
+            ". A user agent’s ",
+            {
+              "kind": "xref",
+              "href": "#user-agent-storage-shed",
+              "linkType": "dfn",
+              "content": [
+                "storage shed"
+              ]
+            },
+            " holds all ",
+            {
+              "kind": "dfn",
+              "id": "local-storage",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "local storage"
+              ]
+            },
+            " data."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#traversable-navigable",
+              "linkType": "dfn",
+              "content": [
+                "traversable navigable"
+              ]
+            },
+            " holds a ",
+            {
+              "kind": "dfn",
+              "id": "traversable-navigable-storage-shed",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "traversable navigable"
+              },
+              "content": [
+                {
+                  "kind": "span",
+                  "attrs": {
+                    "class": "bs-old-id",
+                    "id": "browsing-session-storage-shed"
+                  },
+                  "content": []
+                },
+                "storage shed"
+              ]
+            },
+            ", which is a ",
+            {
+              "kind": "xref",
+              "href": "#storage-shed",
+              "linkType": "dfn",
+              "content": [
+                "storage shed"
+              ]
+            },
+            ". A ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#traversable-navigable",
+              "linkType": "dfn",
+              "content": [
+                "traversable navigable"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "xref",
+              "href": "#traversable-navigable-storage-shed",
+              "linkType": "dfn",
+              "content": [
+                "storage shed"
+              ]
+            },
+            " holds all ",
+            {
+              "kind": "dfn",
+              "id": "session-storage",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "session storage"
+              ]
+            },
+            " data."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "legacy-clone-a-traversable-storage-shed",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                {
+                  "kind": "span",
+                  "attrs": {
+                    "class": "bs-old-id",
+                    "id": "legacy-clone-a-browsing-session-storage-shed"
+                  },
+                  "content": []
+                },
+                "legacy-clone a traversable storage shed"
+              ]
+            },
+            ", given a ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#traversable-navigable",
+              "linkType": "dfn",
+              "content": [
+                "traversable navigable"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "A"
+              ]
+            },
+            " and a ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#traversable-navigable",
+              "linkType": "dfn",
+              "content": [
+                "traversable navigable"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "B"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#map-iterate",
+                      "linkType": "dfn",
+                      "content": [
+                        "For each"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "key"
+                      ]
+                    },
+                    " → ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "A"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#traversable-navigable-storage-shed",
+                      "linkType": "dfn",
+                      "content": [
+                        "storage shed"
+                      ]
+                    },
+                    ":"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "newShelf"
+                              ]
+                            },
+                            " be the result of running ",
+                            {
+                              "kind": "xref",
+                              "href": "#create-a-storage-shelf",
+                              "linkType": "dfn",
+                              "content": [
+                                "create a storage shelf"
+                              ]
+                            },
+                            " with \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "session"
+                              ]
+                            },
+                            "\"."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Set ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "newShelf"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "#bucket-map",
+                              "linkType": "dfn",
+                              "content": [
+                                "bucket map"
+                              ]
+                            },
+                            "[\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "default"
+                              ]
+                            },
+                            "\"]'s ",
+                            {
+                              "kind": "xref",
+                              "href": "#bottle-map",
+                              "linkType": "dfn",
+                              "content": [
+                                "bottle map"
+                              ]
+                            },
+                            "[\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "sessionStorage"
+                              ]
+                            },
+                            "\"]'s ",
+                            {
+                              "kind": "xref",
+                              "href": "#storage-bottle-map",
+                              "linkType": "dfn",
+                              "content": [
+                                "map"
+                              ]
+                            },
+                            " to a ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#map-clone",
+                              "linkType": "dfn",
+                              "content": [
+                                "clone"
+                              ]
+                            },
+                            " of ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "shelf"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "#bucket-map",
+                              "linkType": "dfn",
+                              "content": [
+                                "bucket map"
+                              ]
+                            },
+                            "[\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "default"
+                              ]
+                            },
+                            "\"]'s ",
+                            {
+                              "kind": "xref",
+                              "href": "#bottle-map",
+                              "linkType": "dfn",
+                              "content": [
+                                "bottle map"
+                              ]
+                            },
+                            "[\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "sessionStorage"
+                              ]
+                            },
+                            "\"]'s ",
+                            {
+                              "kind": "xref",
+                              "href": "#storage-bottle-map",
+                              "linkType": "dfn",
+                              "content": [
+                                "map"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Set ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "B"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "#traversable-navigable-storage-shed",
+                              "linkType": "dfn",
+                              "content": [
+                                "storage shed"
+                              ]
+                            },
+                            "[",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "key"
+                              ]
+                            },
+                            "] to ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "newShelf"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "This is considered legacy as the benefits, if any, do not outweigh the implementation complexity. And therefore it will not be expanded or used outside of ",
+            {
+              "kind": "cite",
+              "content": [
+                "HTML"
+              ]
+            },
+            ". ",
+            {
+              "kind": "biblioRef",
+              "key": "HTML"
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "storage-shelves",
+      "title": [
+        "Storage shelves"
+      ],
+      "number": "4.4",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-shelf",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-lt": "storage shelf|storage shelves"
+              },
+              "content": [
+                {
+                  "kind": "span",
+                  "attrs": {
+                    "class": "bs-old-id",
+                    "id": "site-storage-unit"
+                  },
+                  "content": []
+                },
+                "storage shelf"
+              ]
+            },
+            " exists for each ",
+            {
+              "kind": "xref",
+              "href": "#storage-key",
+              "linkType": "dfn",
+              "content": [
+                "storage key"
+              ]
+            },
+            " within a ",
+            {
+              "kind": "xref",
+              "href": "#storage-shed",
+              "linkType": "dfn",
+              "content": [
+                "storage shed"
+              ]
+            },
+            ". It holds a ",
+            {
+              "kind": "dfn",
+              "id": "bucket-map",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "bucket map"
+              ]
+            },
+            ", which is a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "map"
+              ]
+            },
+            " of ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#string",
+              "linkType": "dfn",
+              "content": [
+                "strings"
+              ]
+            },
+            " to ",
+            {
+              "kind": "xref",
+              "href": "#storage-bucket",
+              "linkType": "dfn",
+              "content": [
+                "storage buckets"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "For now \"",
+            {
+              "kind": "code",
+              "content": [
+                "default"
+              ]
+            },
+            "\" is the only ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#map-key",
+              "linkType": "dfn",
+              "content": [
+                "key"
+              ]
+            },
+            " that exists in a ",
+            {
+              "kind": "xref",
+              "href": "#bucket-map",
+              "linkType": "dfn",
+              "content": [
+                "bucket map"
+              ]
+            },
+            ". See ",
+            {
+              "kind": "link",
+              "href": "https://github.com/whatwg/storage/issues/2",
+              "content": [
+                "issue #2"
+              ]
+            },
+            ". It is given a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#map-value",
+              "linkType": "dfn",
+              "content": [
+                "value"
+              ]
+            },
+            " when a ",
+            {
+              "kind": "xref",
+              "href": "#storage-shelf",
+              "linkType": "dfn",
+              "content": [
+                "storage shelf"
+              ]
+            },
+            " is ",
+            {
+              "kind": "xref",
+              "href": "#obtain-a-storage-shelf",
+              "linkType": "dfn",
+              "content": [
+                "obtained"
+              ]
+            },
+            " for the first time."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "obtain-a-storage-shelf",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "obtain a storage shelf"
+              ]
+            },
+            ", given a ",
+            {
+              "kind": "xref",
+              "href": "#storage-shed",
+              "linkType": "dfn",
+              "content": [
+                "storage shed"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "shed"
+              ]
+            },
+            ", an ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+              "linkType": "dfn",
+              "content": [
+                "environment settings object"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "environment"
+              ]
+            },
+            ", and a ",
+            {
+              "kind": "xref",
+              "href": "#storage-type",
+              "linkType": "dfn",
+              "content": [
+                "storage type"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "type"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "key"
+                      ]
+                    },
+                    " be the result of running ",
+                    {
+                      "kind": "xref",
+                      "href": "#obtain-a-storage-key",
+                      "linkType": "dfn",
+                      "content": [
+                        "obtain a storage key"
+                      ]
+                    },
+                    " with ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "environment"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "key"
+                      ]
+                    },
+                    " is failure, then return failure."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shed"
+                      ]
+                    },
+                    "[",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "key"
+                      ]
+                    },
+                    "] does not ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#map-exists",
+                      "linkType": "dfn",
+                      "content": [
+                        "exist"
+                      ]
+                    },
+                    ", then set ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shed"
+                      ]
+                    },
+                    "[",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "key"
+                      ]
+                    },
+                    "] to the result of running ",
+                    {
+                      "kind": "xref",
+                      "href": "#create-a-storage-shelf",
+                      "linkType": "dfn",
+                      "content": [
+                        "create a storage shelf"
+                      ]
+                    },
+                    " with ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shed"
+                      ]
+                    },
+                    "[",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "key"
+                      ]
+                    },
+                    "]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "obtain-a-local-storage-shelf",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "obtain a local storage shelf"
+              ]
+            },
+            ", given an ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+              "linkType": "dfn",
+              "content": [
+                "environment settings object"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "environment"
+              ]
+            },
+            ", return the result of running ",
+            {
+              "kind": "xref",
+              "href": "#obtain-a-storage-shelf",
+              "linkType": "dfn",
+              "content": [
+                "obtain a storage shelf"
+              ]
+            },
+            " with the user agent’s ",
+            {
+              "kind": "xref",
+              "href": "#user-agent-storage-shed",
+              "linkType": "dfn",
+              "content": [
+                "storage shed"
+              ]
+            },
+            ", ",
+            {
+              "kind": "var",
+              "content": [
+                "environment"
+              ]
+            },
+            ", and \"",
+            {
+              "kind": "code",
+              "content": [
+                "local"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "create-a-storage-shelf",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "create a storage shelf"
+              ]
+            },
+            ", given a ",
+            {
+              "kind": "xref",
+              "href": "#storage-type",
+              "linkType": "dfn",
+              "content": [
+                "storage type"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "type"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " be a new ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-shelf",
+                      "linkType": "dfn",
+                      "content": [
+                        "storage shelf"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Set ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#bucket-map",
+                      "linkType": "dfn",
+                      "content": [
+                        "bucket map"
+                      ]
+                    },
+                    "[\"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "default"
+                      ]
+                    },
+                    "\"] to the result of running ",
+                    {
+                      "kind": "xref",
+                      "href": "#create-a-storage-bucket",
+                      "linkType": "dfn",
+                      "content": [
+                        "create a storage bucket"
+                      ]
+                    },
+                    " with ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "buckets",
+      "title": [
+        "Storage buckets"
+      ],
+      "number": "4.5",
+      "oldIds": [
+        "boxes"
+      ],
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-bucket",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "storage bucket"
+              ]
+            },
+            " is a place for ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoints"
+              ]
+            },
+            " to store data."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#storage-bucket",
+              "linkType": "dfn",
+              "content": [
+                "storage bucket"
+              ]
+            },
+            " has a ",
+            {
+              "kind": "dfn",
+              "id": "bottle-map",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "bottle map"
+              ]
+            },
+            " of ",
+            {
+              "kind": "xref",
+              "href": "#storage-identifier",
+              "linkType": "dfn",
+              "content": [
+                "storage identifiers"
+              ]
+            },
+            " to ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle",
+              "linkType": "dfn",
+              "content": [
+                "storage bottles"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "bucket",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                {
+                  "kind": "span",
+                  "attrs": {
+                    "class": "bs-old-id",
+                    "id": "box"
+                  },
+                  "content": []
+                },
+                "local storage bucket"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "#storage-bucket",
+              "linkType": "dfn",
+              "content": [
+                "storage bucket"
+              ]
+            },
+            " for ",
+            {
+              "kind": "xref",
+              "href": "#local-storage",
+              "linkType": "dfn",
+              "content": [
+                "local storage"
+              ]
+            },
+            " APIs."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#bucket",
+              "linkType": "dfn",
+              "content": [
+                "local storage bucket"
+              ]
+            },
+            " has a ",
+            {
+              "kind": "dfn",
+              "id": "bucket-mode",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "local storage bucket"
+              },
+              "content": [
+                {
+                  "kind": "span",
+                  "attrs": {
+                    "class": "bs-old-id",
+                    "id": "box-mode"
+                  },
+                  "content": []
+                },
+                "mode"
+              ]
+            },
+            ", which is \"",
+            {
+              "kind": "code",
+              "content": [
+                "best-effort"
+              ]
+            },
+            "\" or \"",
+            {
+              "kind": "code",
+              "content": [
+                "persistent"
+              ]
+            },
+            "\". It is initially \"",
+            {
+              "kind": "code",
+              "content": [
+                "best-effort"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "session-storage-bucket",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "session storage bucket"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "#storage-bucket",
+              "linkType": "dfn",
+              "content": [
+                "storage bucket"
+              ]
+            },
+            " for ",
+            {
+              "kind": "xref",
+              "href": "#session-storage",
+              "linkType": "dfn",
+              "content": [
+                "session storage"
+              ]
+            },
+            " APIs."
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "create-a-storage-bucket",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "create a storage bucket"
+              ]
+            },
+            ", given a ",
+            {
+              "kind": "xref",
+              "href": "#storage-type",
+              "linkType": "dfn",
+              "content": [
+                "storage type"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "type"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bucket"
+                      ]
+                    },
+                    " be null."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    " is \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "local"
+                      ]
+                    },
+                    "\", then set ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bucket"
+                      ]
+                    },
+                    " to a new ",
+                    {
+                      "kind": "xref",
+                      "href": "#bucket",
+                      "linkType": "dfn",
+                      "content": [
+                        "local storage bucket"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Otherwise:"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Assert: ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "type"
+                              ]
+                            },
+                            " is \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "session"
+                              ]
+                            },
+                            "\"."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Set ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "bucket"
+                              ]
+                            },
+                            " to a new ",
+                            {
+                              "kind": "xref",
+                              "href": "#session-storage-bucket",
+                              "linkType": "dfn",
+                              "content": [
+                                "session storage bucket"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#list-iterate",
+                      "linkType": "dfn",
+                      "content": [
+                        "For each"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "endpoint"
+                      ]
+                    },
+                    " of ",
+                    {
+                      "kind": "xref",
+                      "href": "#registered-storage-endpoints",
+                      "linkType": "dfn",
+                      "content": [
+                        "registered storage endpoints"
+                      ]
+                    },
+                    " whose ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-endpoint-types",
+                      "linkType": "dfn",
+                      "content": [
+                        "types"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#list-contain",
+                      "linkType": "dfn",
+                      "content": [
+                        "contain"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    ", set ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bucket"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#bottle-map",
+                      "linkType": "dfn",
+                      "content": [
+                        "bottle map"
+                      ]
+                    },
+                    "[",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "endpoint"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-endpoint-identifier",
+                      "linkType": "dfn",
+                      "content": [
+                        "identifier"
+                      ]
+                    },
+                    "] to a new ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-bottle",
+                      "linkType": "dfn",
+                      "content": [
+                        "storage bottle"
+                      ]
+                    },
+                    " whose ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-bottle-quota",
+                      "linkType": "dfn",
+                      "content": [
+                        "quota"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "endpoint"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-endpoint-quota",
+                      "linkType": "dfn",
+                      "content": [
+                        "quota"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bucket"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "storage-bottles",
+      "title": [
+        "Storage bottles"
+      ],
+      "number": "4.6",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-bottle",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "storage bottle"
+              ]
+            },
+            " is a part of a ",
+            {
+              "kind": "xref",
+              "href": "#storage-bucket",
+              "linkType": "dfn",
+              "content": [
+                "storage bucket"
+              ]
+            },
+            " carved out for a single ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoint"
+              ]
+            },
+            ". A ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle",
+              "linkType": "dfn",
+              "content": [
+                "storage bottle"
+              ]
+            },
+            " has a ",
+            {
+              "kind": "dfn",
+              "id": "storage-bottle-map",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "storage bottle"
+              },
+              "content": [
+                "map"
+              ]
+            },
+            ", which is initially an empty ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "map"
+              ]
+            },
+            ". A ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle",
+              "linkType": "dfn",
+              "content": [
+                "storage bottle"
+              ]
+            },
+            " also has a ",
+            {
+              "kind": "dfn",
+              "id": "storage-bottle-proxy-map-reference-set",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "storage bottle"
+              },
+              "content": [
+                "proxy map reference set"
+              ]
+            },
+            ", which is initially an empty ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-set",
+              "linkType": "dfn",
+              "content": [
+                "set"
+              ]
+            },
+            ". A ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle",
+              "linkType": "dfn",
+              "content": [
+                "storage bottle"
+              ]
+            },
+            " also has a ",
+            {
+              "kind": "dfn",
+              "id": "storage-bottle-quota",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "storage bottle"
+              },
+              "content": [
+                "quota"
+              ]
+            },
+            ", which is null or a number representing a conservative estimate of the total amount of bytes it can hold. Null indicates the lack of a limit. ",
+            {
+              "kind": "span",
+              "attrs": {
+                "class": "note"
+              },
+              "content": [
+                "It is still bound by the ",
+                {
+                  "kind": "xref",
+                  "href": "#storage-quota",
+                  "linkType": "dfn",
+                  "content": [
+                    "storage quota"
+                  ]
+                },
+                " of its encompassing ",
+                {
+                  "kind": "xref",
+                  "href": "#storage-shelf",
+                  "linkType": "dfn",
+                  "content": [
+                    "storage shelf"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle",
+              "linkType": "dfn",
+              "content": [
+                "storage bottle"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "xref",
+              "href": "#storage-bottle-map",
+              "linkType": "dfn",
+              "content": [
+                "map"
+              ]
+            },
+            " is where the actual data meant to be stored lives. User agents are expected to store this data, and make it available across ",
+            {
+              "kind": "xref",
+              "href": "https://tc39.github.io/ecma262/#sec-agents",
+              "linkType": "dfn",
+              "content": [
+                "agent"
+              ]
+            },
+            " and even ",
+            {
+              "kind": "xref",
+              "href": "https://tc39.github.io/ecma262/#sec-agent-clusters",
+              "linkType": "dfn",
+              "content": [
+                "agent cluster"
+              ]
+            },
+            " boundaries, in an ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#implementation-defined",
+              "linkType": "dfn",
+              "content": [
+                "implementation-defined"
+              ]
+            },
+            " manner, so that this standard and standards using this standard can access the contents."
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "obtain-a-storage-bottle-map",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "obtain a storage bottle map"
+              ]
+            },
+            ", given a ",
+            {
+              "kind": "xref",
+              "href": "#storage-type",
+              "linkType": "dfn",
+              "content": [
+                "storage type"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "type"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+              "linkType": "dfn",
+              "content": [
+                "environment settings object"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "environment"
+              ]
+            },
+            ", and ",
+            {
+              "kind": "xref",
+              "href": "#storage-identifier",
+              "linkType": "dfn",
+              "content": [
+                "storage identifier"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "identifier"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shed"
+                      ]
+                    },
+                    " be null."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    " is \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "local"
+                      ]
+                    },
+                    "\", then set ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shed"
+                      ]
+                    },
+                    " to the user agent’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#user-agent-storage-shed",
+                      "linkType": "dfn",
+                      "content": [
+                        "storage shed"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Otherwise:"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Assert: ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "type"
+                              ]
+                            },
+                            " is \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "session"
+                              ]
+                            },
+                            "\"."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Set ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "shed"
+                              ]
+                            },
+                            " to ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "environment"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#global-object",
+                              "linkType": "dfn",
+                              "content": [
+                                "global object"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#concept-document-window",
+                              "linkType": "dfn",
+                              "content": [
+                                "associated ",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Document"
+                                  ]
+                                }
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#node-navigable",
+                              "linkType": "dfn",
+                              "content": [
+                                "node navigable"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#nav-traversable",
+                              "linkType": "dfn",
+                              "content": [
+                                "traversable navigable"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "#traversable-navigable-storage-shed",
+                              "linkType": "dfn",
+                              "content": [
+                                "storage shed"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " be the result of running ",
+                    {
+                      "kind": "xref",
+                      "href": "#obtain-a-storage-shelf",
+                      "linkType": "dfn",
+                      "content": [
+                        "obtain a storage shelf"
+                      ]
+                    },
+                    ", with ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shed"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "environment"
+                      ]
+                    },
+                    ", and ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " is failure, then return failure."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bucket"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#bucket-map",
+                      "linkType": "dfn",
+                      "content": [
+                        "bucket map"
+                      ]
+                    },
+                    "[\"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "default"
+                      ]
+                    },
+                    "\"]."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bottle"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bucket"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#bottle-map",
+                      "linkType": "dfn",
+                      "content": [
+                        "bottle map"
+                      ]
+                    },
+                    "[",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "identifier"
+                      ]
+                    },
+                    "]."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "proxyMap"
+                      ]
+                    },
+                    " be a new ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-proxy-map",
+                      "linkType": "dfn",
+                      "content": [
+                        "storage proxy map"
+                      ]
+                    },
+                    " whose ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-proxy-map-backing-map",
+                      "linkType": "dfn",
+                      "content": [
+                        "backing map"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bottle"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-bottle-map",
+                      "linkType": "dfn",
+                      "content": [
+                        "map"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#set-append",
+                      "linkType": "dfn",
+                      "content": [
+                        "Append"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "proxyMap"
+                      ]
+                    },
+                    " to ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "bottle"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#storage-bottle-proxy-map-reference-set",
+                      "linkType": "dfn",
+                      "content": [
+                        "proxy map reference set"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "proxyMap"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "obtain-a-local-storage-bottle-map",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "obtain a local storage bottle map"
+              ]
+            },
+            ", given an ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+              "linkType": "dfn",
+              "content": [
+                "environment settings object"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "environment"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "#storage-identifier",
+              "linkType": "dfn",
+              "content": [
+                "storage identifier"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "identifier"
+              ]
+            },
+            ", return the result of running ",
+            {
+              "kind": "xref",
+              "href": "#obtain-a-storage-bottle-map",
+              "linkType": "dfn",
+              "content": [
+                "obtain a storage bottle map"
+              ]
+            },
+            " with \"",
+            {
+              "kind": "code",
+              "content": [
+                "local"
+              ]
+            },
+            "\", ",
+            {
+              "kind": "var",
+              "content": [
+                "environment"
+              ]
+            },
+            ", and ",
+            {
+              "kind": "var",
+              "content": [
+                "identifier"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "obtain-a-session-storage-bottle-map",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "obtain a session storage bottle map"
+              ]
+            },
+            ", given an ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+              "linkType": "dfn",
+              "content": [
+                "environment settings object"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "environment"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "#storage-identifier",
+              "linkType": "dfn",
+              "content": [
+                "storage identifier"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "identifier"
+              ]
+            },
+            ", return the result of running ",
+            {
+              "kind": "xref",
+              "href": "#obtain-a-storage-bottle-map",
+              "linkType": "dfn",
+              "content": [
+                "obtain a storage bottle map"
+              ]
+            },
+            " with \"",
+            {
+              "kind": "code",
+              "content": [
+                "session"
+              ]
+            },
+            "\", ",
+            {
+              "kind": "var",
+              "content": [
+                "environment"
+              ]
+            },
+            ", and ",
+            {
+              "kind": "var",
+              "content": [
+                "identifier"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "storage-proxy-maps",
+      "title": [
+        "Storage proxy maps"
+      ],
+      "number": "4.7",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "storage-proxy-map",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "storage proxy map"
+              ]
+            },
+            " is equivalent to a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "map"
+              ]
+            },
+            ", except that all operations are instead performed on its ",
+            {
+              "kind": "dfn",
+              "id": "storage-proxy-map-backing-map",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-dfn-for": "storage proxy map"
+              },
+              "content": [
+                "backing map"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "XXX",
+          "id": "issue-ac93b8a2",
+          "content": [
+            "This allows for the ",
+            {
+              "kind": "xref",
+              "href": "#storage-proxy-map-backing-map",
+              "linkType": "dfn",
+              "content": [
+                "backing map"
+              ]
+            },
+            " to be replaced. This is needed for ",
+            {
+              "kind": "link",
+              "href": "https://github.com/whatwg/storage/issues/4",
+              "content": [
+                "issue #4"
+              ]
+            },
+            " and potentially the ",
+            {
+              "kind": "link",
+              "href": "https://privacycg.github.io/storage-access/",
+              "content": [
+                "Storage Access API"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "storage-task-source",
+      "title": [
+        "Storage task source"
+      ],
+      "number": "4.8",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "task-source",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "storage task source"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#task-source",
+              "linkType": "dfn",
+              "content": [
+                "task source"
+              ]
+            },
+            " to be used for all ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-task",
+              "linkType": "dfn",
+              "content": [
+                "tasks"
+              ]
+            },
+            " related to a ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoint"
+              ]
+            },
+            ". In particular those that relate to a ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint",
+              "linkType": "dfn",
+              "content": [
+                "storage endpoint"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "xref",
+              "href": "#storage-endpoint-quota",
+              "linkType": "dfn",
+              "content": [
+                "quota"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "algorithm",
+          "attrs": {
+            "data-algorithm": "queue a storage task"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "To ",
+                {
+                  "kind": "dfn",
+                  "id": "queue-a-storage-task",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "content": [
+                    "queue a storage task"
+                  ]
+                },
+                " given a ",
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#global-object",
+                  "linkType": "dfn",
+                  "content": [
+                    "global object"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "global"
+                  ]
+                },
+                " and a series of steps ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "steps"
+                  ]
+                },
+                ", ",
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-global-task",
+                  "linkType": "dfn",
+                  "content": [
+                    "queue a global task"
+                  ]
+                },
+                " on the ",
+                {
+                  "kind": "xref",
+                  "href": "#task-source",
+                  "linkType": "dfn",
+                  "content": [
+                    "storage task source"
+                  ]
+                },
+                " with ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "global"
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "steps"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

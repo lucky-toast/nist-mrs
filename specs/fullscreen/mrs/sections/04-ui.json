@@ -1,0 +1,145 @@
+{
+  "id": "ui",
+  "title": [
+    "UI"
+  ],
+  "number": "4",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "User agents are encouraged to implement native media fullscreen controls in terms of ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#dom-element-requestfullscreen",
+              "linkType": "idl",
+              "content": [
+                "requestFullscreen()"
+              ]
+            }
+          ]
+        },
+        " and ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#dom-document-exitfullscreen",
+              "linkType": "idl",
+              "content": [
+                "exitFullscreen()"
+              ]
+            }
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "If the user initiates a ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/interaction.html#close-request",
+          "linkType": "dfn",
+          "content": [
+            "close request"
+          ]
+        },
+        ", this will trigger the ",
+        {
+          "kind": "xref",
+          "href": "#fully-exit-fullscreen",
+          "linkType": "dfn",
+          "content": [
+            "fully exit fullscreen"
+          ]
+        },
+        " algorithm as part of the ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/interaction.html#close-request-steps",
+          "linkType": "dfn",
+          "content": [
+            "close request steps"
+          ]
+        },
+        ". This takes precedence over any ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/interaction.html#close-watcher",
+          "linkType": "dfn",
+          "content": [
+            "close watchers"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The user agent may end any fullscreen session without a ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/interaction.html#close-request",
+          "linkType": "dfn",
+          "content": [
+            "close request"
+          ]
+        },
+        " or call to ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#dom-document-exitfullscreen",
+              "linkType": "idl",
+              "content": [
+                "exitFullscreen()"
+              ]
+            }
+          ]
+        },
+        " whenever the user agent deems it necessary."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Users should be clearly notified when ",
+        {
+          "kind": "xref",
+          "href": "#keyboard-lock",
+          "linkType": "dfn",
+          "content": [
+            "keyboard locking"
+          ]
+        },
+        " is active, possibly through browser UI indicators."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "There should be a simple and intuitive method for users to override keyboard locking, reverting control back to the system or user agent."
+      ]
+    }
+  ],
+  "sections": []
+}

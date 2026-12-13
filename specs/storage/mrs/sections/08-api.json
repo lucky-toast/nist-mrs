@@ -1,0 +1,1815 @@
+{
+  "id": "api",
+  "title": [
+    "API"
+  ],
+  "number": "8",
+  "content": [
+    {
+      "kind": "preformatted",
+      "class": "def highlight idl",
+      "attrs": {
+        "data-language": "webidl"
+      },
+      "content": [
+        "[",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#SecureContext",
+          "linkType": "extended-attribute",
+          "class": "idl-code",
+          "content": [
+            "SecureContext"
+          ]
+        },
+        "]\ninterface mixin ",
+        {
+          "kind": "dfn",
+          "id": "navigatorstorage",
+          "dfnType": "interface",
+          "export": true,
+          "attrs": {
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "NavigatorStorage"
+              ]
+            }
+          ]
+        },
+        " {\n  [",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#SameObject",
+          "linkType": "extended-attribute",
+          "class": "idl-code",
+          "content": [
+            "SameObject"
+          ]
+        },
+        "] readonly attribute ",
+        {
+          "kind": "xref",
+          "href": "#storagemanager",
+          "linkType": "idl-name",
+          "content": [
+            "StorageManager"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "#dom-navigatorstorage-storage",
+          "linkType": "attribute",
+          "class": "idl-code",
+          "content": [
+            "storage"
+          ]
+        },
+        ";\n};\n",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/system-state.html#navigator",
+          "linkType": "idl-name",
+          "content": [
+            "Navigator"
+          ]
+        },
+        " includes ",
+        {
+          "kind": "xref",
+          "href": "#navigatorstorage",
+          "linkType": "idl-name",
+          "content": [
+            "NavigatorStorage"
+          ]
+        },
+        ";\n",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/workers.html#workernavigator",
+          "linkType": "idl-name",
+          "content": [
+            "WorkerNavigator"
+          ]
+        },
+        " includes ",
+        {
+          "kind": "xref",
+          "href": "#navigatorstorage",
+          "linkType": "idl-name",
+          "content": [
+            "NavigatorStorage"
+          ]
+        },
+        ";\n"
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Each ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+          "linkType": "dfn",
+          "content": [
+            "environment settings object"
+          ]
+        },
+        " has an associated ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#storagemanager",
+              "linkType": "idl",
+              "content": [
+                "StorageManager"
+              ]
+            }
+          ]
+        },
+        " object. ",
+        {
+          "kind": "biblioRef",
+          "key": "HTML"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The ",
+        {
+          "kind": "dfn",
+          "id": "dom-navigatorstorage-storage",
+          "dfnType": "attribute",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "NavigatorStorage",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "storage"
+              ]
+            }
+          ]
+        },
+        " getter steps are to return ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#this",
+          "linkType": "dfn",
+          "content": [
+            "this"
+          ]
+        },
+        "’s ",
+        {
+          "kind": "xref",
+          "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object",
+          "linkType": "dfn",
+          "content": [
+            "relevant settings object"
+          ]
+        },
+        "’s ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#storagemanager",
+              "linkType": "idl",
+              "content": [
+                "StorageManager"
+              ]
+            }
+          ]
+        },
+        " object."
+      ]
+    },
+    {
+      "kind": "preformatted",
+      "class": "def highlight idl",
+      "attrs": {
+        "data-language": "webidl"
+      },
+      "content": [
+        "[",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#SecureContext",
+          "linkType": "extended-attribute",
+          "class": "idl-code",
+          "content": [
+            "SecureContext"
+          ]
+        },
+        ",\n ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#Exposed",
+          "linkType": "extended-attribute",
+          "class": "idl-code",
+          "content": [
+            "Exposed"
+          ]
+        },
+        "=(Window,Worker)]\ninterface ",
+        {
+          "kind": "dfn",
+          "id": "storagemanager",
+          "dfnType": "interface",
+          "export": true,
+          "attrs": {
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "StorageManager"
+              ]
+            }
+          ]
+        },
+        " {\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-promise",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "Promise"
+          ]
+        },
+        "<",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-boolean",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "boolean"
+          ]
+        },
+        "> ",
+        {
+          "kind": "xref",
+          "href": "#dom-storagemanager-persisted",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "persisted"
+          ]
+        },
+        "();\n  [",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#Exposed",
+          "linkType": "extended-attribute",
+          "class": "idl-code",
+          "content": [
+            "Exposed"
+          ]
+        },
+        "=Window] ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-promise",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "Promise"
+          ]
+        },
+        "<",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-boolean",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "boolean"
+          ]
+        },
+        "> ",
+        {
+          "kind": "xref",
+          "href": "#dom-storagemanager-persist",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "persist"
+          ]
+        },
+        "();\n\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-promise",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "Promise"
+          ]
+        },
+        "<",
+        {
+          "kind": "xref",
+          "href": "#dictdef-storageestimate",
+          "linkType": "idl-name",
+          "content": [
+            "StorageEstimate"
+          ]
+        },
+        "> ",
+        {
+          "kind": "xref",
+          "href": "#dom-storagemanager-estimate",
+          "linkType": "method",
+          "class": "idl-code",
+          "content": [
+            "estimate"
+          ]
+        },
+        "();\n};\n\ndictionary ",
+        {
+          "kind": "dfn",
+          "id": "dictdef-storageestimate",
+          "dfnType": "dictionary",
+          "export": true,
+          "attrs": {
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "StorageEstimate"
+              ]
+            }
+          ]
+        },
+        " {\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-unsigned-long-long",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "unsigned long long"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-storageestimate-usage",
+          "dfnType": "dict-member",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "StorageEstimate",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        ";\n  ",
+        {
+          "kind": "xref",
+          "href": "https://webidl.spec.whatwg.org/#idl-unsigned-long-long",
+          "linkType": "interface",
+          "class": "idl-code",
+          "content": [
+            "unsigned long long"
+          ]
+        },
+        " ",
+        {
+          "kind": "dfn",
+          "id": "dom-storageestimate-quota",
+          "dfnType": "dict-member",
+          "export": true,
+          "attrs": {
+            "data-dfn-for": "StorageEstimate",
+            "class": "idl-code"
+          },
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "quota"
+              ]
+            }
+          ]
+        },
+        ";\n};\n"
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "algorithm",
+      "attrs": {
+        "data-algorithm": "persisted()",
+        "data-algorithm-for": "StorageManager"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "dom-storagemanager-persisted",
+              "dfnType": "method",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "StorageManager",
+                "class": "idl-code"
+              },
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "persisted()"
+                  ]
+                }
+              ]
+            },
+            " method steps are:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#a-new-promise",
+                      "linkType": "dfn",
+                      "content": [
+                        "a new promise"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "global"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#this",
+                      "linkType": "dfn",
+                      "content": [
+                        "this"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global",
+                      "linkType": "dfn",
+                      "content": [
+                        "relevant global object"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " be the result of running ",
+                    {
+                      "kind": "xref",
+                      "href": "#obtain-a-local-storage-shelf",
+                      "linkType": "dfn",
+                      "content": [
+                        "obtain a local storage shelf"
+                      ]
+                    },
+                    " with ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#this",
+                      "linkType": "dfn",
+                      "content": [
+                        "this"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object",
+                      "linkType": "dfn",
+                      "content": [
+                        "relevant settings object"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " is failure, then ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#reject",
+                      "linkType": "dfn",
+                      "content": [
+                        "reject"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    " with a ",
+                    {
+                      "kind": "code",
+                      "attrs": {
+                        "class": "idl"
+                      },
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://webidl.spec.whatwg.org/#exceptiondef-typeerror",
+                          "linkType": "idl",
+                          "content": [
+                            "TypeError"
+                          ]
+                        }
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Otherwise, run these steps ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/infrastructure.html#in-parallel",
+                      "linkType": "dfn",
+                      "content": [
+                        "in parallel"
+                      ]
+                    },
+                    ":"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "persisted"
+                              ]
+                            },
+                            " be true if ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "shelf"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "#bucket-map",
+                              "linkType": "dfn",
+                              "content": [
+                                "bucket map"
+                              ]
+                            },
+                            "[\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "default"
+                              ]
+                            },
+                            "\"]'s ",
+                            {
+                              "kind": "xref",
+                              "href": "#bucket-mode",
+                              "linkType": "dfn",
+                              "content": [
+                                "mode"
+                              ]
+                            },
+                            " is \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "persistent"
+                              ]
+                            },
+                            "\"; otherwise false."
+                          ]
+                        },
+                        {
+                          "kind": "paragraph",
+                          "class": "note",
+                          "content": [
+                            "It will be false when there’s an internal error."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#queue-a-storage-task",
+                              "linkType": "dfn",
+                              "content": [
+                                "Queue a storage task"
+                              ]
+                            },
+                            " with ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "global"
+                              ]
+                            },
+                            " to ",
+                            {
+                              "kind": "xref",
+                              "href": "https://webidl.spec.whatwg.org/#resolve",
+                              "linkType": "dfn",
+                              "content": [
+                                "resolve"
+                              ]
+                            },
+                            " ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "promise"
+                              ]
+                            },
+                            " with ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "persisted"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "algorithm",
+      "attrs": {
+        "data-algorithm": "persist()",
+        "data-algorithm-for": "StorageManager"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "dom-storagemanager-persist",
+              "dfnType": "method",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "StorageManager",
+                "class": "idl-code"
+              },
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "persist()"
+                  ]
+                }
+              ]
+            },
+            " method steps are:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#a-new-promise",
+                      "linkType": "dfn",
+                      "content": [
+                        "a new promise"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "global"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#this",
+                      "linkType": "dfn",
+                      "content": [
+                        "this"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global",
+                      "linkType": "dfn",
+                      "content": [
+                        "relevant global object"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " be the result of running ",
+                    {
+                      "kind": "xref",
+                      "href": "#obtain-a-local-storage-shelf",
+                      "linkType": "dfn",
+                      "content": [
+                        "obtain a local storage shelf"
+                      ]
+                    },
+                    " with ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#this",
+                      "linkType": "dfn",
+                      "content": [
+                        "this"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object",
+                      "linkType": "dfn",
+                      "content": [
+                        "relevant settings object"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " is failure, then ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#reject",
+                      "linkType": "dfn",
+                      "content": [
+                        "reject"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    " with a ",
+                    {
+                      "kind": "code",
+                      "attrs": {
+                        "class": "idl"
+                      },
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://webidl.spec.whatwg.org/#exceptiondef-typeerror",
+                          "linkType": "idl",
+                          "content": [
+                            "TypeError"
+                          ]
+                        }
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Otherwise, run these steps ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/infrastructure.html#in-parallel",
+                      "linkType": "dfn",
+                      "content": [
+                        "in parallel"
+                      ]
+                    },
+                    ":"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "permission"
+                              ]
+                            },
+                            " be the result of ",
+                            {
+                              "kind": "xref",
+                              "href": "https://w3c.github.io/permissions/#dfn-request-permission-to-use",
+                              "linkType": "dfn",
+                              "content": [
+                                "requesting permission to use"
+                              ]
+                            },
+                            " \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "persistent-storage"
+                              ]
+                            },
+                            "\"."
+                          ]
+                        },
+                        {
+                          "kind": "paragraph",
+                          "class": "note",
+                          "content": [
+                            "User agents are encouraged to not let the user answer this question twice for the same ",
+                            {
+                              "kind": "xref",
+                              "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin",
+                              "linkType": "dfn",
+                              "content": [
+                                "origin"
+                              ]
+                            },
+                            " around the same time and this algorithm is not equipped to handle such a scenario."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "bucket"
+                              ]
+                            },
+                            " be ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "shelf"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "#bucket-map",
+                              "linkType": "dfn",
+                              "content": [
+                                "bucket map"
+                              ]
+                            },
+                            "[\"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "default"
+                              ]
+                            },
+                            "\"]."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "persisted"
+                              ]
+                            },
+                            " be true if ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "bucket"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "#bucket-mode",
+                              "linkType": "dfn",
+                              "content": [
+                                "mode"
+                              ]
+                            },
+                            " is \"",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "persistent"
+                              ]
+                            },
+                            "\"; otherwise false."
+                          ]
+                        },
+                        {
+                          "kind": "paragraph",
+                          "class": "note",
+                          "content": [
+                            "It will be false when there’s an internal error."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "If ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "persisted"
+                              ]
+                            },
+                            " is false and ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "permission"
+                              ]
+                            },
+                            " is \"",
+                            {
+                              "kind": "code",
+                              "attrs": {
+                                "class": "idl"
+                              },
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "https://w3c.github.io/permissions/#dom-permissionstate-granted",
+                                  "linkType": "idl",
+                                  "content": [
+                                    "granted"
+                                  ]
+                                }
+                              ]
+                            },
+                            "\", then:"
+                          ]
+                        },
+                        {
+                          "kind": "list",
+                          "ordered": true,
+                          "items": [
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "Set ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "bucket"
+                                      ]
+                                    },
+                                    "’s ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#bucket-mode",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "mode"
+                                      ]
+                                    },
+                                    " to \"",
+                                    {
+                                      "kind": "code",
+                                      "content": [
+                                        "persistent"
+                                      ]
+                                    },
+                                    "\"."
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "If there was no internal error, then set ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "persisted"
+                                      ]
+                                    },
+                                    " to true."
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#queue-a-storage-task",
+                              "linkType": "dfn",
+                              "content": [
+                                "Queue a storage task"
+                              ]
+                            },
+                            " with ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "global"
+                              ]
+                            },
+                            " to ",
+                            {
+                              "kind": "xref",
+                              "href": "https://webidl.spec.whatwg.org/#resolve",
+                              "linkType": "dfn",
+                              "content": [
+                                "resolve"
+                              ]
+                            },
+                            " ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "promise"
+                              ]
+                            },
+                            " with ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "persisted"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "algorithm",
+      "attrs": {
+        "data-algorithm": "estimate()",
+        "data-algorithm-for": "StorageManager"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "dom-storagemanager-estimate",
+              "dfnType": "method",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "StorageManager",
+                "class": "idl-code"
+              },
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "estimate()"
+                  ]
+                }
+              ]
+            },
+            " method steps are:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#a-new-promise",
+                      "linkType": "dfn",
+                      "content": [
+                        "a new promise"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "global"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#this",
+                      "linkType": "dfn",
+                      "content": [
+                        "this"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global",
+                      "linkType": "dfn",
+                      "content": [
+                        "relevant global object"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " be the result of running ",
+                    {
+                      "kind": "xref",
+                      "href": "#obtain-a-local-storage-shelf",
+                      "linkType": "dfn",
+                      "content": [
+                        "obtain a local storage shelf"
+                      ]
+                    },
+                    " with ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#this",
+                      "linkType": "dfn",
+                      "content": [
+                        "this"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object",
+                      "linkType": "dfn",
+                      "content": [
+                        "relevant settings object"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "shelf"
+                      ]
+                    },
+                    " is failure, then ",
+                    {
+                      "kind": "xref",
+                      "href": "https://webidl.spec.whatwg.org/#reject",
+                      "linkType": "dfn",
+                      "content": [
+                        "reject"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    " with a ",
+                    {
+                      "kind": "code",
+                      "attrs": {
+                        "class": "idl"
+                      },
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://webidl.spec.whatwg.org/#exceptiondef-typeerror",
+                          "linkType": "idl",
+                          "content": [
+                            "TypeError"
+                          ]
+                        }
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Otherwise, run these steps ",
+                    {
+                      "kind": "xref",
+                      "href": "https://html.spec.whatwg.org/multipage/infrastructure.html#in-parallel",
+                      "linkType": "dfn",
+                      "content": [
+                        "in parallel"
+                      ]
+                    },
+                    ":"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "usage"
+                              ]
+                            },
+                            " be ",
+                            {
+                              "kind": "xref",
+                              "href": "#storage-usage",
+                              "linkType": "dfn",
+                              "content": [
+                                "storage usage"
+                              ]
+                            },
+                            " for ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "shelf"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "quota"
+                              ]
+                            },
+                            " be ",
+                            {
+                              "kind": "xref",
+                              "href": "#storage-quota",
+                              "linkType": "dfn",
+                              "content": [
+                                "storage quota"
+                              ]
+                            },
+                            " for ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "shelf"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "dictionary"
+                              ]
+                            },
+                            " be a new ",
+                            {
+                              "kind": "code",
+                              "attrs": {
+                                "class": "idl"
+                              },
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "#dictdef-storageestimate",
+                                  "linkType": "idl",
+                                  "content": [
+                                    "StorageEstimate"
+                                  ]
+                                }
+                              ]
+                            },
+                            " dictionary whose ",
+                            {
+                              "kind": "code",
+                              "attrs": {
+                                "class": "idl"
+                              },
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "#dom-storageestimate-usage",
+                                  "linkType": "idl",
+                                  "content": [
+                                    "usage"
+                                  ]
+                                }
+                              ]
+                            },
+                            " member is ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "usage"
+                              ]
+                            },
+                            " and ",
+                            {
+                              "kind": "code",
+                              "attrs": {
+                                "class": "idl"
+                              },
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "#dom-storageestimate-quota",
+                                  "linkType": "idl",
+                                  "content": [
+                                    "quota"
+                                  ]
+                                }
+                              ]
+                            },
+                            " member is ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "quota"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "If there was an internal error while obtaining ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "usage"
+                              ]
+                            },
+                            " and ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "quota"
+                              ]
+                            },
+                            ", then ",
+                            {
+                              "kind": "xref",
+                              "href": "#queue-a-storage-task",
+                              "linkType": "dfn",
+                              "content": [
+                                "queue a storage task"
+                              ]
+                            },
+                            " with ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "global"
+                              ]
+                            },
+                            " to ",
+                            {
+                              "kind": "xref",
+                              "href": "https://webidl.spec.whatwg.org/#reject",
+                              "linkType": "dfn",
+                              "content": [
+                                "reject"
+                              ]
+                            },
+                            " ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "promise"
+                              ]
+                            },
+                            " with a ",
+                            {
+                              "kind": "code",
+                              "attrs": {
+                                "class": "idl"
+                              },
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "https://webidl.spec.whatwg.org/#exceptiondef-typeerror",
+                                  "linkType": "idl",
+                                  "content": [
+                                    "TypeError"
+                                  ]
+                                }
+                              ]
+                            },
+                            "."
+                          ]
+                        },
+                        {
+                          "kind": "paragraph",
+                          "class": "note",
+                          "content": [
+                            "Internal errors are supposed to be extremely rare and indicate some kind of low-level platform or hardware fault. However, at the scale of the web with the diversity of implementation and platforms, the unexpected does occur."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Otherwise, ",
+                            {
+                              "kind": "xref",
+                              "href": "#queue-a-storage-task",
+                              "linkType": "dfn",
+                              "content": [
+                                "queue a storage task"
+                              ]
+                            },
+                            " with ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "global"
+                              ]
+                            },
+                            " to ",
+                            {
+                              "kind": "xref",
+                              "href": "https://webidl.spec.whatwg.org/#resolve",
+                              "linkType": "dfn",
+                              "content": [
+                                "resolve"
+                              ]
+                            },
+                            " ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "promise"
+                              ]
+                            },
+                            " with ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "dictionary"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "promise"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": []
+}

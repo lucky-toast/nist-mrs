@@ -1,0 +1,45 @@
+{
+  "id": "terminology",
+  "title": [
+    "Terminology"
+  ],
+  "number": "1",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "This specification depends on the Infra Standard. ",
+        {
+          "kind": "biblioRef",
+          "key": "INFRA"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Most terminology used in this specification is from CSS, DOM, HTML, and Web IDL. ",
+        {
+          "kind": "biblioRef",
+          "key": "CSS"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "DOM"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "HTML"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "WEBIDL"
+        }
+      ]
+    }
+  ],
+  "sections": []
+}
