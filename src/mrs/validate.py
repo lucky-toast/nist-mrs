@@ -88,13 +88,13 @@ def check_references(document: dict) -> list[Violation]:
 
     mrs = MrsDocument(document)
     known_sections = {section.id for section in mrs.walk()}
-    known_biblio = {entry["key"] for entry in mrs.bibliography}
+    known_biblio = {entry["key"].lower() for entry in mrs.bibliography}
     violations = []
     for section in mrs.walk():
         for node in iter_inline(section.content):
             if node.get("kind") == "sectionRef" and node["target"] not in known_sections:
                 violations.append(Violation(f"Section {section.number or section.id}", f"section reference to unknown id {node['target']!r}"))
-            if node.get("kind") == "biblioRef" and node["key"] and node["key"] not in known_biblio:
+            if node.get("kind") == "biblioRef" and node["key"] and node["key"].lower() not in known_biblio:
                 violations.append(Violation(f"Section {section.number or section.id}", f"citation of unknown bibliography key [{node['key']}]"))
     for requirement in mrs.requirements:
         if requirement["section"] not in known_sections:

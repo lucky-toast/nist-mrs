@@ -64,13 +64,29 @@ See [docs/PLAN.md](docs/PLAN.md) for how each stage maps to the NIST process and
 | Spec | Source | Status |
 |---|---|---|
 | [Quirks Mode](https://quirks.spec.whatwg.org/) | `specs/quirks` | Exact match |
+| [Console](https://console.spec.whatwg.org/) | `specs/console` | Exact match |
 | [Storage](https://storage.spec.whatwg.org/) | `specs/storage` | Exact match |
 | [Fullscreen API](https://fullscreen.spec.whatwg.org/) | `specs/fullscreen` | Exact match |
-| [Console](https://console.spec.whatwg.org/) | `specs/console` | Exact match |
+| [Compatibility](https://compat.spec.whatwg.org/) | `specs/compat` | Exact match |
+| [Notifications API](https://notifications.spec.whatwg.org/) | `specs/notifications` | Exact match |
+| [MIME Sniffing](https://mimesniff.spec.whatwg.org/) | `specs/mimesniff` | Exact match |
+| [XMLHttpRequest](https://xhr.spec.whatwg.org/) | `specs/xhr` | Exact match |
+| [Infra](https://infra.spec.whatwg.org/) | `specs/infra` | Exact match |
+| [Encoding](https://encoding.spec.whatwg.org/) | `specs/encoding` | Text, links, and anchors exact; 4 id-numbering lines differ ([known gaps](specs/encoding/KNOWN_GAPS.md)) |
+| [URL](https://url.spec.whatwg.org/) | `specs/url` | Exact match |
 
 Each source is rendered locally from the upstream Bikeshed file at a pinned commit; see the
 `SOURCE.md` beside it. To add a spec, render it the same way into
 `specs/<name>/source/<name>.html`, run `mrs extract`, then `mrs build`.
+
+## Known limitations
+
+- Extraction reads Bikeshed output. Specs built with other tools (Wattsi for HTML, ReSpec
+  for W3C) need their own extractor; the MRS, renderer, and verifier stay the same.
+- Requirements are found by RFC 2119 keywords at paragraph level. Conditions are recognised
+  only for the "In quirks mode …" pattern so far; the AST supports far more.
+- Verification normalizes whitespace and ignores scripts, styles, and Bikeshed's hashed
+  panel ids. See [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## Development
 

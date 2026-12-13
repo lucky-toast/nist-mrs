@@ -1,0 +1,127 @@
+{
+  "bibliography": [
+    {
+      "key": "ENCODING",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "Encoding Standard",
+      "url": "https://encoding.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "FETCH",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "HTTP-SEMANTICS",
+      "status": "normative",
+      "authors": "R. Fielding, Ed.; M. Nottingham, Ed.; J. Reschke, Ed.",
+      "title": "HTTP Semantics",
+      "url": "https://httpwg.org/specs/rfc9110.html",
+      "notes": [
+        "June 2022",
+        "Internet Standard"
+      ]
+    },
+    {
+      "key": "INFRA",
+      "status": "normative",
+      "authors": "Anne van Kesteren; Domenic Denicola",
+      "title": "Infra Standard",
+      "url": "https://infra.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "KEYWORDS",
+      "status": "normative",
+      "authors": "S. Bradner",
+      "title": "Key words for use in RFCs to Indicate Requirement Levels",
+      "url": "https://datatracker.ietf.org/doc/html/rfc2119",
+      "notes": [
+        "March 1997",
+        "Best Current Practice"
+      ]
+    },
+    {
+      "key": "MIMETYPE",
+      "status": "normative",
+      "authors": "N. Freed; N. Borenstein",
+      "title": "Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types",
+      "url": "https://www.rfc-editor.org/rfc/rfc2046",
+      "notes": [
+        "November 1996",
+        "Draft Standard"
+      ]
+    },
+    {
+      "key": "FTP",
+      "status": "informative",
+      "authors": "J. Postel; J. Reynolds",
+      "title": "File Transfer Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc959",
+      "notes": [
+        "October 1985",
+        "Internet Standard"
+      ]
+    },
+    {
+      "key": "HTML",
+      "status": "informative",
+      "authors": "Anne van Kesteren; et al",
+      "title": "HTML Standard",
+      "url": "https://html.spec.whatwg.org/multipage/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "MEDIAQUERIES",
+      "status": "informative",
+      "authors": "Tab Atkins Jr.; Florian Rivoal",
+      "title": "Media Queries Level 4",
+      "url": "https://drafts.csswg.org/mediaqueries-4/"
+    },
+    {
+      "key": "RFC7303",
+      "status": "informative",
+      "authors": "H. Thompson; C. Lilley",
+      "title": "XML Media Types",
+      "url": "https://www.rfc-editor.org/rfc/rfc7303",
+      "notes": [
+        "July 2014",
+        "Proposed Standard"
+      ]
+    },
+    {
+      "key": "RFC8081",
+      "status": "informative",
+      "authors": "C. Lilley",
+      "title": "The \"font\" Top-Level Media Type",
+      "url": "https://www.rfc-editor.org/rfc/rfc8081",
+      "notes": [
+        "February 2017",
+        "Proposed Standard"
+      ]
+    },
+    {
+      "key": "SECCONTSNIFF",
+      "status": "informative",
+      "authors": "Adam Barth; Juan Caballero; Dawn Song",
+      "title": "Secure Content Sniffing for Web Browsers, or How to Stop Papers from Reviewing Themselves",
+      "url": "https://www.adambarth.com/papers/2009/barth-caballero-song.pdf",
+      "notes": [
+        "May 2009"
+      ]
+    }
+  ]
+}

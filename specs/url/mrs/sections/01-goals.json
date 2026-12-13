@@ -1,0 +1,125 @@
+{
+  "id": "goals",
+  "title": [
+    "Goals"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "The URL standard takes the following approach towards making URLs fully interoperable:"
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Align RFC 3986 and RFC 3987 with contemporary implementations and obsolete the RFCs in the process. (E.g., spaces, other \"illegal\" code points, query encoding, equality, canonicalization, are all concepts not entirely shared, or defined.) URL parsing needs to become as solid as HTML parsing. ",
+                {
+                  "kind": "biblioRef",
+                  "key": "RFC3986"
+                },
+                " ",
+                {
+                  "kind": "biblioRef",
+                  "key": "RFC3987"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Standardize on the term URL. URI and IRI are just confusing. In practice a single algorithm is used for both so keeping them distinct is not helping anyone. URL also easily wins the ",
+                {
+                  "kind": "link",
+                  "href": "https://trends.google.com/trends/explore?q=url,uri",
+                  "content": [
+                    "search result popularity contest"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Supplanting ",
+                {
+                  "kind": "link",
+                  "href": "https://tools.ietf.org/html/rfc6454#section-4",
+                  "content": [
+                    "Origin of a URI [sic]"
+                  ]
+                },
+                ". ",
+                {
+                  "kind": "biblioRef",
+                  "key": "RFC6454"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Define URL’s existing JavaScript API in full detail and add enhancements to make it easier to work with. Add a new ",
+                {
+                  "kind": "code",
+                  "content": [
+                    {
+                      "kind": "xref",
+                      "href": "#url",
+                      "linkType": "interface",
+                      "class": "idl-code",
+                      "content": [
+                        "URL"
+                      ]
+                    }
+                  ]
+                },
+                " object as well for URL manipulation without usage of HTML elements. (Useful for JavaScript worker environments.)"
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Ensure the combination of parser, serializer, and API guarantee idempotence. For example, a non-failure result of a parse-then-serialize operation will not change with any further parse-then-serialize operations applied to it. Similarly, manipulating a non-failure result through the API will not change from applying any number of serialize-then-parse operations to it."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "note",
+      "content": [
+        "As the editors learn more about the subject matter the goals might increase in scope somewhat."
+      ]
+    }
+  ],
+  "sections": []
+}

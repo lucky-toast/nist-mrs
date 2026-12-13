@@ -168,6 +168,9 @@
           "items": {
             "$ref": "#/$defs/block"
           }
+        },
+        "titleClass": {
+          "type": "string"
         }
       }
     },
@@ -298,6 +301,10 @@
             "$ref": "#/$defs/idType"
           },
           "description": "Former ids kept so old links still resolve."
+        },
+        "placement": {
+          "const": "afterMain",
+          "description": "Authored back matter that sits after the main content, such as a property index."
         }
       }
     },
@@ -952,6 +959,10 @@
         },
         "attrs": {
           "$ref": "#/$defs/attrs"
+        },
+        "id": {
+          "$ref": "#/$defs/idType",
+          "description": "Author-assigned id; generated back-reference ids are not stored."
         }
       }
     },
@@ -1652,6 +1663,15 @@
       "properties": {
         "kind": {
           "const": "rule"
+        },
+        "class": {
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "attrs": {
+          "$ref": "#/$defs/attrs"
         }
       }
     },

@@ -1,0 +1,64 @@
+{
+  "id": "goals",
+  "title": [
+    "Goals"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Deduplicate boilerplate in standards."
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Align standards on conventions, terminology, and data structures."
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Be a place for concepts used by multiple standards without a good home."
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Help write clear and readable algorithmic prose by clarifying otherwise ambiguous concepts."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Suggestions for more goals welcome."
+      ]
+    }
+  ],
+  "sections": []
+}

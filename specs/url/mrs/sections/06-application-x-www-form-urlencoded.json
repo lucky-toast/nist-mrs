@@ -1,0 +1,1000 @@
+{
+  "id": "application/x-www-form-urlencoded",
+  "title": [
+    {
+      "kind": "code",
+      "content": [
+        "application/x-www-form-urlencoded"
+      ]
+    }
+  ],
+  "number": "5",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "The ",
+        {
+          "kind": "dfn",
+          "id": "concept-urlencoded",
+          "dfnType": "dfn",
+          "export": true,
+          "content": [
+            {
+              "kind": "code",
+              "content": [
+                "application/x-www-form-urlencoded"
+              ]
+            }
+          ]
+        },
+        " format provides a way to encode a ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#list",
+          "linkType": "dfn",
+          "content": [
+            "list"
+          ]
+        },
+        " of ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#tuple",
+          "linkType": "dfn",
+          "content": [
+            "tuples"
+          ]
+        },
+        ", each consisting of a name and a value."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "note",
+      "content": [
+        "The ",
+        {
+          "kind": "code",
+          "content": [
+            "application/x-www-form-urlencoded"
+          ]
+        },
+        " format is in many ways an aberrant monstrosity, the result of many years of implementation accidents and compromises leading to a set of requirements necessary for interoperability, but in no way representing good design practices. In particular, readers are cautioned to pay close attention to the twisted details involving repeated (and in some cases nested) conversions between character encodings and byte sequences. Unfortunately the format is in widespread use due to the prevalence of HTML forms. ",
+        {
+          "kind": "biblioRef",
+          "key": "HTML"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "urlencoded-parsing",
+      "title": [
+        {
+          "kind": "code",
+          "content": [
+            "application/x-www-form-urlencoded"
+          ]
+        },
+        " parsing"
+      ],
+      "number": "5.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "A legacy server-oriented implementation might have to support ",
+            {
+              "kind": "xref",
+              "href": "https://encoding.spec.whatwg.org/#encoding",
+              "linkType": "dfn",
+              "content": [
+                "encodings"
+              ]
+            },
+            " other than ",
+            {
+              "kind": "xref",
+              "href": "https://encoding.spec.whatwg.org/#utf-8",
+              "linkType": "dfn",
+              "content": [
+                "UTF-8"
+              ]
+            },
+            " as well as have special logic for tuples of which the name is `",
+            {
+              "kind": "code",
+              "content": [
+                "_charset"
+              ]
+            },
+            "`. Such logic is not described here as only ",
+            {
+              "kind": "xref",
+              "href": "https://encoding.spec.whatwg.org/#utf-8",
+              "linkType": "dfn",
+              "content": [
+                "UTF-8"
+              ]
+            },
+            " is conforming."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "algorithm",
+          "attrs": {
+            "data-algorithm": "urlencoded parser"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "The ",
+                {
+                  "kind": "dfn",
+                  "id": "concept-urlencoded-parser",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "attrs": {
+                    "data-lt": "urlencoded parser"
+                  },
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/x-www-form-urlencoded"
+                      ]
+                    },
+                    " parser"
+                  ]
+                },
+                ", given ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "input"
+                  ]
+                },
+                " (a byte sequence), runs these steps:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "sequences"
+                          ]
+                        },
+                        " be the result of splitting ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        " on 0x26 (&)."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "output"
+                          ]
+                        },
+                        " be an initially empty ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list",
+                          "linkType": "dfn",
+                          "content": [
+                            "list"
+                          ]
+                        },
+                        " of name-value tuples where both name and value hold a string."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list-iterate",
+                          "linkType": "dfn",
+                          "content": [
+                            "For each"
+                          ]
+                        },
+                        " byte sequence ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "bytes"
+                          ]
+                        },
+                        " in ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "sequences"
+                          ]
+                        },
+                        ":"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "If ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "bytes"
+                                  ]
+                                },
+                                " is the empty byte sequence, then ",
+                                {
+                                  "kind": "xref",
+                                  "href": "https://infra.spec.whatwg.org/#iteration-continue",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "continue"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "If ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "bytes"
+                                  ]
+                                },
+                                " contains a 0x3D (=), then let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "name"
+                                  ]
+                                },
+                                " be the bytes from the start of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "bytes"
+                                  ]
+                                },
+                                " up to but excluding its first 0x3D (=), and let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "value"
+                                  ]
+                                },
+                                " be the bytes, if any, after the first 0x3D (=) up to the end of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "bytes"
+                                  ]
+                                },
+                                ". If 0x3D (=) is the first byte, then ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "name"
+                                  ]
+                                },
+                                " will be the empty byte sequence. If it is the last, then ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "value"
+                                  ]
+                                },
+                                " will be the empty byte sequence."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Otherwise, let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "name"
+                                  ]
+                                },
+                                " have the value of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "bytes"
+                                  ]
+                                },
+                                " and let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "value"
+                                  ]
+                                },
+                                " be the empty byte sequence."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Replace any 0x2B (+) in ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "name"
+                                  ]
+                                },
+                                " and ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "value"
+                                  ]
+                                },
+                                " with 0x20 (SP)."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "nameString"
+                                  ]
+                                },
+                                " and ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "valueString"
+                                  ]
+                                },
+                                " be the result of running ",
+                                {
+                                  "kind": "xref",
+                                  "href": "https://encoding.spec.whatwg.org/#utf-8-decode-without-bom",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "UTF-8 decode without BOM"
+                                  ]
+                                },
+                                " on the ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#percent-decode",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "percent-decoding"
+                                  ]
+                                },
+                                " of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "name"
+                                  ]
+                                },
+                                " and ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "value"
+                                  ]
+                                },
+                                ", respectively."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "https://infra.spec.whatwg.org/#list-append",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "Append"
+                                  ]
+                                },
+                                " (",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "nameString"
+                                  ]
+                                },
+                                ", ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "valueString"
+                                  ]
+                                },
+                                ") to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "output"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "output"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "urlencoded-serializing",
+      "title": [
+        {
+          "kind": "code",
+          "content": [
+            "application/x-www-form-urlencoded"
+          ]
+        },
+        " serializing"
+      ],
+      "number": "5.2",
+      "content": [
+        {
+          "kind": "container",
+          "class": "algorithm",
+          "attrs": {
+            "data-algorithm": "urlencoded serializer"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "The ",
+                {
+                  "kind": "dfn",
+                  "id": "concept-urlencoded-serializer",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "attrs": {
+                    "data-lt": "urlencoded serializer"
+                  },
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/x-www-form-urlencoded"
+                      ]
+                    },
+                    " serializer"
+                  ]
+                },
+                ", given ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "tuples"
+                  ]
+                },
+                " (a list of name-value tuples) and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "encoding"
+                  ]
+                },
+                " (an ",
+                {
+                  "kind": "xref",
+                  "href": "https://encoding.spec.whatwg.org/#encoding",
+                  "linkType": "dfn",
+                  "content": [
+                    "encoding"
+                  ]
+                },
+                ") with default ",
+                {
+                  "kind": "xref",
+                  "href": "https://encoding.spec.whatwg.org/#utf-8",
+                  "linkType": "dfn",
+                  "content": [
+                    "UTF-8"
+                  ]
+                },
+                ", runs these steps. They return an ",
+                {
+                  "kind": "xref",
+                  "href": "https://infra.spec.whatwg.org/#ascii-string",
+                  "linkType": "dfn",
+                  "content": [
+                    "ASCII string"
+                  ]
+                },
+                "."
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "encoding"
+                          ]
+                        },
+                        " to the result of ",
+                        {
+                          "kind": "xref",
+                          "href": "https://encoding.spec.whatwg.org/#get-an-output-encoding",
+                          "linkType": "dfn",
+                          "content": [
+                            "getting an output encoding"
+                          ]
+                        },
+                        " from ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "encoding"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "output"
+                          ]
+                        },
+                        " be the empty string."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#list-iterate",
+                          "linkType": "dfn",
+                          "content": [
+                            "For each"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "tuple"
+                          ]
+                        },
+                        " of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "tuples"
+                          ]
+                        },
+                        ":"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "https://infra.spec.whatwg.org/#assert",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "Assert"
+                                  ]
+                                },
+                                ": ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "tuple"
+                                  ]
+                                },
+                                "’s name and ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "tuple"
+                                  ]
+                                },
+                                "’s value are ",
+                                {
+                                  "kind": "xref",
+                                  "href": "https://infra.spec.whatwg.org/#scalar-value-string",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "scalar value strings"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "name"
+                                  ]
+                                },
+                                " be the result of running ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#string-percent-encode-after-encoding",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "percent-encode after encoding"
+                                  ]
+                                },
+                                " with ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "encoding"
+                                  ]
+                                },
+                                ", ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "tuple"
+                                  ]
+                                },
+                                "’s name, and the ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#application-x-www-form-urlencoded-percent-encode-set",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    {
+                                      "kind": "code",
+                                      "content": [
+                                        "application/x-www-form-urlencoded"
+                                      ]
+                                    },
+                                    " percent-encode set"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "value"
+                                  ]
+                                },
+                                " be the result of running ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#string-percent-encode-after-encoding",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "percent-encode after encoding"
+                                  ]
+                                },
+                                " with ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "encoding"
+                                  ]
+                                },
+                                ", ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "tuple"
+                                  ]
+                                },
+                                "’s value, and the ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#application-x-www-form-urlencoded-percent-encode-set",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    {
+                                      "kind": "code",
+                                      "content": [
+                                        "application/x-www-form-urlencoded"
+                                      ]
+                                    },
+                                    " percent-encode set"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "If ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "output"
+                                  ]
+                                },
+                                " is not the empty string, then append U+0026 (&) to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "output"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Append ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "name"
+                                  ]
+                                },
+                                ", followed by U+003D (=), followed by ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "value"
+                                  ]
+                                },
+                                ", to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "output"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "Return ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "output"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "urlencoded-hooks",
+      "title": [
+        "Hooks"
+      ],
+      "number": "5.3",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "concept-urlencoded-string-parser",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-lt": "urlencoded string parser"
+              },
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "application/x-www-form-urlencoded"
+                  ]
+                },
+                " string parser"
+              ]
+            },
+            ", given ",
+            {
+              "kind": "var",
+              "content": [
+                "input"
+              ]
+            },
+            " (a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#scalar-value-string",
+              "linkType": "dfn",
+              "content": [
+                "scalar value string"
+              ]
+            },
+            "), ",
+            {
+              "kind": "xref",
+              "href": "https://encoding.spec.whatwg.org/#utf-8-encode",
+              "linkType": "dfn",
+              "content": [
+                "UTF-8 encodes"
+              ]
+            },
+            " it and then returns the result of ",
+            {
+              "kind": "xref",
+              "href": "#concept-urlencoded-parser",
+              "linkType": "dfn",
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "application/x-www-form-urlencoded"
+                  ]
+                },
+                " parsing"
+              ]
+            },
+            " it."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

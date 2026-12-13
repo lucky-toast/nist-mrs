@@ -1,0 +1,57 @@
+{
+  "id": "usage",
+  "title": [
+    "Usage"
+  ],
+  "number": "1",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "To make use of this standard in a document titled ",
+        {
+          "kind": "var",
+          "content": [
+            "X"
+          ]
+        },
+        ", use:"
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        {
+          "kind": "samp",
+          "content": [
+            {
+              "kind": "var",
+              "content": [
+                "X"
+              ]
+            },
+            " depends on ",
+            {
+              "kind": "cite",
+              "content": [
+                "Infra"
+              ]
+            },
+            ". ",
+            {
+              "kind": "biblioRef",
+              "key": "Infra"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Additionally, cross-referencing all terminology is strongly encouraged to avoid ambiguity."
+      ]
+    }
+  ],
+  "sections": []
+}

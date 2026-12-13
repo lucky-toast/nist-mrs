@@ -24,6 +24,8 @@ def attributes(pairs: dict) -> str:
 class Renderer:
     def __init__(self, document: MrsDocument):
         self.document = document
+        self.headings_linked = False
+        self.figure_depth = 0
 
     def render(self) -> str:
         presentation = self.document.presentation
@@ -38,7 +40,7 @@ class Renderer:
                 "  <main>",
                 *(self._section(section) for section in self.document.authored_sections()),
                 "  </main>",
-                *(self._generated_section(section) for section in self.document.generated_sections()),
+                *(self._back_matter_section(section) for section in self.document.back_matter()),
                 self._annotations(),
                 " </body>",
                 "</html>",
@@ -67,7 +69,7 @@ class Renderer:
         return f"""  <div class="head">
    <a class="logo" href="{attr(logo["href"])}"><img{attributes(logo["image"])}></a>
    <hgroup>
-    <h1 class="no-ref p-name" id="title">{escape(spec["title"])}</h1>
+    <h1 class="{attr(spec.get("titleClass", "no-ref p-name"))}" id="title">{escape(spec["title"])}</h1>
     <p id="subtitle">{escape(spec["status"])} — Last Updated <time class="dt-updated" datetime="{attr(updated["date"])}">{escape(updated["display"])}</time></p>
    </hgroup>
    <div data-fill-with="spec-metadata">
@@ -131,7 +133,8 @@ class Renderer:
         heading_attributes["id"] = section.id
         secno = f'<span class="secno">{escape(section.number)}. </span>' if section.number else ""
         secno += "".join(f'<span class="bs-old-id" id="{attr(old_id)}"></span>' for old_id in section.data.get("oldIds", []))
-        self_link = "" if "no-toc" in section.flags else f'<a class="self-link" href="#{attr(section.id)}"></a>'
+        self.headings_linked = self.headings_linked or bool(section.number)
+        self_link = f'<a class="self-link" href="#{attr(section.id)}"></a>' if self.headings_linked else ""
         tag = f"h{section.depth + 1}"
         return (
             f"<{tag}{attributes(heading_attributes)}>{secno}"
@@ -142,6 +145,9 @@ class Renderer:
         parts = [self._heading(section), self.blocks(section.content)]
         parts.extend(self._section(child) for child in section.children)
         return "\n".join(part for part in parts if part)
+
+    def _back_matter_section(self, section: Section) -> str:
+        return self._generated_section(section) if section.generated else self._section(section)
 
     def _generated_section(self, section: Section) -> str:
         if section.generated == "index":
@@ -262,8 +268,13 @@ class Renderer:
         if kind == "table":
             return self._wrap("table", block, "".join(self._table_group(group) for group in block["groups"]))
         if kind == "rule":
-            return "<hr>"
+            return self._wrap("hr", block, "", close=False)
         if kind == "element":
+            if block["tag"] == "figure":
+                self.figure_depth += 1
+                rendered = self._wrap("figure", block, self.blocks(block["content"]))
+                self.figure_depth -= 1
+                return rendered
             return self._wrap(block["tag"], block, self.blocks(block["content"]))
         if kind == "inline":
             return self.inline(block["content"])
@@ -288,8 +299,11 @@ class Renderer:
         if "note" in classes.split():
             pairs["role"] = "note"
         pairs.update(block.get("attrs", {}))
-        self_link = f'<a class="self-link" href="#{attr(block["id"])}"></a>' if has_self_link(tag, block) else ""
+        self_link = f'<a class="self-link" href="#{attr(block["id"])}"></a>' if has_self_link(tag, block) and not self.figure_depth else ""
         closing = f"</{tag}>" if close else ""
+        if tag == "details" and self_link and inner.startswith("<summary"):
+            summary_end = inner.index("</summary>") + len("</summary>")
+            return f"<{tag}{attributes(pairs)}>{inner[:summary_end]}{self_link}{inner[summary_end:]}{closing}"
         return f"<{tag}{attributes(pairs)}>{self_link}{inner}{closing}"
 
     def inline(self, nodes: list, linked: bool = True) -> str:
@@ -300,9 +314,9 @@ class Renderer:
             return escape(node, quote=False)
         kind = node["kind"]
         if not linked and kind in ("xref", "link"):
-            return f"<span>{self.inline(node['content'], linked)}</span>"
+            return f"<span{attributes({'class': toc_class(node.get('class'))})}>{self.inline(node['content'], linked)}</span>"
         if kind == "xref":
-            link_attributes = {"class": node.get("class"), "data-link-type": node["linkType"], "href": node["href"], **node.get("attrs", {})}
+            link_attributes = {"class": node.get("class"), "data-link-type": node["linkType"], "href": node["href"], "id": node.get("id"), **node.get("attrs", {})}
             return f"<a{attributes(link_attributes)}>{self.inline(node['content'], linked)}</a>"
         if kind == "link":
             return f"<a{attributes({'href': node['href'], **node.get('attrs', {})})}>{self.inline(node['content'], linked)}</a>"
@@ -328,7 +342,8 @@ class Renderer:
         if entry is None:
             return f'<a data-link-type="biblio">[{escape(key)}]</a>'
         title = entry.get("title")
-        return f'<a{attributes({"data-link-type": "biblio", "href": f"#biblio-{key.lower()}", "title": title})}>[{escape(key)}]</a>'
+        href = f"#biblio-{entry['key'].lower()}"
+        return f'<a{attributes({"data-link-type": "biblio", "href": href, "title": title})}>[{escape(key)}]</a>'
 
     def _dfn(self, node: dict) -> str:
         extra = dict(node.get("attrs", {}))
@@ -342,13 +357,22 @@ class Renderer:
         return f"<dfn{attributes(dfn_attributes)}>{self.inline(node['content'])}</dfn>"
 
 
-SELF_LINKED_CLASSES = frozenset({"example", "issue", "XXX"})
+SELF_LINKED_CLASSES = frozenset({"example", "issue", "XXX", "note"})
+SELF_LINKED_TAGS = frozenset({"li", "dt"})
 
 
 def has_self_link(tag: str, block: dict) -> bool:
     if not block.get("id"):
         return False
-    return tag == "dt" or bool(SELF_LINKED_CLASSES & set(block.get("class", "").split()))
+    return tag in SELF_LINKED_TAGS or bool(SELF_LINKED_CLASSES & set(block.get("class", "").split()))
+
+
+LINKING_CLASSES = frozenset({"css", "idl-code"})
+
+
+def toc_class(classes: str | None) -> str | None:
+    kept = [name for name in (classes or "").split() if name not in LINKING_CLASSES]
+    return " ".join(kept) or None
 
 
 def as_index_listing(nodes: list) -> list:

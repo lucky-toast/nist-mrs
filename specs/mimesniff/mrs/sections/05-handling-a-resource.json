@@ -1,0 +1,1150 @@
+{
+  "id": "handling-a-resource",
+  "title": [
+    "Handling a resource"
+  ],
+  "number": "5",
+  "content": [
+    {
+      "kind": "paragraph",
+      "class": "XXX",
+      "id": "issue-bc29c219",
+      "content": [
+        "A ",
+        {
+          "kind": "dfn",
+          "id": "resource",
+          "dfnType": "dfn",
+          "export": false,
+          "content": [
+            "resource"
+          ]
+        },
+        " is …."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "For each ",
+        {
+          "kind": "xref",
+          "href": "#resource",
+          "linkType": "dfn",
+          "content": [
+            "resource"
+          ]
+        },
+        " it handles, the user agent must keep track of the following associated metadata:"
+      ]
+    },
+    {
+      "kind": "list",
+      "ordered": false,
+      "items": [
+        {
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "A ",
+                {
+                  "kind": "dfn",
+                  "id": "supplied-mime-type",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "content": [
+                    "supplied MIME type"
+                  ]
+                },
+                ", the ",
+                {
+                  "kind": "xref",
+                  "href": "#mime-type",
+                  "linkType": "dfn",
+                  "content": [
+                    "MIME type"
+                  ]
+                },
+                " determined by the ",
+                {
+                  "kind": "xref",
+                  "href": "#supplied-mime-type-detection-algorithm",
+                  "linkType": "dfn",
+                  "content": [
+                    "supplied MIME type detection algorithm"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "A ",
+                {
+                  "kind": "dfn",
+                  "id": "check-for-apache-bug-flag",
+                  "dfnType": "dfn",
+                  "export": false,
+                  "content": [
+                    "check-for-apache-bug flag"
+                  ]
+                },
+                ", which defaults to unset."
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "A ",
+                {
+                  "kind": "dfn",
+                  "id": "no-sniff-flag",
+                  "dfnType": "dfn",
+                  "export": false,
+                  "content": [
+                    "no-sniff flag"
+                  ]
+                },
+                ", which defaults to set if the user agent does not wish to perform sniffing on the ",
+                {
+                  "kind": "xref",
+                  "href": "#resource",
+                  "linkType": "dfn",
+                  "content": [
+                    "resource"
+                  ]
+                },
+                " and unset otherwise."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "class": "note",
+              "content": [
+                "The user agent can choose to use outside information, such as previous experience with a site, to determine whether to opt out of sniffing for a particular ",
+                {
+                  "kind": "xref",
+                  "href": "#resource",
+                  "linkType": "dfn",
+                  "content": [
+                    "resource"
+                  ]
+                },
+                ". The user agent can also choose to opt out of sniffing for all ",
+                {
+                  "kind": "xref",
+                  "href": "#resource",
+                  "linkType": "dfn",
+                  "content": [
+                    "resources"
+                  ]
+                },
+                ". However, opting out of sniffing does not exempt the user agent from using the ",
+                {
+                  "kind": "xref",
+                  "href": "#mime-type-sniffing-algorithm",
+                  "linkType": "dfn",
+                  "content": [
+                    "MIME type sniffing algorithm"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        },
+        {
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "A ",
+                {
+                  "kind": "dfn",
+                  "id": "computed-mime-type",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "content": [
+                    "computed MIME type"
+                  ]
+                },
+                ", the ",
+                {
+                  "kind": "xref",
+                  "href": "#mime-type",
+                  "linkType": "dfn",
+                  "content": [
+                    "MIME type"
+                  ]
+                },
+                " determined by the ",
+                {
+                  "kind": "xref",
+                  "href": "#mime-type-sniffing-algorithm",
+                  "linkType": "dfn",
+                  "content": [
+                    "MIME type sniffing algorithm"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "interpreting-the-resource-metadata",
+      "title": [
+        "Interpreting the resource metadata"
+      ],
+      "number": "5.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "xref",
+              "href": "#supplied-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "supplied MIME type"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " is provided to the user agent by an external source associated with that ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            ". The method of obtaining this information varies depending upon how the ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " is retrieved."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To determine the ",
+            {
+              "kind": "xref",
+              "href": "#supplied-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "supplied MIME type"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            ", user agents must use the following ",
+            {
+              "kind": "dfn",
+              "id": "supplied-mime-type-detection-algorithm",
+              "dfnType": "dfn",
+              "export": false,
+              "attrs": {
+                "data-lt": "supplied MIME type detection algorithm"
+              },
+              "content": [
+                "supplied MIME type detection algorithm"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "supplied-type"
+                      ]
+                    },
+                    " be null."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#resource",
+                      "linkType": "dfn",
+                      "content": [
+                        "resource"
+                      ]
+                    },
+                    " is retrieved via HTTP, execute the following steps:"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "If one or more ",
+                            {
+                              "kind": "code",
+                              "content": [
+                                "Content-Type"
+                              ]
+                            },
+                            " headers are associated with the ",
+                            {
+                              "kind": "xref",
+                              "href": "#resource",
+                              "linkType": "dfn",
+                              "content": [
+                                "resource"
+                              ]
+                            },
+                            ", execute the following steps:"
+                          ]
+                        },
+                        {
+                          "kind": "list",
+                          "ordered": true,
+                          "items": [
+                            {
+                              "content": [
+                                {
+                                  "kind": "inline",
+                                  "content": [
+                                    "Set ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "supplied-type"
+                                      ]
+                                    },
+                                    " to the value of the last ",
+                                    {
+                                      "kind": "code",
+                                      "content": [
+                                        "Content-Type"
+                                      ]
+                                    },
+                                    " header associated with the ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#resource",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "resource"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                },
+                                {
+                                  "kind": "paragraph",
+                                  "class": "note",
+                                  "content": [
+                                    "File extensions are not used to determine the ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#supplied-mime-type",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "supplied MIME type"
+                                      ]
+                                    },
+                                    " of a ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#resource",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "resource"
+                                      ]
+                                    },
+                                    " retrieved via HTTP because they are unreliable and easily spoofed."
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "inline",
+                                  "content": [
+                                    "Set the ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#check-for-apache-bug-flag",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "check-for-apache-bug flag"
+                                      ]
+                                    },
+                                    " if ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "supplied-type"
+                                      ]
+                                    },
+                                    " is ",
+                                    {
+                                      "kind": "strong",
+                                      "content": [
+                                        "exactly"
+                                      ]
+                                    },
+                                    " equal to one of the values in the following table:"
+                                  ]
+                                },
+                                {
+                                  "kind": "table",
+                                  "groups": [
+                                    {
+                                      "group": "thead",
+                                      "rows": [
+                                        {
+                                          "cells": [
+                                            {
+                                              "header": true,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    "Bytes in Hexadecimal"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "header": true,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    "Bytes in ASCII"
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "group": "tbody",
+                                      "rows": [
+                                        {
+                                          "cells": [
+                                            {
+                                              "header": false,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    "74 65 78 74 2F 70 6C 61 69 6E"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "header": false,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    {
+                                                      "kind": "code",
+                                                      "content": [
+                                                        "text/plain"
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "cells": [
+                                            {
+                                              "header": false,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    "74 65 78 74 2F 70 6C 61 69 6E",
+                                                    {
+                                                      "kind": "br"
+                                                    },
+                                                    " 3B 20 63 68 61 72 73 65 74 3D",
+                                                    {
+                                                      "kind": "br"
+                                                    },
+                                                    " 49 53 4F 2D 38 38 35 39 2D 31"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "header": false,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    {
+                                                      "kind": "code",
+                                                      "content": [
+                                                        "text/plain; charset=ISO-8859-1"
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "cells": [
+                                            {
+                                              "header": false,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    "74 65 78 74 2F 70 6C 61 69 6E",
+                                                    {
+                                                      "kind": "br"
+                                                    },
+                                                    " 3B 20 63 68 61 72 73 65 74 3D",
+                                                    {
+                                                      "kind": "br"
+                                                    },
+                                                    " 69 73 6F 2D 38 38 35 39 2D 31"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "header": false,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    {
+                                                      "kind": "code",
+                                                      "content": [
+                                                        "text/plain; charset=iso-8859-1"
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "cells": [
+                                            {
+                                              "header": false,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    "74 65 78 74 2F 70 6C 61 69 6E",
+                                                    {
+                                                      "kind": "br"
+                                                    },
+                                                    " 3B 20 63 68 61 72 73 65 74 3D",
+                                                    {
+                                                      "kind": "br"
+                                                    },
+                                                    " 55 54 46 2D 38"
+                                                  ]
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "header": false,
+                                              "content": [
+                                                {
+                                                  "kind": "inline",
+                                                  "content": [
+                                                    {
+                                                      "kind": "code",
+                                                      "content": [
+                                                        "text/plain; charset=UTF-8"
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "kind": "paragraph",
+                                  "class": "note",
+                                  "content": [
+                                    "The ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#supplied-mime-type-detection-algorithm",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "supplied MIME type detection algorithm"
+                                      ]
+                                    },
+                                    " detects these exact ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://infra.spec.whatwg.org/#byte",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "byte"
+                                      ]
+                                    },
+                                    " sequences because some older installations of Apache contain ",
+                                    {
+                                      "kind": "link",
+                                      "href": "https://issues.apache.org/bugzilla/show_bug.cgi?id=13986",
+                                      "content": [
+                                        "a bug"
+                                      ]
+                                    },
+                                    " that causes them to supply one of these Content-Type headers when serving files with unrecognized ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#mime-type",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "MIME types"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "biblioRef",
+                      "key": "HTTP-SEMANTICS"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#resource",
+                      "linkType": "dfn",
+                      "content": [
+                        "resource"
+                      ]
+                    },
+                    " is retrieved directly from the file system, set ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "supplied-type"
+                      ]
+                    },
+                    " to the ",
+                    {
+                      "kind": "xref",
+                      "href": "#mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "MIME type"
+                      ]
+                    },
+                    " provided by the file system."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#resource",
+                      "linkType": "dfn",
+                      "content": [
+                        "resource"
+                      ]
+                    },
+                    " is retrieved via another protocol (such as FTP), set ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "supplied-type"
+                      ]
+                    },
+                    " to the ",
+                    {
+                      "kind": "xref",
+                      "href": "#mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "MIME type"
+                      ]
+                    },
+                    " as determined by that protocol, if any."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "biblioRef",
+                      "key": "FTP"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "supplied-type"
+                      ]
+                    },
+                    " is not a ",
+                    {
+                      "kind": "xref",
+                      "href": "#mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "MIME type"
+                      ]
+                    },
+                    ", the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    " is undefined."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Abort these steps."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "supplied-type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "reading-the-resource-header",
+      "title": [
+        "Reading the resource header"
+      ],
+      "number": "5.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "resource-header",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "resource header"
+              ]
+            },
+            " is the ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#byte-sequence",
+              "linkType": "dfn",
+              "content": [
+                "byte sequence"
+              ]
+            },
+            " at the beginning of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            ", as determined by ",
+            {
+              "kind": "xref",
+              "href": "#read-the-resource-header",
+              "linkType": "dfn",
+              "content": [
+                "reading the resource header"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "read-the-resource-header",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "read the resource header"
+              ]
+            },
+            ", perform the following steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "buffer"
+                      ]
+                    },
+                    " be a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#byte-sequence",
+                      "linkType": "dfn",
+                      "content": [
+                        "byte sequence"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Read ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#byte",
+                      "linkType": "dfn",
+                      "content": [
+                        "bytes"
+                      ]
+                    },
+                    " of the ",
+                    {
+                      "kind": "xref",
+                      "href": "#resource",
+                      "linkType": "dfn",
+                      "content": [
+                        "resource"
+                      ]
+                    },
+                    " into ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "buffer"
+                      ]
+                    },
+                    " until one of the following conditions is met:"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": false,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "the end of the ",
+                            {
+                              "kind": "xref",
+                              "href": "#resource",
+                              "linkType": "dfn",
+                              "content": [
+                                "resource"
+                              ]
+                            },
+                            " is reached."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "the number of ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#byte",
+                              "linkType": "dfn",
+                              "content": [
+                                "bytes"
+                              ]
+                            },
+                            " in ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "buffer"
+                              ]
+                            },
+                            " is greater than or equal to 1445."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "a reasonable amount of time has elapsed, as determined by the user agent."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "class": "note",
+                  "content": [
+                    "If the number of ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#byte",
+                      "linkType": "dfn",
+                      "content": [
+                        "bytes"
+                      ]
+                    },
+                    " in ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "buffer"
+                      ]
+                    },
+                    " is greater than or equal to 1445, the ",
+                    {
+                      "kind": "xref",
+                      "href": "#mime-type-sniffing-algorithm",
+                      "linkType": "dfn",
+                      "content": [
+                        "MIME type sniffing algorithm"
+                      ]
+                    },
+                    " will be deterministic for the majority of cases."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "However, certain factors (such as a slow connection) may prevent the user agent from reading 1445 ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#byte",
+                      "linkType": "dfn",
+                      "content": [
+                        "bytes"
+                      ]
+                    },
+                    " in a reasonable amount of time."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#resource-header",
+                      "linkType": "dfn",
+                      "content": [
+                        "resource header"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "buffer"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "The ",
+            {
+              "kind": "xref",
+              "href": "#resource-header",
+              "linkType": "dfn",
+              "content": [
+                "resource header"
+              ]
+            },
+            " need only be determined once per ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

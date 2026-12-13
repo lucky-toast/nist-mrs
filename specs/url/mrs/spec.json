@@ -1,0 +1,232 @@
+{
+  "mrsVersion": "0.1.0",
+  "spec": {
+    "title": "URL",
+    "titleClass": "allcaps no-ref p-name",
+    "documentTitle": "URL Standard",
+    "status": "Living Standard",
+    "updated": {
+      "date": "2026-12-13",
+      "display": "13 December 2026"
+    },
+    "metadata": [
+      {
+        "label": [
+          "Participate:"
+        ],
+        "values": [
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://github.com/whatwg/url",
+                "content": [
+                  "GitHub whatwg/url"
+                ]
+              },
+              " (",
+              {
+                "kind": "link",
+                "href": "https://github.com/whatwg/url/issues/new/choose",
+                "content": [
+                  "new issue"
+                ]
+              },
+              ", ",
+              {
+                "kind": "link",
+                "href": "https://github.com/whatwg/url/issues",
+                "content": [
+                  "open issues"
+                ]
+              },
+              ")"
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://whatwg.org/chat",
+                "content": [
+                  "Chat on Matrix"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": [
+          "Commits:"
+        ],
+        "values": [
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://github.com/whatwg/url/commits",
+                "content": [
+                  "GitHub whatwg/url/commits"
+                ]
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "/commit-snapshots/a08ef586d5425254f5555838ab91ef80445b5843/",
+                "attrs": {
+                  "id": "commit-snapshot-link"
+                },
+                "content": [
+                  "Snapshot as of this commit"
+                ]
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://twitter.com/[TWITTER]",
+                "content": [
+                  "@[TWITTER]"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": [
+          "Tests:"
+        ],
+        "values": [
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://github.com/web-platform-tests/wpt/tree/master/url",
+                "content": [
+                  "web-platform-tests url/"
+                ]
+              },
+              " (",
+              {
+                "kind": "link",
+                "href": "https://github.com/web-platform-tests/wpt/labels/url",
+                "content": [
+                  "ongoing work"
+                ]
+              },
+              ")"
+            ]
+          }
+        ]
+      },
+      {
+        "label": [
+          "Translations ",
+          {
+            "kind": "small",
+            "content": [
+              "(non-normative)"
+            ]
+          },
+          ":"
+        ],
+        "values": [
+          {
+            "content": [
+              {
+                "kind": "span",
+                "attrs": {
+                  "title": "Japanese"
+                },
+                "content": [
+                  {
+                    "kind": "link",
+                    "href": "https://triple-underscore.github.io/URL-ja.html",
+                    "attrs": {
+                      "hreflang": "ja",
+                      "lang": "ja",
+                      "rel": "alternate"
+                    },
+                    "content": [
+                      "日本語"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "span",
+                "attrs": {
+                  "title": "Simplified Chinese"
+                },
+                "content": [
+                  {
+                    "kind": "link",
+                    "href": "https://htmlspecs.com/url/",
+                    "attrs": {
+                      "hreflang": "zh-hans",
+                      "lang": "zh-hans",
+                      "rel": "alternate"
+                    },
+                    "content": [
+                      "简体中文"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "span",
+                "attrs": {
+                  "title": "Korean"
+                },
+                "content": [
+                  {
+                    "kind": "link",
+                    "href": "https://ko.htmlspecs.com/url/",
+                    "attrs": {
+                      "hreflang": "ko",
+                      "lang": "ko",
+                      "rel": "alternate"
+                    },
+                    "content": [
+                      "한국어"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abstract": [
+      {
+        "kind": "paragraph",
+        "content": [
+          "The URL Standard defines URLs, domains, IP addresses, the ",
+          {
+            "kind": "code",
+            "content": [
+              "application/x-www-form-urlencoded"
+            ]
+          },
+          " format, and their API."
+        ]
+      }
+    ]
+  }
+}

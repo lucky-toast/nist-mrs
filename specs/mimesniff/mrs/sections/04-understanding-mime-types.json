@@ -1,0 +1,3556 @@
+{
+  "id": "understanding-mime-types",
+  "title": [
+    "MIME types"
+  ],
+  "number": "4",
+  "content": [],
+  "sections": [
+    {
+      "id": "mime-type-representation",
+      "title": [
+        "MIME type representation"
+      ],
+      "number": "4.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-lt": "MIME type|MIME type record"
+              },
+              "content": [
+                "MIME type"
+              ]
+            },
+            " represents an ",
+            {
+              "kind": "i",
+              "content": [
+                "internet media type"
+              ]
+            },
+            " as defined by ",
+            {
+              "kind": "cite",
+              "content": [
+                "Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types"
+              ]
+            },
+            ". It can also be referred to as a ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type record"
+              ]
+            },
+            ". ",
+            {
+              "kind": "biblioRef",
+              "key": "MIMETYPE"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "Standards are encouraged to consistently use the term ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " to avoid confusion with the use of ",
+            {
+              "kind": "i",
+              "content": [
+                "media type"
+              ]
+            },
+            " as described in ",
+            {
+              "kind": "cite",
+              "content": [
+                "Media Queries"
+              ]
+            },
+            ". ",
+            {
+              "kind": "biblioRef",
+              "key": "MEDIAQUERIES"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "dfn",
+              "id": "type",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "MIME type"
+              },
+              "content": [
+                "type"
+              ]
+            },
+            " is a non-empty ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ascii-string",
+              "linkType": "dfn",
+              "content": [
+                "ASCII string"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "dfn",
+              "id": "subtype",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "MIME type"
+              },
+              "content": [
+                "subtype"
+              ]
+            },
+            " is a non-empty ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ascii-string",
+              "linkType": "dfn",
+              "content": [
+                "ASCII string"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "dfn",
+              "id": "parameters",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "MIME type"
+              },
+              "content": [
+                "parameters"
+              ]
+            },
+            " is an ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "ordered map"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#map-getting-the-keys",
+              "linkType": "dfn",
+              "content": [
+                "keys"
+              ]
+            },
+            " are ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ascii-string",
+              "linkType": "dfn",
+              "content": [
+                "ASCII strings"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#map-getting-the-values",
+              "linkType": "dfn",
+              "content": [
+                "values"
+              ]
+            },
+            " are ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#string",
+              "linkType": "dfn",
+              "content": [
+                "strings"
+              ]
+            },
+            " limited to ",
+            {
+              "kind": "xref",
+              "href": "#http-quoted-string-token-code-point",
+              "linkType": "dfn",
+              "content": [
+                "HTTP quoted-string token code points"
+              ]
+            },
+            ". It is initially empty."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "mime-type-miscellaneous",
+      "title": [
+        "MIME type miscellaneous"
+      ],
+      "number": "4.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "mime-type-essence",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "MIME type"
+              },
+              "content": [
+                "essence"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "mimeType"
+              ]
+            },
+            " is ",
+            {
+              "kind": "var",
+              "content": [
+                "mimeType"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "xref",
+              "href": "#type",
+              "linkType": "dfn",
+              "content": [
+                "type"
+              ]
+            },
+            ", followed by U+002F (/), followed by ",
+            {
+              "kind": "var",
+              "content": [
+                "mimeType"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "xref",
+              "href": "#subtype",
+              "linkType": "dfn",
+              "content": [
+                "subtype"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " is ",
+            {
+              "kind": "dfn",
+              "id": "supported-by-the-user-agent",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "supported by the user agent"
+              ]
+            },
+            " if the user agent has the capability to interpret a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " of that ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " and present it to the user."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "XXX",
+          "id": "issue-771d1cc3",
+          "content": [
+            "Ideally this would be more precise. See ",
+            {
+              "kind": "link",
+              "href": "https://github.com/w3c/preload/issues/113",
+              "content": [
+                "w3c/preload #113"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "algorithm",
+          "attrs": {
+            "data-algorithm": "minimize a supported MIME type"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "To ",
+                {
+                  "kind": "dfn",
+                  "id": "minimize-a-supported-mime-type",
+                  "dfnType": "dfn",
+                  "export": true,
+                  "content": [
+                    "minimize a supported MIME type"
+                  ]
+                },
+                " given a ",
+                {
+                  "kind": "xref",
+                  "href": "#mime-type",
+                  "linkType": "dfn",
+                  "content": [
+                    "MIME type"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "mimeType"
+                  ]
+                },
+                ", run these steps. They return an ",
+                {
+                  "kind": "xref",
+                  "href": "https://infra.spec.whatwg.org/#ascii-string",
+                  "linkType": "dfn",
+                  "content": [
+                    "ASCII string"
+                  ]
+                },
+                "."
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "mimeType"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "#javascript-mime-type",
+                          "linkType": "dfn",
+                          "content": [
+                            "JavaScript MIME type"
+                          ]
+                        },
+                        ", then return \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "text/javascript"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "mimeType"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "#json-mime-type",
+                          "linkType": "dfn",
+                          "content": [
+                            "JSON MIME type"
+                          ]
+                        },
+                        ", then return \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "application/json"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "mimeType"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "#mime-type-essence",
+                          "linkType": "dfn",
+                          "content": [
+                            "essence"
+                          ]
+                        },
+                        " is \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "image/svg+xml"
+                          ]
+                        },
+                        "\", then return \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "image/svg+xml"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    },
+                    {
+                      "kind": "paragraph",
+                      "class": "note",
+                      "content": [
+                        "SVG is worth distinguishing from other ",
+                        {
+                          "kind": "xref",
+                          "href": "#xml-mime-type",
+                          "linkType": "dfn",
+                          "content": [
+                            "XML MIME types"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "mimeType"
+                          ]
+                        },
+                        " is an ",
+                        {
+                          "kind": "xref",
+                          "href": "#xml-mime-type",
+                          "linkType": "dfn",
+                          "content": [
+                            "XML MIME type"
+                          ]
+                        },
+                        ", then return \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "application/xml"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "mimeType"
+                          ]
+                        },
+                        " is ",
+                        {
+                          "kind": "xref",
+                          "href": "#supported-by-the-user-agent",
+                          "linkType": "dfn",
+                          "content": [
+                            "supported by the user agent"
+                          ]
+                        },
+                        ", then return ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "mimeType"
+                          ]
+                        },
+                        "’s ",
+                        {
+                          "kind": "xref",
+                          "href": "#mime-type-essence",
+                          "linkType": "dfn",
+                          "content": [
+                            "essence"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return the empty string."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "class": "note",
+              "content": [
+                "The goal of this algorithm is to allow the caller to distinguish MIME types with different processing models, such as those for GIF and PNG, but otherwise provide as little information as possible."
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "mime-type-writing",
+      "title": [
+        "MIME type writing"
+      ],
+      "number": "4.3",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "valid-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "valid MIME type string"
+              ]
+            },
+            " is a string that matches the ",
+            {
+              "kind": "xref",
+              "href": "https://www.rfc-editor.org/rfc/rfc9110#name-media-type",
+              "linkType": "dfn",
+              "content": [
+                "media-type"
+              ]
+            },
+            " token production. In particular, a ",
+            {
+              "kind": "xref",
+              "href": "#valid-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "valid MIME type string"
+              ]
+            },
+            " may include ",
+            {
+              "kind": "xref",
+              "href": "#parameters",
+              "linkType": "dfn",
+              "content": [
+                "parameters"
+              ]
+            },
+            ". ",
+            {
+              "kind": "biblioRef",
+              "key": "HTTP-SEMANTICS"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "#valid-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "valid MIME type string"
+              ]
+            },
+            " is supposed to be used for conformance checkers only."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-valid-mime-type-string",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "\"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "text/html"
+                  ]
+                },
+                "\" is a ",
+                {
+                  "kind": "xref",
+                  "href": "#valid-mime-type",
+                  "linkType": "dfn",
+                  "content": [
+                    "valid MIME type string"
+                  ]
+                },
+                ", as is \"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "text/html;"
+                  ]
+                },
+                "\"."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "\"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "text/html;charset"
+                  ]
+                },
+                "\" is not a ",
+                {
+                  "kind": "xref",
+                  "href": "#valid-mime-type",
+                  "linkType": "dfn",
+                  "content": [
+                    "valid MIME type string"
+                  ]
+                },
+                ", though ",
+                {
+                  "kind": "xref",
+                  "href": "#parse-a-mime-type",
+                  "linkType": "dfn",
+                  "content": [
+                    "parse a MIME type"
+                  ]
+                },
+                " returns a ",
+                {
+                  "kind": "xref",
+                  "href": "#mime-type",
+                  "linkType": "dfn",
+                  "content": [
+                    "MIME type record"
+                  ]
+                },
+                " for it identical to if the input had been \"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "text/html"
+                  ]
+                },
+                "\"."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "valid-mime-type-with-no-parameters",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "valid MIME type string with no parameters"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "#valid-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "valid MIME type string"
+              ]
+            },
+            " that does not contain U+003B (;)."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "parsing-a-mime-type",
+      "title": [
+        "Parsing a MIME type"
+      ],
+      "number": "4.4",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "parse-a-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "parse a MIME type"
+              ]
+            },
+            ", given a string ",
+            {
+              "kind": "var",
+              "content": [
+                "input"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Remove any leading and trailing ",
+                    {
+                      "kind": "xref",
+                      "href": "https://fetch.spec.whatwg.org/#http-whitespace",
+                      "linkType": "dfn",
+                      "content": [
+                        "HTTP whitespace"
+                      ]
+                    },
+                    " from ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "input"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "position"
+                      ]
+                    },
+                    " be a ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#string-position-variable",
+                      "linkType": "dfn",
+                      "content": [
+                        "position variable"
+                      ]
+                    },
+                    " for ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "input"
+                      ]
+                    },
+                    ", initially pointing at the start of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "input"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    " be the result of ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#collect-a-sequence-of-code-points",
+                      "linkType": "dfn",
+                      "content": [
+                        "collecting a sequence of code points"
+                      ]
+                    },
+                    " that are not U+002F (/) from ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "input"
+                      ]
+                    },
+                    ", given ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "position"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    " is the empty string or does not solely contain ",
+                    {
+                      "kind": "xref",
+                      "href": "#http-token-code-point",
+                      "linkType": "dfn",
+                      "content": [
+                        "HTTP token code points"
+                      ]
+                    },
+                    ", then return failure."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "position"
+                      ]
+                    },
+                    " is past the end of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "input"
+                      ]
+                    },
+                    ", then return failure."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Advance ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "position"
+                      ]
+                    },
+                    " by 1. (This skips past U+002F (/).)"
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "subtype"
+                      ]
+                    },
+                    " be the result of ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#collect-a-sequence-of-code-points",
+                      "linkType": "dfn",
+                      "content": [
+                        "collecting a sequence of code points"
+                      ]
+                    },
+                    " that are not U+003B (;) from ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "input"
+                      ]
+                    },
+                    ", given ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "position"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Remove any trailing ",
+                    {
+                      "kind": "xref",
+                      "href": "https://fetch.spec.whatwg.org/#http-whitespace",
+                      "linkType": "dfn",
+                      "content": [
+                        "HTTP whitespace"
+                      ]
+                    },
+                    " from ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "subtype"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "subtype"
+                      ]
+                    },
+                    " is the empty string or does not solely contain ",
+                    {
+                      "kind": "xref",
+                      "href": "#http-token-code-point",
+                      "linkType": "dfn",
+                      "content": [
+                        "HTTP token code points"
+                      ]
+                    },
+                    ", then return failure."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "mimeType"
+                      ]
+                    },
+                    " be a new ",
+                    {
+                      "kind": "xref",
+                      "href": "#mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "MIME type record"
+                      ]
+                    },
+                    " whose ",
+                    {
+                      "kind": "xref",
+                      "href": "#type",
+                      "linkType": "dfn",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    ", in ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#ascii-lowercase",
+                      "linkType": "dfn",
+                      "content": [
+                        "ASCII lowercase"
+                      ]
+                    },
+                    ", and ",
+                    {
+                      "kind": "xref",
+                      "href": "#subtype",
+                      "linkType": "dfn",
+                      "content": [
+                        "subtype"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "subtype"
+                      ]
+                    },
+                    ", in ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#ascii-lowercase",
+                      "linkType": "dfn",
+                      "content": [
+                        "ASCII lowercase"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "While ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "position"
+                      ]
+                    },
+                    " is not past the end of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "input"
+                      ]
+                    },
+                    ":"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Advance ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "position"
+                              ]
+                            },
+                            " by 1. (This skips past U+003B (;).)"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#collect-a-sequence-of-code-points",
+                              "linkType": "dfn",
+                              "content": [
+                                "Collect a sequence of code points"
+                              ]
+                            },
+                            " that are ",
+                            {
+                              "kind": "xref",
+                              "href": "https://fetch.spec.whatwg.org/#http-whitespace",
+                              "linkType": "dfn",
+                              "content": [
+                                "HTTP whitespace"
+                              ]
+                            },
+                            " from ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "input"
+                              ]
+                            },
+                            " given ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "position"
+                              ]
+                            },
+                            "."
+                          ]
+                        },
+                        {
+                          "kind": "paragraph",
+                          "class": "note",
+                          "content": [
+                            "This is roughly equivalent to ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#skip-ascii-whitespace",
+                              "linkType": "dfn",
+                              "content": [
+                                "skip ASCII whitespace"
+                              ]
+                            },
+                            ", except that ",
+                            {
+                              "kind": "xref",
+                              "href": "https://fetch.spec.whatwg.org/#http-whitespace",
+                              "linkType": "dfn",
+                              "content": [
+                                "HTTP whitespace"
+                              ]
+                            },
+                            " is used rather than ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#ascii-whitespace",
+                              "linkType": "dfn",
+                              "content": [
+                                "ASCII whitespace"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "parameterName"
+                              ]
+                            },
+                            " be the result of ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#collect-a-sequence-of-code-points",
+                              "linkType": "dfn",
+                              "content": [
+                                "collecting a sequence of code points"
+                              ]
+                            },
+                            " that are not U+003B (;) or U+003D (=) from ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "input"
+                              ]
+                            },
+                            ", given ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "position"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Set ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "parameterName"
+                              ]
+                            },
+                            " to ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "parameterName"
+                              ]
+                            },
+                            ", in ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#ascii-lowercase",
+                              "linkType": "dfn",
+                              "content": [
+                                "ASCII lowercase"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "If ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "position"
+                              ]
+                            },
+                            " is not past the end of ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "input"
+                              ]
+                            },
+                            ", then:"
+                          ]
+                        },
+                        {
+                          "kind": "list",
+                          "ordered": true,
+                          "items": [
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "If the ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://infra.spec.whatwg.org/#code-point",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "code point"
+                                      ]
+                                    },
+                                    " at ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "position"
+                                      ]
+                                    },
+                                    " within ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "input"
+                                      ]
+                                    },
+                                    " is U+003B (;), then ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://infra.spec.whatwg.org/#iteration-continue",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "continue"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "Advance ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "position"
+                                      ]
+                                    },
+                                    " by 1. (This skips past U+003D (=).)"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "If ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "position"
+                              ]
+                            },
+                            " is past the end of ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "input"
+                              ]
+                            },
+                            ", then ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#iteration-break",
+                              "linkType": "dfn",
+                              "content": [
+                                "break"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Let ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "parameterValue"
+                              ]
+                            },
+                            " be null."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "If the ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#code-point",
+                              "linkType": "dfn",
+                              "content": [
+                                "code point"
+                              ]
+                            },
+                            " at ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "position"
+                              ]
+                            },
+                            " within ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "input"
+                              ]
+                            },
+                            " is U+0022 (\"), then:"
+                          ]
+                        },
+                        {
+                          "kind": "list",
+                          "ordered": true,
+                          "items": [
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "Set ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "parameterValue"
+                                      ]
+                                    },
+                                    " to the result of ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://fetch.spec.whatwg.org/#collect-an-http-quoted-string",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "collecting an HTTP quoted string"
+                                      ]
+                                    },
+                                    " from ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "input"
+                                      ]
+                                    },
+                                    ", given ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "position"
+                                      ]
+                                    },
+                                    " and true."
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://infra.spec.whatwg.org/#collect-a-sequence-of-code-points",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "Collect a sequence of code points"
+                                      ]
+                                    },
+                                    " that are not U+003B (;) from ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "input"
+                                      ]
+                                    },
+                                    ", given ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "position"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                },
+                                {
+                                  "kind": "paragraph",
+                                  "class": "example",
+                                  "id": "example-mime-type-parser-trailing-garbage",
+                                  "content": [
+                                    "Given ",
+                                    {
+                                      "kind": "code",
+                                      "content": [
+                                        "text/html;charset=\"shift_jis\"iso-2022-jp"
+                                      ]
+                                    },
+                                    " you end up with ",
+                                    {
+                                      "kind": "code",
+                                      "content": [
+                                        "text/html;charset=shift_jis"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Otherwise:"
+                          ]
+                        },
+                        {
+                          "kind": "list",
+                          "ordered": true,
+                          "items": [
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "Set ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "parameterValue"
+                                      ]
+                                    },
+                                    " to the result of ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://infra.spec.whatwg.org/#collect-a-sequence-of-code-points",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "collecting a sequence of code points"
+                                      ]
+                                    },
+                                    " that are not U+003B (;) from ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "input"
+                                      ]
+                                    },
+                                    ", given ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "position"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "Remove any trailing ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://fetch.spec.whatwg.org/#http-whitespace",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "HTTP whitespace"
+                                      ]
+                                    },
+                                    " from ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "parameterValue"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "If ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "parameterValue"
+                                      ]
+                                    },
+                                    " is the empty string, then ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://infra.spec.whatwg.org/#iteration-continue",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "continue"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "If all of the following are true"
+                          ]
+                        },
+                        {
+                          "kind": "list",
+                          "ordered": false,
+                          "class": "brief",
+                          "items": [
+                            {
+                              "content": [
+                                {
+                                  "kind": "inline",
+                                  "content": [
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "parameterName"
+                                      ]
+                                    },
+                                    " is not the empty string"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "inline",
+                                  "content": [
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "parameterName"
+                                      ]
+                                    },
+                                    " solely contains ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#http-token-code-point",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "HTTP token code points"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "inline",
+                                  "content": [
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "parameterValue"
+                                      ]
+                                    },
+                                    " solely contains ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#http-quoted-string-token-code-point",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "HTTP quoted-string token code points"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "inline",
+                                  "content": [
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "mimeType"
+                                      ]
+                                    },
+                                    "’s ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "#parameters",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "parameters"
+                                      ]
+                                    },
+                                    "[",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "parameterName"
+                                      ]
+                                    },
+                                    "] ",
+                                    {
+                                      "kind": "xref",
+                                      "href": "https://infra.spec.whatwg.org/#map-exists",
+                                      "linkType": "dfn",
+                                      "content": [
+                                        "does not exist"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "then ",
+                            {
+                              "kind": "xref",
+                              "href": "https://infra.spec.whatwg.org/#map-set",
+                              "linkType": "dfn",
+                              "content": [
+                                "set"
+                              ]
+                            },
+                            " ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "mimeType"
+                              ]
+                            },
+                            "’s ",
+                            {
+                              "kind": "xref",
+                              "href": "#parameters",
+                              "linkType": "dfn",
+                              "content": [
+                                "parameters"
+                              ]
+                            },
+                            "[",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "parameterName"
+                              ]
+                            },
+                            "] to ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "parameterValue"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "mimeType"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "parse-a-mime-type-from-bytes",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "parse a MIME type from bytes"
+              ]
+            },
+            ", given a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#byte-sequence",
+              "linkType": "dfn",
+              "content": [
+                "byte sequence"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "input"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "string"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "input"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#isomorphic-decode",
+                      "linkType": "dfn",
+                      "content": [
+                        "isomorphic decoded"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return the result of ",
+                    {
+                      "kind": "xref",
+                      "href": "#parse-a-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "parse a MIME type"
+                      ]
+                    },
+                    " with ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "string"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "serializing-a-mime-type",
+      "title": [
+        "Serializing a MIME type"
+      ],
+      "number": "4.5",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "serialize-a-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "serialize a MIME type"
+              ]
+            },
+            ", given a ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "mimeType"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "serialization"
+                      ]
+                    },
+                    " be the concatenation of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "mimeType"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#type",
+                      "linkType": "dfn",
+                      "content": [
+                        "type"
+                      ]
+                    },
+                    ", U+002F (/), and ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "mimeType"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#subtype",
+                      "linkType": "dfn",
+                      "content": [
+                        "subtype"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#map-iterate",
+                      "linkType": "dfn",
+                      "content": [
+                        "For each"
+                      ]
+                    },
+                    " ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "name"
+                      ]
+                    },
+                    " → ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "value"
+                      ]
+                    },
+                    " of ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "mimeType"
+                      ]
+                    },
+                    "’s ",
+                    {
+                      "kind": "xref",
+                      "href": "#parameters",
+                      "linkType": "dfn",
+                      "content": [
+                        "parameters"
+                      ]
+                    },
+                    ":"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Append U+003B (;) to ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "serialization"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Append ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "name"
+                              ]
+                            },
+                            " to ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "serialization"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Append U+003D (=) to ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "serialization"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "If ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "value"
+                              ]
+                            },
+                            " does not solely contain ",
+                            {
+                              "kind": "xref",
+                              "href": "#http-token-code-point",
+                              "linkType": "dfn",
+                              "content": [
+                                "HTTP token code points"
+                              ]
+                            },
+                            " or ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "value"
+                              ]
+                            },
+                            " is the empty string, then:"
+                          ]
+                        },
+                        {
+                          "kind": "list",
+                          "ordered": true,
+                          "items": [
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "Precede each occurrence of U+0022 (\") or U+005C (\\) in ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "value"
+                                      ]
+                                    },
+                                    " with U+005C (\\)."
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "Prepend U+0022 (\") to ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "value"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "content": [
+                                {
+                                  "kind": "paragraph",
+                                  "content": [
+                                    "Append U+0022 (\") to ",
+                                    {
+                                      "kind": "var",
+                                      "content": [
+                                        "value"
+                                      ]
+                                    },
+                                    "."
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "paragraph",
+                          "content": [
+                            "Append ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "value"
+                              ]
+                            },
+                            " to ",
+                            {
+                              "kind": "var",
+                              "content": [
+                                "serialization"
+                              ]
+                            },
+                            "."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "serialization"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To ",
+            {
+              "kind": "dfn",
+              "id": "serialize-a-mime-type-to-bytes",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "serialize a MIME type to bytes"
+              ]
+            },
+            ", given a ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "mimeType"
+              ]
+            },
+            ", run these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "stringSerialization"
+                      ]
+                    },
+                    " be the result of ",
+                    {
+                      "kind": "xref",
+                      "href": "#serialize-a-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "serialize a MIME type"
+                      ]
+                    },
+                    " with ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "mimeType"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "stringSerialization"
+                      ]
+                    },
+                    ", ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#isomorphic-encode",
+                      "linkType": "dfn",
+                      "content": [
+                        "isomorphic encoded"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "mime-type-groups",
+      "title": [
+        "MIME type groups"
+      ],
+      "number": "4.6",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "An ",
+            {
+              "kind": "dfn",
+              "id": "image-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "image MIME type"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#type",
+              "linkType": "dfn",
+              "content": [
+                "type"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "image"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "An ",
+            {
+              "kind": "dfn",
+              "id": "audio-or-video-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "audio or video MIME type"
+              ]
+            },
+            " is any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#type",
+              "linkType": "dfn",
+              "content": [
+                "type"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "audio"
+              ]
+            },
+            "\" or \"",
+            {
+              "kind": "code",
+              "content": [
+                "video"
+              ]
+            },
+            "\", or whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "application/ogg"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "font-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "font MIME type"
+              ]
+            },
+            " is any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#type",
+              "linkType": "dfn",
+              "content": [
+                "type"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "font"
+              ]
+            },
+            "\", or whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is one of the following: ",
+            {
+              "kind": "biblioRef",
+              "key": "RFC8081"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "class": "brief",
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/font-cff"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/font-otf"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/font-sfnt"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/font-ttf"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/font-woff"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/vnd.ms-fontobject"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/vnd.ms-opentype"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "zip-based-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "ZIP-based MIME type"
+              ]
+            },
+            " is any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#subtype",
+              "linkType": "dfn",
+              "content": [
+                "subtype"
+              ]
+            },
+            " ends in \"",
+            {
+              "kind": "code",
+              "content": [
+                "+zip"
+              ]
+            },
+            "\" or whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is one of the following:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "class": "XXX brief",
+          "id": "issue-fc3cfed1",
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/zip"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "An ",
+            {
+              "kind": "dfn",
+              "id": "archive-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "archive MIME type"
+              ]
+            },
+            " is any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is one of the following:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "class": "brief",
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/x-rar-compressed"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/zip"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/x-gzip"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "An ",
+            {
+              "kind": "dfn",
+              "id": "xml-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "XML MIME type"
+              ]
+            },
+            " is any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#subtype",
+              "linkType": "dfn",
+              "content": [
+                "subtype"
+              ]
+            },
+            " ends in \"",
+            {
+              "kind": "code",
+              "content": [
+                "+xml"
+              ]
+            },
+            "\" or whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "text/xml"
+              ]
+            },
+            "\" or \"",
+            {
+              "kind": "code",
+              "content": [
+                "application/xml"
+              ]
+            },
+            "\". ",
+            {
+              "kind": "biblioRef",
+              "key": "RFC7303"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "An ",
+            {
+              "kind": "dfn",
+              "id": "html-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "HTML MIME type"
+              ]
+            },
+            " is any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "text/html"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "scriptable-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "scriptable MIME type"
+              ]
+            },
+            " is an ",
+            {
+              "kind": "xref",
+              "href": "#xml-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "XML MIME type"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "#html-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "HTML MIME type"
+              ]
+            },
+            ", or any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "application/pdf"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "javascript-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "JavaScript MIME type"
+              ]
+            },
+            " is any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is one of the following:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "class": "brief",
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/ecmascript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/javascript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/x-ecmascript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/x-javascript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/ecmascript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/javascript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/javascript1.0"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/javascript1.1"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/javascript1.2"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/javascript1.3"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/javascript1.4"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/javascript1.5"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/jscript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/livescript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/x-ecmascript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "code",
+                      "content": [
+                        "text/x-javascript"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#string",
+              "linkType": "dfn",
+              "content": [
+                "string"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "dfn",
+              "id": "javascript-mime-type-essence-match",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "JavaScript MIME type essence match"
+              ]
+            },
+            " if it is an ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#ascii-case-insensitive",
+              "linkType": "dfn",
+              "content": [
+                "ASCII case-insensitive"
+              ]
+            },
+            " match for one of the ",
+            {
+              "kind": "xref",
+              "href": "#javascript-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "JavaScript MIME type"
+              ]
+            },
+            " essence strings."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "This hook is used by the ",
+            {
+              "kind": "code",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/scripting.html#attr-script-type",
+                  "linkType": "element-sub",
+                  "content": [
+                    "type"
+                  ]
+                }
+              ]
+            },
+            " attribute of ",
+            {
+              "kind": "code",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "https://html.spec.whatwg.org/multipage/scripting.html#script",
+                  "linkType": "element",
+                  "content": [
+                    "script"
+                  ]
+                }
+              ]
+            },
+            " elements. ",
+            {
+              "kind": "biblioRef",
+              "key": "HTML"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "json-mime-type",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "JSON MIME type"
+              ]
+            },
+            " is any ",
+            {
+              "kind": "xref",
+              "href": "#mime-type",
+              "linkType": "dfn",
+              "content": [
+                "MIME type"
+              ]
+            },
+            " whose ",
+            {
+              "kind": "xref",
+              "href": "#subtype",
+              "linkType": "dfn",
+              "content": [
+                "subtype"
+              ]
+            },
+            " ends in \"",
+            {
+              "kind": "code",
+              "content": [
+                "+json"
+              ]
+            },
+            "\" or whose ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-essence",
+              "linkType": "dfn",
+              "content": [
+                "essence"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "application/json"
+              ]
+            },
+            "\" or \"",
+            {
+              "kind": "code",
+              "content": [
+                "text/json"
+              ]
+            },
+            "\"."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

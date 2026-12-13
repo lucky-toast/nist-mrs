@@ -38,6 +38,10 @@ class Section:
         return self.data["content"]
 
     @property
+    def after_main(self) -> bool:
+        return self.data.get("placement") == "afterMain"
+
+    @property
     def in_toc(self) -> bool:
         return "no-toc" not in self.flags
 
@@ -76,7 +80,7 @@ class MrsDocument:
         self.data = data
         self.sections = [self._wrap(section, 1, None) for section in data["sections"]]
         self._by_id = {section.id: section for section in self.walk()}
-        self._biblio = {entry["key"]: entry for entry in data.get("bibliography", [])}
+        self._biblio = {entry["key"].lower(): entry for entry in data.get("bibliography", [])}
 
     def _wrap(self, data: dict, depth: int, parent: Section | None) -> Section:
         section = Section(data, depth, parent)
@@ -112,13 +116,13 @@ class MrsDocument:
         return self._by_id[section_id]
 
     def biblio_entry(self, key: str) -> dict | None:
-        return self._biblio.get(key)
+        return self._biblio.get(key.lower())
 
     def authored_sections(self) -> list[Section]:
-        return [section for section in self.sections if not section.generated]
+        return [section for section in self.sections if not section.generated and not section.after_main]
 
-    def generated_sections(self) -> list[Section]:
-        return [section for section in self.sections if section.generated]
+    def back_matter(self) -> list[Section]:
+        return [section for section in self.sections if section.generated or section.after_main]
 
     def toc_sections(self) -> list[Section]:
         return [section for section in self.sections if section.in_toc]
@@ -143,7 +147,11 @@ class MrsDocument:
     def _definitions(definition_id: str, attrs: dict, content: list, label: str) -> list[LocalDefinition]:
         if attrs["data-dfn-type"] == "argument":
             return []
-        texts = attrs["data-lt"].split("|") if "data-lt" in attrs else [" ".join(plain_text(content).split())]
+        if attrs.get("data-lt") == "":
+            return []
+        texts = [text.strip() for text in attrs["data-lt"].split("|")] if "data-lt" in attrs else [plain_text(content).strip()]
+        texts += [text.strip() for text in attrs.get("data-local-lt", "").split("|") if text.strip()]
+        texts = [" ".join(text.split()) for text in texts if text]
         return [LocalDefinition(definition_id, text, label, attrs["data-dfn-type"], attrs.get("data-dfn-for")) for text in texts]
 
 

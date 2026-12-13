@@ -1,0 +1,153 @@
+{
+  "id": "security-considerations",
+  "title": [
+    "Security considerations"
+  ],
+  "number": "2",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "The security of a ",
+        {
+          "kind": "xref",
+          "href": "#concept-url",
+          "linkType": "dfn",
+          "content": [
+            "URL"
+          ]
+        },
+        " is a function of its environment. Care is to be taken when rendering, interpreting, and passing ",
+        {
+          "kind": "xref",
+          "href": "#concept-url",
+          "linkType": "dfn",
+          "content": [
+            "URLs"
+          ]
+        },
+        " around."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "When rendering and allocating new ",
+        {
+          "kind": "xref",
+          "href": "#concept-url",
+          "linkType": "dfn",
+          "content": [
+            "URLs"
+          ]
+        },
+        " \"spoofing\" needs to be considered. An attack whereby one ",
+        {
+          "kind": "xref",
+          "href": "#concept-host",
+          "linkType": "dfn",
+          "content": [
+            "host"
+          ]
+        },
+        " or ",
+        {
+          "kind": "xref",
+          "href": "#concept-url",
+          "linkType": "dfn",
+          "content": [
+            "URL"
+          ]
+        },
+        " can be confused for another. For instance, consider how 1/l/I, m/rn/rri, 0/O, and а/a can all appear eerily similar. Or worse, consider how U+202A LEFT-TO-RIGHT EMBEDDING and similar ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#code-point",
+          "linkType": "dfn",
+          "content": [
+            "code points"
+          ]
+        },
+        " are invisible. ",
+        {
+          "kind": "biblioRef",
+          "key": "UTR36"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "When passing a ",
+        {
+          "kind": "xref",
+          "href": "#concept-url",
+          "linkType": "dfn",
+          "content": [
+            "URL"
+          ]
+        },
+        " from party ",
+        {
+          "kind": "var",
+          "content": [
+            "A"
+          ]
+        },
+        " to ",
+        {
+          "kind": "var",
+          "content": [
+            "B"
+          ]
+        },
+        ", both need to carefully consider what is happening. ",
+        {
+          "kind": "var",
+          "content": [
+            "A"
+          ]
+        },
+        " might end up leaking data it does not want to leak. ",
+        {
+          "kind": "var",
+          "content": [
+            "B"
+          ]
+        },
+        " might receive input it did not expect and take an action that harms the user. In particular, ",
+        {
+          "kind": "var",
+          "content": [
+            "B"
+          ]
+        },
+        " should never trust ",
+        {
+          "kind": "var",
+          "content": [
+            "A"
+          ]
+        },
+        ", as at some point ",
+        {
+          "kind": "xref",
+          "href": "#concept-url",
+          "linkType": "dfn",
+          "content": [
+            "URLs"
+          ]
+        },
+        " from ",
+        {
+          "kind": "var",
+          "content": [
+            "A"
+          ]
+        },
+        " can come from untrusted sources."
+      ]
+    }
+  ],
+  "sections": []
+}

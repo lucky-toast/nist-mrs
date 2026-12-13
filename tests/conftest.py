@@ -24,3 +24,7 @@ def source_html(name: str) -> str:
 
 def partials(name: str) -> Path:
     return SPECS / name / "mrs"
+
+
+def has_known_gaps(name: str) -> bool:
+    return (SPECS / name / "KNOWN_GAPS.md").exists()

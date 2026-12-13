@@ -1,0 +1,291 @@
+{
+  "id": "introduction",
+  "title": [
+    "Introduction"
+  ],
+  "number": "1",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        {
+          "kind": "em",
+          "content": [
+            "This section is non-normative."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#xmlhttprequest",
+              "linkType": "idl",
+              "content": [
+                "XMLHttpRequest"
+              ]
+            }
+          ]
+        },
+        " object is an API for ",
+        {
+          "kind": "xref",
+          "href": "https://fetch.spec.whatwg.org/#concept-fetch",
+          "linkType": "dfn",
+          "content": [
+            "fetching"
+          ]
+        },
+        " resources."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The name ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#xmlhttprequest",
+              "linkType": "idl",
+              "content": [
+                "XMLHttpRequest"
+              ]
+            }
+          ]
+        },
+        " is historical and has no bearing on its functionality."
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "example",
+      "id": "example-xhr",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Some simple code to do something with data from an XML document fetched over the network:"
+          ]
+        },
+        {
+          "kind": "preformatted",
+          "content": [
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "highlight lang-javascript",
+                "data-language": "javascript"
+              },
+              "content": [
+                "function processData(data) {\n  // taking care of data\n}\n\nfunction handler() {\n  if(this.status == 200 &&\n    this.responseXML != null &&\n    this.responseXML.getElementById('test')?.textContent) {\n    // success!\n    processData(this.responseXML.getElementById('test').textContent);\n  } else {\n    // something went wrong\n    …\n  }\n}\n\nvar client = new XMLHttpRequest();\nclient.onload = handler;\nclient.open(\"GET\", \"unicorn.xml\");\nclient.send();"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "If you just want to log a message to the server:"
+          ]
+        },
+        {
+          "kind": "preformatted",
+          "content": [
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "highlight lang-javascript",
+                "data-language": "javascript"
+              },
+              "content": [
+                "function log(message) {\n  var client = new XMLHttpRequest();\n  client.open(\"POST\", \"/log\");\n  client.setRequestHeader(\"Content-Type\", \"text/plain;charset=UTF-8\");\n  client.send(message);\n}"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Or if you want to check the status of a document on the server:"
+          ]
+        },
+        {
+          "kind": "preformatted",
+          "content": [
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "highlight lang-javascript",
+                "data-language": "javascript"
+              },
+              "content": [
+                "function fetchStatus(address) {\n  var client = new XMLHttpRequest();\n  client.onload = function() {\n    // in case of network errors this might not give reliable results\n    returnStatus(this.status);\n  }\n  client.open(\"HEAD\", address);\n  client.send();\n}"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "specification-history",
+      "title": [
+        "Specification history"
+      ],
+      "number": "1.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "idl"
+              },
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#xmlhttprequest",
+                  "linkType": "idl",
+                  "content": [
+                    "XMLHttpRequest"
+                  ]
+                }
+              ]
+            },
+            " object was initially defined as part of the WHATWG’s HTML effort. (Based on Microsoft’s implementation many years prior.) It moved to the W3C in 2006. Extensions (e.g., progress events and cross-origin requests) to ",
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "idl"
+              },
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#xmlhttprequest",
+                  "linkType": "idl",
+                  "content": [
+                    "XMLHttpRequest"
+                  ]
+                }
+              ]
+            },
+            " were developed in a separate draft (XMLHttpRequest Level 2) until end of 2011, at which point the two drafts were merged and ",
+            {
+              "kind": "code",
+              "attrs": {
+                "class": "idl"
+              },
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#xmlhttprequest",
+                  "linkType": "idl",
+                  "content": [
+                    "XMLHttpRequest"
+                  ]
+                }
+              ]
+            },
+            " became a single entity again from a standards perspective. End of 2012 it moved back to the WHATWG."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Discussion that led to the current draft can be found in the following mailing list archives:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "class": "brief",
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "link",
+                      "href": "https://lists.w3.org/Archives/Public/public-whatwg-archive/",
+                      "content": [
+                        "whatwg@whatwg.org"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "link",
+                      "href": "https://lists.w3.org/Archives/Public/public-webapps/",
+                      "content": [
+                        "public-webapps@w3.org"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "link",
+                      "href": "https://lists.w3.org/Archives/Public/public-webapi/",
+                      "content": [
+                        "public-webapi@w3.org"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "link",
+                      "href": "https://lists.w3.org/Archives/Public/public-appformats/",
+                      "content": [
+                        "public-appformats@w3.org"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

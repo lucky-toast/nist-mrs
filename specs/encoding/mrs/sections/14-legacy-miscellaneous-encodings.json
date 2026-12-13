@@ -1,0 +1,1731 @@
+{
+  "id": "legacy-miscellaneous-encodings",
+  "title": [
+    "Legacy miscellaneous encodings"
+  ],
+  "number": "14",
+  "content": [],
+  "sections": [
+    {
+      "id": "replacement",
+      "title": [
+        "replacement"
+      ],
+      "number": "14.1",
+      "class": "dfn-paneled",
+      "attrs": {
+        "data-dfn-type": "dfn",
+        "data-export": "",
+        "data-lt": "replacement"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "The ",
+            {
+              "kind": "xref",
+              "href": "#replacement",
+              "linkType": "dfn",
+              "content": [
+                "replacement"
+              ]
+            },
+            " ",
+            {
+              "kind": "xref",
+              "href": "#encoding",
+              "linkType": "dfn",
+              "content": [
+                "encoding"
+              ]
+            },
+            " exists to prevent certain attacks that abuse a mismatch between ",
+            {
+              "kind": "xref",
+              "href": "#encoding",
+              "linkType": "dfn",
+              "content": [
+                "encodings"
+              ]
+            },
+            " supported on the server and the client."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "replacement-decoder",
+          "title": [
+            "replacement decoder"
+          ],
+          "number": "14.1.1",
+          "algorithm": "replacement decoder",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-type": "dfn",
+            "data-export": "",
+            "data-lt": "replacement decoder"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#replacement",
+                  "linkType": "dfn",
+                  "content": [
+                    "replacement"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "decoder"
+                  ]
+                },
+                " has an associated ",
+                {
+                  "kind": "dfn",
+                  "id": "replacement-error-returned-flag",
+                  "dfnType": "dfn",
+                  "export": false,
+                  "content": [
+                    "replacement error returned"
+                  ]
+                },
+                ", which is a boolean, initially false."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#replacement",
+                  "linkType": "dfn",
+                  "content": [
+                    "replacement"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "decoder"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#handler",
+                  "linkType": "dfn",
+                  "content": [
+                    "handler"
+                  ]
+                },
+                ", given ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "unused"
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "byte"
+                  ]
+                },
+                ", runs these steps:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "byte"
+                          ]
+                        },
+                        " is ",
+                        {
+                          "kind": "xref",
+                          "href": "#end-of-stream",
+                          "linkType": "dfn",
+                          "content": [
+                            "end-of-queue"
+                          ]
+                        },
+                        ", then return ",
+                        {
+                          "kind": "xref",
+                          "href": "#finished",
+                          "linkType": "dfn",
+                          "content": [
+                            "finished"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "xref",
+                          "href": "#replacement-error-returned-flag",
+                          "linkType": "dfn",
+                          "content": [
+                            "replacement error returned"
+                          ]
+                        },
+                        " is false, then set ",
+                        {
+                          "kind": "xref",
+                          "href": "#replacement-error-returned-flag",
+                          "linkType": "dfn",
+                          "content": [
+                            "replacement error returned"
+                          ]
+                        },
+                        " to true and return ",
+                        {
+                          "kind": "xref",
+                          "href": "#error",
+                          "linkType": "dfn",
+                          "content": [
+                            "error"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return ",
+                        {
+                          "kind": "xref",
+                          "href": "#finished",
+                          "linkType": "dfn",
+                          "content": [
+                            "finished"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "common-infrastructure-for-utf-16be-and-utf-16le",
+      "title": [
+        "Common infrastructure for ",
+        {
+          "kind": "xref",
+          "href": "#utf-16be-le",
+          "linkType": "dfn",
+          "content": [
+            "UTF-16BE/LE"
+          ]
+        }
+      ],
+      "number": "14.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "dfn",
+              "id": "utf-16be-le",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "UTF-16BE/LE"
+              ]
+            },
+            " is ",
+            {
+              "kind": "xref",
+              "href": "#utf-16be",
+              "linkType": "dfn",
+              "content": [
+                "UTF-16BE"
+              ]
+            },
+            " or ",
+            {
+              "kind": "xref",
+              "href": "#utf-16le",
+              "linkType": "dfn",
+              "content": [
+                "UTF-16LE"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "shared-utf-16-decoder",
+          "title": [
+            "shared UTF-16 decoder"
+          ],
+          "number": "14.2.1",
+          "algorithm": "shared UTF-16 decoder",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-type": "dfn",
+            "data-export": "",
+            "data-lt": "shared UTF-16 decoder"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "class": "note",
+              "content": [
+                "A byte order mark has priority over a label as it has been found to be more accurate in deployed content. Therefore it is not part of the ",
+                {
+                  "kind": "xref",
+                  "href": "#shared-utf-16-decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "shared UTF-16 decoder"
+                  ]
+                },
+                " algorithm, but rather the ",
+                {
+                  "kind": "xref",
+                  "href": "#decode",
+                  "linkType": "dfn",
+                  "content": [
+                    "decode"
+                  ]
+                },
+                " algorithm."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#shared-utf-16-decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "shared UTF-16 decoder"
+                  ]
+                },
+                " has an associated:"
+              ]
+            },
+            {
+              "kind": "definitionList",
+              "items": [
+                {
+                  "role": "term",
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "utf-16-lead-byte",
+                          "dfnType": "dfn",
+                          "export": false,
+                          "content": [
+                            "UTF-16 leading byte"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "role": "description",
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "Null or a byte, initially null."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "role": "term",
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "utf-16-lead-surrogate",
+                          "dfnType": "dfn",
+                          "export": false,
+                          "content": [
+                            "UTF-16 leading surrogate"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "role": "description",
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "Null or a ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#leading-surrogate",
+                          "linkType": "dfn",
+                          "content": [
+                            "leading surrogate"
+                          ]
+                        },
+                        ", initially null."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "role": "term",
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "utf-16be-decoder-flag",
+                          "dfnType": "dfn",
+                          "export": false,
+                          "content": [
+                            "is UTF-16BE decoder"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "role": "description",
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "A boolean, initially false."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#shared-utf-16-decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "shared UTF-16 decoder"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#handler",
+                  "linkType": "dfn",
+                  "content": [
+                    "handler"
+                  ]
+                },
+                ", given ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "ioQueue"
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "byte"
+                  ]
+                },
+                ", runs these steps:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "byte"
+                          ]
+                        },
+                        " is ",
+                        {
+                          "kind": "xref",
+                          "href": "#end-of-stream",
+                          "linkType": "dfn",
+                          "content": [
+                            "end-of-queue"
+                          ]
+                        },
+                        " and either ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-byte",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading byte"
+                          ]
+                        },
+                        " or ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-surrogate",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading surrogate"
+                          ]
+                        },
+                        " is non-null, then set ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-byte",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading byte"
+                          ]
+                        },
+                        " and ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-surrogate",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading surrogate"
+                          ]
+                        },
+                        " to null, and return ",
+                        {
+                          "kind": "xref",
+                          "href": "#error",
+                          "linkType": "dfn",
+                          "content": [
+                            "error"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "byte"
+                          ]
+                        },
+                        " is ",
+                        {
+                          "kind": "xref",
+                          "href": "#end-of-stream",
+                          "linkType": "dfn",
+                          "content": [
+                            "end-of-queue"
+                          ]
+                        },
+                        " and ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-byte",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading byte"
+                          ]
+                        },
+                        " and ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-surrogate",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading surrogate"
+                          ]
+                        },
+                        " are null, then return ",
+                        {
+                          "kind": "xref",
+                          "href": "#finished",
+                          "linkType": "dfn",
+                          "content": [
+                            "finished"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-byte",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading byte"
+                          ]
+                        },
+                        " is null, then set ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-byte",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading byte"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "byte"
+                          ]
+                        },
+                        " and return ",
+                        {
+                          "kind": "xref",
+                          "href": "#continue",
+                          "linkType": "dfn",
+                          "content": [
+                            "continue"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codeUnit"
+                          ]
+                        },
+                        " be the result of:"
+                      ]
+                    },
+                    {
+                      "kind": "definitionList",
+                      "class": "switch",
+                      "items": [
+                        {
+                          "role": "term",
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "#utf-16be-decoder-flag",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "is UTF-16BE decoder"
+                                  ]
+                                },
+                                " is true"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "role": "description",
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "(",
+                                {
+                                  "kind": "xref",
+                                  "href": "#utf-16-lead-byte",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "UTF-16 leading byte"
+                                  ]
+                                },
+                                " << 8) + ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "byte"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "role": "term",
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "#utf-16be-decoder-flag",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "is UTF-16BE decoder"
+                                  ]
+                                },
+                                " is false"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "role": "description",
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "(",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "byte"
+                                  ]
+                                },
+                                " << 8) + ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#utf-16-lead-byte",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "UTF-16 leading byte"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Set ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-byte",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading byte"
+                          ]
+                        },
+                        " to null."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-surrogate",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading surrogate"
+                          ]
+                        },
+                        " is non-null:"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "leadingSurrogate"
+                                  ]
+                                },
+                                " be ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#utf-16-lead-surrogate",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "UTF-16 leading surrogate"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Set ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#utf-16-lead-surrogate",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "UTF-16 leading surrogate"
+                                  ]
+                                },
+                                " to null."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "If ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "codeUnit"
+                                  ]
+                                },
+                                " is a ",
+                                {
+                                  "kind": "xref",
+                                  "href": "https://infra.spec.whatwg.org/#trailing-surrogate",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "trailing surrogate"
+                                  ]
+                                },
+                                ", then return a ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#scalar-value-from-surrogates",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "scalar value from surrogates"
+                                  ]
+                                },
+                                " given ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "leadingSurrogate"
+                                  ]
+                                },
+                                " and ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "codeUnit"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "byte1"
+                                  ]
+                                },
+                                " be ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "codeUnit"
+                                  ]
+                                },
+                                " >> 8."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "byte2"
+                                  ]
+                                },
+                                " be ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "codeUnit"
+                                  ]
+                                },
+                                " & 0x00FF."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Let ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "bytes"
+                                  ]
+                                },
+                                " be a ",
+                                {
+                                  "kind": "xref",
+                                  "href": "https://infra.spec.whatwg.org/#list",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "list"
+                                  ]
+                                },
+                                " of two bytes whose values are ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "byte1"
+                                  ]
+                                },
+                                " and ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "byte2"
+                                  ]
+                                },
+                                ", if ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#utf-16be-decoder-flag",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "is UTF-16BE decoder"
+                                  ]
+                                },
+                                " is true; otherwise ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "byte2"
+                                  ]
+                                },
+                                " and ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "byte1"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "#concept-stream-prepend",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "Restore"
+                                  ]
+                                },
+                                " ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "bytes"
+                                  ]
+                                },
+                                " to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "ioQueue"
+                                  ]
+                                },
+                                " and return ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#error",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "error"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codeUnit"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#leading-surrogate",
+                          "linkType": "dfn",
+                          "content": [
+                            "leading surrogate"
+                          ]
+                        },
+                        ", then set ",
+                        {
+                          "kind": "xref",
+                          "href": "#utf-16-lead-surrogate",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-16 leading surrogate"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codeUnit"
+                          ]
+                        },
+                        " and return ",
+                        {
+                          "kind": "xref",
+                          "href": "#continue",
+                          "linkType": "dfn",
+                          "content": [
+                            "continue"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codeUnit"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#trailing-surrogate",
+                          "linkType": "dfn",
+                          "content": [
+                            "trailing surrogate"
+                          ]
+                        },
+                        ", then return ",
+                        {
+                          "kind": "xref",
+                          "href": "#error",
+                          "linkType": "dfn",
+                          "content": [
+                            "error"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return code point ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codeUnit"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "utf-16be",
+      "title": [
+        "UTF-16BE"
+      ],
+      "number": "14.3",
+      "class": "dfn-paneled",
+      "attrs": {
+        "data-dfn-type": "dfn",
+        "data-export": "",
+        "data-lt": "UTF-16BE"
+      },
+      "content": [],
+      "sections": [
+        {
+          "id": "utf-16be-decoder",
+          "title": [
+            "UTF-16BE decoder"
+          ],
+          "number": "14.3.1",
+          "algorithm": "UTF-16BE decoder",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-type": "dfn",
+            "data-export": "",
+            "data-lt": "UTF-16BE decoder"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#utf-16be",
+                  "linkType": "dfn",
+                  "content": [
+                    "UTF-16BE"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "decoder"
+                  ]
+                },
+                " is ",
+                {
+                  "kind": "xref",
+                  "href": "#shared-utf-16-decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "shared UTF-16 decoder"
+                  ]
+                },
+                " with its ",
+                {
+                  "kind": "xref",
+                  "href": "#utf-16be-decoder-flag",
+                  "linkType": "dfn",
+                  "content": [
+                    "is UTF-16BE decoder"
+                  ]
+                },
+                " set to true."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "utf-16le",
+      "title": [
+        "UTF-16LE"
+      ],
+      "number": "14.4",
+      "class": "dfn-paneled",
+      "attrs": {
+        "data-dfn-type": "dfn",
+        "data-export": "",
+        "data-lt": "UTF-16LE"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "\"",
+            {
+              "kind": "code",
+              "content": [
+                "utf-16"
+              ]
+            },
+            "\" is a ",
+            {
+              "kind": "xref",
+              "href": "#label",
+              "linkType": "dfn",
+              "content": [
+                "label"
+              ]
+            },
+            " for ",
+            {
+              "kind": "xref",
+              "href": "#utf-16le",
+              "linkType": "dfn",
+              "content": [
+                "UTF-16LE"
+              ]
+            },
+            " to deal with deployed content."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "utf-16le-decoder",
+          "title": [
+            "UTF-16LE decoder"
+          ],
+          "number": "14.4.1",
+          "algorithm": "UTF-16LE decoder",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-type": "dfn",
+            "data-export": "",
+            "data-lt": "UTF-16LE decoder"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#utf-16le",
+                  "linkType": "dfn",
+                  "content": [
+                    "UTF-16LE"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "decoder"
+                  ]
+                },
+                " is ",
+                {
+                  "kind": "xref",
+                  "href": "#shared-utf-16-decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "shared UTF-16 decoder"
+                  ]
+                },
+                "."
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "x-user-defined",
+      "title": [
+        "x-user-defined"
+      ],
+      "number": "14.5",
+      "class": "dfn-paneled",
+      "attrs": {
+        "data-dfn-type": "dfn",
+        "data-export": "",
+        "data-lt": "x-user-defined"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "While technically this is a ",
+            {
+              "kind": "xref",
+              "href": "#single-byte-encoding",
+              "linkType": "dfn",
+              "content": [
+                "single-byte encoding"
+              ]
+            },
+            ", it is defined separately as it can be implemented algorithmically."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "x-user-defined-decoder",
+          "title": [
+            "x-user-defined decoder"
+          ],
+          "number": "14.5.1",
+          "algorithm": "x-user-defined decoder",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-type": "dfn",
+            "data-export": "",
+            "data-lt": "x-user-defined decoder"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#x-user-defined",
+                  "linkType": "dfn",
+                  "content": [
+                    "x-user-defined"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#decoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "decoder"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#handler",
+                  "linkType": "dfn",
+                  "content": [
+                    "handler"
+                  ]
+                },
+                ", given ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "unused"
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "byte"
+                  ]
+                },
+                ", runs these steps:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "byte"
+                          ]
+                        },
+                        " is ",
+                        {
+                          "kind": "xref",
+                          "href": "#end-of-stream",
+                          "linkType": "dfn",
+                          "content": [
+                            "end-of-queue"
+                          ]
+                        },
+                        ", then return ",
+                        {
+                          "kind": "xref",
+                          "href": "#finished",
+                          "linkType": "dfn",
+                          "content": [
+                            "finished"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "byte"
+                          ]
+                        },
+                        " is an ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#ascii-byte",
+                          "linkType": "dfn",
+                          "content": [
+                            "ASCII byte"
+                          ]
+                        },
+                        ", then return a code point whose value is ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "byte"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return a code point whose value is 0xF780 + ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "byte"
+                          ]
+                        },
+                        " − 0x80."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "x-user-defined-encoder",
+          "title": [
+            "x-user-defined encoder"
+          ],
+          "number": "14.5.2",
+          "algorithm": "x-user-defined encoder",
+          "class": "dfn-paneled",
+          "attrs": {
+            "data-dfn-type": "dfn",
+            "data-export": "",
+            "data-lt": "x-user-defined encoder"
+          },
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "xref",
+                  "href": "#x-user-defined",
+                  "linkType": "dfn",
+                  "content": [
+                    "x-user-defined"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#encoder",
+                  "linkType": "dfn",
+                  "content": [
+                    "encoder"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#handler",
+                  "linkType": "dfn",
+                  "content": [
+                    "handler"
+                  ]
+                },
+                ", given ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "unused"
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "codePoint"
+                  ]
+                },
+                ", runs these steps:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codePoint"
+                          ]
+                        },
+                        " is ",
+                        {
+                          "kind": "xref",
+                          "href": "#end-of-stream",
+                          "linkType": "dfn",
+                          "content": [
+                            "end-of-queue"
+                          ]
+                        },
+                        ", then return ",
+                        {
+                          "kind": "xref",
+                          "href": "#finished",
+                          "linkType": "dfn",
+                          "content": [
+                            "finished"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codePoint"
+                          ]
+                        },
+                        " is an ",
+                        {
+                          "kind": "xref",
+                          "href": "https://infra.spec.whatwg.org/#ascii-code-point",
+                          "linkType": "dfn",
+                          "content": [
+                            "ASCII code point"
+                          ]
+                        },
+                        ", then return a byte whose value is ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codePoint"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codePoint"
+                          ]
+                        },
+                        " is in the range U+F780 to U+F7FF, inclusive, then return a byte whose value is ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codePoint"
+                          ]
+                        },
+                        " − 0xF780 + 0x80."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return ",
+                        {
+                          "kind": "xref",
+                          "href": "#error",
+                          "linkType": "dfn",
+                          "content": [
+                            "error"
+                          ]
+                        },
+                        " with ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "codePoint"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    }
+  ]
+}

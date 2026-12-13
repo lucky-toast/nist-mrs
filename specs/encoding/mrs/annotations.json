@@ -1,0 +1,454 @@
+{
+  "annotations": [
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textdecoder①",
+        "data-mdn": "v1|API/TextDecoder/TextDecoder|9|19,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,11.0.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textdecoder-decode①",
+        "data-mdn": "v1|API/TextDecoder/decode|9|19,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,11.0.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textdecoder-encoding①",
+        "data-mdn": "v1|API/TextDecoder/encoding|9|19,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,8.3.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textdecoder-fatal①",
+        "data-mdn": "v1|API/TextDecoder/fatal|9|36,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,8.3.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textdecoder-ignorebom①",
+        "data-mdn": "v1|API/TextDecoder/ignoreBOM|9|63,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,8.3.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "interface-textdecoder",
+        "data-mdn": "v1|API/TextDecoder|9|19,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,11.0.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textdecoderstream①",
+        "data-mdn": "v1|API/TextDecoderStream/TextDecoderStream|9|105,14.1,71,@!,79,@?,-,@!,@!,@!,@!,@!,@!,16.6.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "dom-textdecoder-encoding",
+        "data-mdn": "v1|API/TextDecoderStream/encoding|9|105,14.1,71,@!,79,@?,-,@!,@!,@!,@!,@!,@!,16.6.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "dom-textdecoder-fatal",
+        "data-mdn": "v1|API/TextDecoderStream/fatal|9|105,14.1,71,@!,79,@?,-,@!,@!,@!,@!,@!,@!,16.6.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "textdecoder-ignore-bom-flag",
+        "data-mdn": "v1|API/TextDecoderStream/ignoreBOM|9|105,14.1,71,@!,79,@?,-,@!,@!,@!,@!,@!,@!,16.6.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "interface-textdecoderstream",
+        "data-mdn": "v1|API/TextDecoderStream|9|105,14.1,71,@!,79,@?,-,@!,@!,@!,@!,@!,@!,18.0.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textencoder①",
+        "data-mdn": "v1|API/TextEncoder/TextEncoder|9|18,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,11.0.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textencoder-encode①",
+        "data-mdn": "v1|API/TextEncoder/encode|9|18,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,8.3.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textencoder-encodeinto①",
+        "data-mdn": "v1|API/TextEncoder/encodeInto|9|66,14.1,74,@!,79,@?,-,@!,@!,@!,@!,@!,50,12.11.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "dom-textencoder-encoding",
+        "data-mdn": "v1|API/TextEncoder/encoding|9|18,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,8.3.0~API/TextEncoderStream/encoding|9|105,14.1,71,@!,79,@?,-,@!,@!,@!,@!,@!,@!,16.6.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "interface-textencoder",
+        "data-mdn": "v1|API/TextEncoder|9|18,10.1,38,@!,79,@?,-,@!,@!,@!,@!,@!,@!,11.0.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "ref-for-dom-textencoderstream①",
+        "data-mdn": "v1|API/TextEncoderStream/TextEncoderStream|9|105,14.1,71,@!,79,@?,-,@!,@!,@!,@!,@!,@!,16.6.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    },
+    {
+      "attrs": {
+        "class": "mdn-anno unpositioned",
+        "data-anno-for": "interface-textencoderstream",
+        "data-mdn": "v1|API/TextEncoderStream|9|105,14.1,71,@!,79,@?,-,@!,@!,@!,@!,@!,@!,18.0.0"
+      },
+      "summary": [
+        {
+          "kind": "b",
+          "attrs": {
+            "class": "all-engines-flag",
+            "title": "This feature is in all current engines."
+          },
+          "content": [
+            "✔"
+          ]
+        },
+        {
+          "kind": "span",
+          "content": [
+            "MDN"
+          ]
+        }
+      ]
+    }
+  ]
+}

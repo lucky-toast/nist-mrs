@@ -2,6 +2,7 @@
   "mrsVersion": "0.1.0",
   "spec": {
     "title": "Fullscreen API",
+    "titleClass": "no-ref p-name",
     "documentTitle": "Fullscreen API Standard",
     "status": "Living Standard",
     "updated": {

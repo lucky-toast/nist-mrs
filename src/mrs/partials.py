@@ -1,4 +1,5 @@
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -29,7 +30,8 @@ def read_json(path: Path):
 
 
 def section_filename(position: int, section: dict) -> str:
-    return f"{position:02d}-{section['id']}.json"
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", section["id"]).strip("-")
+    return f"{position:02d}-{slug}.json"
 
 
 def split(document: dict, directory: Path) -> list[Path]:

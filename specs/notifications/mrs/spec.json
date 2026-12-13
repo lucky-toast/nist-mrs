@@ -1,0 +1,225 @@
+{
+  "mrsVersion": "0.1.0",
+  "spec": {
+    "title": "Notifications API",
+    "titleClass": "no-ref p-name",
+    "documentTitle": "Notifications API Standard",
+    "status": "Living Standard",
+    "updated": {
+      "date": "2026-12-13",
+      "display": "13 December 2026"
+    },
+    "metadata": [
+      {
+        "label": [
+          "Participate:"
+        ],
+        "values": [
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://github.com/whatwg/notifications",
+                "content": [
+                  "GitHub whatwg/notifications"
+                ]
+              },
+              " (",
+              {
+                "kind": "link",
+                "href": "https://github.com/whatwg/notifications/issues/new/choose",
+                "content": [
+                  "new issue"
+                ]
+              },
+              ", ",
+              {
+                "kind": "link",
+                "href": "https://github.com/whatwg/notifications/issues",
+                "content": [
+                  "open issues"
+                ]
+              },
+              ")"
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://whatwg.org/chat",
+                "content": [
+                  "Chat on Matrix"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": [
+          "Commits:"
+        ],
+        "values": [
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://github.com/whatwg/notifications/commits",
+                "content": [
+                  "GitHub whatwg/notifications/commits"
+                ]
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "/commit-snapshots/b5ae3f28540948e333e6a57eafbf4b9b4556d905/",
+                "attrs": {
+                  "id": "commit-snapshot-link"
+                },
+                "content": [
+                  "Snapshot as of this commit"
+                ]
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://twitter.com/notifyapi",
+                "content": [
+                  "@notifyapi"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": [
+          "Tests:"
+        ],
+        "values": [
+          {
+            "content": [
+              {
+                "kind": "link",
+                "href": "https://github.com/web-platform-tests/wpt/tree/master/notifications",
+                "content": [
+                  "web-platform-tests notifications/"
+                ]
+              },
+              " (",
+              {
+                "kind": "link",
+                "href": "https://github.com/web-platform-tests/wpt/labels/notifications",
+                "content": [
+                  "ongoing work"
+                ]
+              },
+              ")"
+            ]
+          }
+        ]
+      },
+      {
+        "label": [
+          "Translations ",
+          {
+            "kind": "small",
+            "content": [
+              "(non-normative)"
+            ]
+          },
+          ":"
+        ],
+        "values": [
+          {
+            "content": [
+              {
+                "kind": "span",
+                "attrs": {
+                  "title": "Japanese"
+                },
+                "content": [
+                  {
+                    "kind": "link",
+                    "href": "https://triple-underscore.github.io/notifications-ja.html",
+                    "attrs": {
+                      "hreflang": "ja",
+                      "lang": "ja",
+                      "rel": "alternate"
+                    },
+                    "content": [
+                      "日本語"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "span",
+                "attrs": {
+                  "title": "Simplified Chinese"
+                },
+                "content": [
+                  {
+                    "kind": "link",
+                    "href": "https://htmlspecs.com/notifications/",
+                    "attrs": {
+                      "hreflang": "zh-hans",
+                      "lang": "zh-hans",
+                      "rel": "alternate"
+                    },
+                    "content": [
+                      "简体中文"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "kind": "span",
+                "attrs": {
+                  "title": "Korean"
+                },
+                "content": [
+                  {
+                    "kind": "link",
+                    "href": "https://ko.htmlspecs.com/notifications/",
+                    "attrs": {
+                      "hreflang": "ko",
+                      "lang": "ko",
+                      "rel": "alternate"
+                    },
+                    "content": [
+                      "한국어"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "abstract": [
+      {
+        "kind": "paragraph",
+        "content": [
+          "This standard defines an API to display notifications to the end user, typically outside the top-level browsing context’s viewport. It is designed to be compatible with existing notification systems, while remaining platform-independent."
+        ]
+      }
+    ]
+  }
+}

@@ -43,6 +43,7 @@ class Extractor:
         abstract = self.document.select_one('[data-fill-with="abstract"]')
         return {
             "title": self.document.select_one("h1#title").get_text(),
+            "titleClass": " ".join(self.document.select_one("h1#title").get("class", [])),
             "documentTitle": self.document.title.get_text(),
             "status": collapse_text(subtitle.contents[0]).removesuffix(" — Last Updated"),
             "updated": {"date": time["datetime"], "display": time.get_text()},
@@ -132,14 +133,37 @@ class Extractor:
         return section
 
     def _back_matter_titles(self) -> list[dict]:
-        return [
-            self._generated_section(section_id, section_id)
-            for section_id in GENERATED_BACK_MATTER
-            if self.document.find(id=section_id) is not None
-        ]
+        main = self.document.find("main")
+        chunks: list[list] = []
+        for node in main.next_siblings:
+            if isinstance(node, Tag) and (node.name in ("script", "details") or node.get("data-fill-with") == "abstract"):
+                continue
+            if isinstance(node, Tag) and node.name == "h2":
+                chunks.append([node])
+            elif chunks:
+                chunks[-1].append(node)
+        sections = []
+        for chunk in chunks:
+            heading = chunk[0]
+            generator = self._generator_for(heading)
+            if generator:
+                sections.append(self._generated_section(heading["id"], generator))
+            else:
+                for section in self._sections(chunk):
+                    section["placement"] = "afterMain"
+                    sections.append(section)
+        return sections
+
+    def _generator_for(self, heading: Tag) -> str | None:
+        following = {sibling.get("id") for sibling in heading.find_next_siblings("h3", limit=2)}
+        if "index-defined-here" in following or "index-defined-elsewhere" in following:
+            return "index"
+        if heading["id"] in GENERATED_BACK_MATTER:
+            return heading["id"]
+        return None
 
     def _generated_section(self, section_id: str, generator: str) -> dict:
-        heading = self.document.find(id=section_id)
+        heading = self.document.find(HEADING_TAGS, id=section_id)
         children = []
         sibling = heading.find_next_sibling()
         while sibling is not None and sibling.name != heading.name:
@@ -172,7 +196,7 @@ class Extractor:
             "div": self._container,
             "pre": self._preformatted,
             "table": self._table,
-            "hr": lambda _: {"kind": "rule"},
+            "hr": lambda node: self._common(node, {"kind": "rule"}),
         }.get(node.name)
         if handler is not None:
             return handler(node)
@@ -286,15 +310,17 @@ class Extractor:
             return str(node) if preserve else re.sub(r"\s+", " ", str(node))
         if node.name == "a":
             return self._anchor(node, preserve)
-        if node.name == "dfn":
+        if node.name == "dfn" and node.get("id") and node.get("data-dfn-type"):
             return self._dfn(node, preserve)
         if node.name == "img":
             return {"kind": "img", "attrs": flat_attrs(node)}
         if node.name == "br":
             return {"kind": "br"}
-        if node.name not in INLINE_TAGS:
+        if node.name not in INLINE_TAGS and node.name != "dfn":
             self.unmodeled.append(node.name)
             return self._element(node, "element", preserve) | {"tag": node.name}
+        if node.name == "dfn":
+            return self._element(node, "element", preserve) | {"tag": "dfn"}
         return self._element(node, node.name, preserve)
 
     def _element(self, node: Tag, kind: str, preserve: bool = False) -> dict:
@@ -317,6 +343,8 @@ class Extractor:
             reference = {"kind": "xref", "href": href, "linkType": node["data-link-type"]}
             if classes:
                 reference["class"] = " ".join(classes)
+            if node.get("id") and not node["id"].startswith("ref-for-"):
+                reference["id"] = node["id"]
             leftovers = {key: value for key, value in flat_attrs(node).items() if key not in ("class", "href", "data-link-type", "id")}
             if leftovers:
                 reference["attrs"] = leftovers
@@ -376,7 +404,7 @@ class Extractor:
                 {
                     "href": url,
                     "term": panel["dfnText"],
-                    "linkText": data["text"] if data.get("displayText") == panel["dfnText"] else panel["dfnText"],
+                    "linkText": link_text(panel["dfnText"], data),
                     "type": data.get("type", "dfn"),
                     "spec": data.get("spec", ""),
                     "biblioKey": index_groups.get(panel_id, ""),
@@ -434,6 +462,16 @@ class Extractor:
         if notes:
             entry["notes"] = [note.strip() for note in notes.rstrip(".").split(". ")]
         return entry
+
+
+FOR_QUALIFIER = re.compile(r" \(for .*\)$")
+
+
+def link_text(display: str, refs_entry: dict) -> str:
+    base = FOR_QUALIFIER.sub("", display)
+    if refs_entry.get("displayText") == base:
+        return refs_entry["text"]
+    return base.lower() if refs_entry.get("type", "dfn") == "dfn" else base
 
 
 def flat_attrs(node: Tag) -> dict:

@@ -1,0 +1,4180 @@
+{
+  "id": "algorithms",
+  "title": [
+    "Algorithms"
+  ],
+  "number": "3",
+  "content": [],
+  "sections": [
+    {
+      "id": "algorithm-conformance",
+      "title": [
+        "Conformance"
+      ],
+      "number": "3.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Algorithms, and requirements phrased in the imperative as part of algorithms (such as \"strip any leading spaces\" or \"return false\") are to be interpreted with the meaning of the keyword (e.g., \"must\") used in introducing the algorithm or step. If no such keyword is used, must is implied."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-algorithms",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "For example, were the spec to say:"
+              ]
+            },
+            {
+              "kind": "container",
+              "class": "exemplary-prose",
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "class": "allow-2119",
+                  "content": [
+                    "To ",
+                    {
+                      "kind": "element",
+                      "content": [
+                        "eat an orange"
+                      ],
+                      "tag": "dfn"
+                    },
+                    ", the user must:"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "class": "brief",
+                  "items": [
+                    {
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Peel the orange."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Separate each slice of the orange."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Eat the orange slices."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "it would be equivalent to the following:"
+              ]
+            },
+            {
+              "kind": "container",
+              "class": "exemplary-prose",
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "To ",
+                    {
+                      "kind": "element",
+                      "content": [
+                        "eat an orange"
+                      ],
+                      "tag": "dfn"
+                    },
+                    ":"
+                  ]
+                },
+                {
+                  "kind": "list",
+                  "ordered": true,
+                  "class": "brief",
+                  "items": [
+                    {
+                      "class": "allow-2119",
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "The user must peel the orange."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "class": "allow-2119",
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "The user must separate each slice of the orange."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "class": "allow-2119",
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "The user must eat the orange slices."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "class": "allow-2119",
+              "content": [
+                "Here the key word is \"must\"."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "class": "allow-2119",
+              "content": [
+                "Modifying the above example, if the algorithm was introduced only with \"To eat an orange:\", it would still have the same meaning, as \"must\" is implied."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Conformance requirements phrased as algorithms or specific steps may be implemented in any manner, so long as the end result is equivalent. (In particular, the algorithms are intended to be easy to follow, and not intended to be performant.)"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "Performance is tricky to get correct as it is influenced by user perception, computer architectures, and different types of input that can change over time in how common they are. For instance, a JavaScript engine likely has many different code paths for what is standardized as a single algorithm, in order to optimize for speed or memory consumption. Standardizing all those code paths would be an insurmountable task and not productive as they would not stand the test of time as well as the single algorithm would. Therefore performance is best left as a field to compete over."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "algorithm-limits",
+      "title": [
+        "Avoid limits on algorithm inputs"
+      ],
+      "number": "3.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A document using the Infra Standard generally should not enforce specific limits on algorithm inputs with regards to their size, resource usage, or equivalent. This allows for competition among user agents and avoids constraining the potential computing needs of the future."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "link",
+              "href": "https://infra.spec.whatwg.org/#tracking-vector",
+              "attrs": {
+                "class": "tracking-vector",
+                "style": "color: currentcolor"
+              },
+              "content": [
+                {
+                  "kind": "img",
+                  "attrs": {
+                    "alt": "(This is a tracking vector.)",
+                    "class": "darkmode-aware",
+                    "crossorigin": "",
+                    "height": "64",
+                    "src": "https://resources.whatwg.org/tracking-vector.svg",
+                    "title": "There is a tracking vector here.",
+                    "width": "46"
+                  }
+                }
+              ]
+            },
+            " Nevertheless, user agents may impose ",
+            {
+              "kind": "xref",
+              "href": "#implementation-defined",
+              "linkType": "dfn",
+              "content": [
+                "implementation-defined"
+              ]
+            },
+            " limits on otherwise unconstrained inputs. E.g., to prevent denial of service attacks, to guard against running out of memory, or to work around platform-specific limitations."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "Global resource limits can be used as side channels through a variant on a resource exhaustion attack, whereby the attacker can observe whether a victim application reaches the global limit. Limits could also be used to fingerprint the user agent, but only if they make the user agent more unique in some manner, e.g., if they are specific to the underlying hardware."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-algorithm-limits",
+          "content": [
+            "An API that allows creating an in-memory bitmap might be specified to allow any dimensions, or any dimensions up to some large limit like JavaScript’s ",
+            {
+              "kind": "code",
+              "content": [
+                "Number.MAX_SAFE_INTEGER"
+              ]
+            },
+            ". However, implementations can choose to impose some ",
+            {
+              "kind": "xref",
+              "href": "#implementation-defined",
+              "linkType": "dfn",
+              "content": [
+                "implementation-defined"
+              ]
+            },
+            " (and thus not specified) limit on the dimensions, instead of attempting to allocate huge amounts of memory."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-algorithm-limits-language",
+          "content": [
+            "A programming language might not have a maximum call stack size specified. However, implementations could choose to impose one for practical reasons."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "As code can end up depending on a particular limit, it can be useful to define a limit for interoperability. Sometimes, embracing that is not problematic for the future, and can make the code run in more user agents."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "It can also be useful to constrain an ",
+            {
+              "kind": "xref",
+              "href": "#implementation-defined",
+              "linkType": "dfn",
+              "content": [
+                "implementation-defined"
+              ]
+            },
+            " limit with a lower limit. I.e., ensuring all implementations can handle inputs of a given minimum size."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "algorithm-declaration",
+      "title": [
+        "Declaration"
+      ],
+      "number": "3.3",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Algorithm names are usually verb phrases, but sometimes are given names that emphasize their standalone existence, so that standards and readers can refer to the algorithm more idiomatically."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-algorithm-declaration-names",
+          "content": [
+            "Some algorithm names in the latter category include \"attribute change steps\", \"internal module script graph fetching procedure\", and \"overload resolution algorithm\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Declare algorithms by stating their name, parameters, and return type, in the following form:"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "exemplary-prose",
+          "content": [
+            "To ",
+            {
+              "kind": "element",
+              "content": [
+                "[algorithm name]"
+              ],
+              "tag": "dfn"
+            },
+            ", given ",
+            {
+              "kind": "var",
+              "content": [
+                "[parameter1]"
+              ]
+            },
+            " ([type1]), ",
+            {
+              "kind": "var",
+              "content": [
+                "[parameter2]"
+              ]
+            },
+            " ([type2]), …, perform the following steps. They return a [return type]."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "(For non-verb phrase algorithm names, use \"To perform the ",
+            {
+              "kind": "element",
+              "content": [
+                "[algorithm name]"
+              ],
+              "tag": "dfn"
+            },
+            "…\". See also ",
+            {
+              "kind": "sectionRef",
+              "target": "algorithm-params"
+            },
+            " for more complicated parameter-declaration forms.)"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-algorithm-declaration",
+          "content": [
+            "To ",
+            {
+              "kind": "element",
+              "content": [
+                "parse an awesome format"
+              ],
+              "tag": "dfn"
+            },
+            " given ",
+            {
+              "kind": "var",
+              "content": [
+                "bytes"
+              ]
+            },
+            " (a ",
+            {
+              "kind": "xref",
+              "href": "#byte-sequence",
+              "linkType": "dfn",
+              "content": [
+                "byte sequence"
+              ]
+            },
+            "), perform the following steps. They return a ",
+            {
+              "kind": "xref",
+              "href": "#string",
+              "linkType": "dfn",
+              "content": [
+                "string"
+              ]
+            },
+            " or null."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Algorithms which do not return a value use a shorter form. This same shorter form can be used even for algorithms that do return a value if the return type is relatively easy to infer from the algorithm steps:"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "exemplary-prose",
+          "content": [
+            "To ",
+            {
+              "kind": "element",
+              "content": [
+                "[algorithm name]"
+              ],
+              "tag": "dfn"
+            },
+            ", given ",
+            {
+              "kind": "var",
+              "content": [
+                "[parameter1]"
+              ]
+            },
+            " ([type1]), ",
+            {
+              "kind": "var",
+              "content": [
+                "[parameter2]"
+              ]
+            },
+            " ([type2]), …:"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-algorithm-declaration-no-return",
+          "content": [
+            "To ",
+            {
+              "kind": "element",
+              "content": [
+                "parse an awesome format"
+              ],
+              "tag": "dfn"
+            },
+            " given ",
+            {
+              "kind": "var",
+              "content": [
+                "bytes"
+              ]
+            },
+            " (a ",
+            {
+              "kind": "xref",
+              "href": "#byte-sequence",
+              "linkType": "dfn",
+              "content": [
+                "byte sequence"
+              ]
+            },
+            "):"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Very short algorithms can be declared and specified using a single sentence:"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-algorithm-declaration-short",
+          "content": [
+            "To ",
+            {
+              "kind": "element",
+              "content": [
+                "parse an awesome format"
+              ],
+              "tag": "dfn"
+            },
+            " given ",
+            {
+              "kind": "var",
+              "content": [
+                "bytes"
+              ]
+            },
+            " (a ",
+            {
+              "kind": "xref",
+              "href": "#byte-sequence",
+              "linkType": "dfn",
+              "content": [
+                "byte sequence"
+              ]
+            },
+            "), return the result of ",
+            {
+              "kind": "xref",
+              "href": "#ascii-uppercase",
+              "linkType": "dfn",
+              "content": [
+                "ASCII uppercasing"
+              ]
+            },
+            " the ",
+            {
+              "kind": "xref",
+              "href": "#isomorphic-decode",
+              "linkType": "dfn",
+              "content": [
+                "isomorphic decoding"
+              ]
+            },
+            " of ",
+            {
+              "kind": "var",
+              "content": [
+                "bytes"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Introduce parameters using \"given\", except for parameters that read naturally as part of the algorithm’s name. Those can follow the name directly or be introduced by a preposition, as ",
+            {
+              "kind": "var",
+              "content": [
+                "source"
+              ]
+            },
+            " is here:"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-algorithm-declaration-given",
+          "content": [
+            "To ",
+            {
+              "kind": "element",
+              "content": [
+                "queue a global task"
+              ],
+              "tag": "dfn"
+            },
+            " on ",
+            {
+              "kind": "var",
+              "content": [
+                "source"
+              ]
+            },
+            " (a task source), given ",
+            {
+              "kind": "var",
+              "content": [
+                "global"
+              ]
+            },
+            " (a global object) and ",
+            {
+              "kind": "var",
+              "content": [
+                "steps"
+              ]
+            },
+            " (a series of steps):"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Types should be included in algorithm declarations, but may be omitted if the parameter name is clear enough, or if they are otherwise clear from context. (For example, because the algorithm is a simple wrapper around another one.)"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-algorithm-declaration-no-types",
+          "content": [
+            "To ",
+            {
+              "kind": "element",
+              "content": [
+                "load a classic script"
+              ],
+              "tag": "dfn"
+            },
+            " given ",
+            {
+              "kind": "var",
+              "content": [
+                "url"
+              ]
+            },
+            ", return the result of performing the internal script-loading algorithm given ",
+            {
+              "kind": "var",
+              "content": [
+                "url"
+              ]
+            },
+            " and \"",
+            {
+              "kind": "code",
+              "content": [
+                "classic"
+              ]
+            },
+            "\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A parameter’s type is an implicit ",
+            {
+              "kind": "link",
+              "href": "#assertions",
+              "content": [
+                "assertion"
+              ]
+            },
+            " that the corresponding argument is of that type. If a parameter accepts values of different types, list them separated by \"or\":"
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-algorithm-declaration-union-type",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "To ",
+                {
+                  "kind": "element",
+                  "content": [
+                    "report a result"
+                  ],
+                  "tag": "dfn"
+                },
+                " given ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "result"
+                  ]
+                },
+                " (a ",
+                {
+                  "kind": "xref",
+                  "href": "#string",
+                  "linkType": "dfn",
+                  "content": [
+                    "string"
+                  ]
+                },
+                " or ",
+                {
+                  "kind": "xref",
+                  "href": "#failure",
+                  "linkType": "dfn",
+                  "content": [
+                    "failure"
+                  ]
+                },
+                "):"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "class": "brief",
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "result"
+                          ]
+                        },
+                        " is ",
+                        {
+                          "kind": "xref",
+                          "href": "#failure",
+                          "linkType": "dfn",
+                          "content": [
+                            "failure"
+                          ]
+                        },
+                        ", then return."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "…"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "algorithm-params",
+      "title": [
+        "Parameters"
+      ],
+      "number": "3.4",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Algorithm parameters are usually listed sequentially, in the fashion described in ",
+            {
+              "kind": "sectionRef",
+              "target": "algorithm-declaration"
+            },
+            ". However, there are some more complicated cases."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Algorithm parameters can be optional, in which case the algorithm declaration must list them as such, and list them after any non-optional parameters. They can either be given a default value, or the algorithm body can check whether or not the argument was given. Concretely, use the following forms:"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "exemplary-prose",
+          "content": [
+            "… an optional ",
+            {
+              "kind": "var",
+              "content": [
+                "[parameter]"
+              ]
+            },
+            " ([type]) …"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "exemplary-prose",
+          "content": [
+            "… ",
+            {
+              "kind": "var",
+              "content": [
+                "[parameter]"
+              ]
+            },
+            " ([type]) with default [default value] …"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "The latter form does not use \"optional\", as a parameter with a default value is always optional."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Optional ",
+            {
+              "kind": "xref",
+              "href": "#boolean",
+              "linkType": "dfn",
+              "content": [
+                "boolean"
+              ]
+            },
+            " parameters must have a default value specified, and that default must be false."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-algorithm-optional-positional-params",
+          "content": [
+            {
+              "kind": "paragraph",
+              "class": "allow-2119",
+              "content": [
+                "To ",
+                {
+                  "kind": "element",
+                  "attrs": {
+                    "id": "example-navigate-algo-positional"
+                  },
+                  "content": [
+                    "navigate"
+                  ],
+                  "tag": "dfn"
+                },
+                " to ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "resource"
+                  ]
+                },
+                " (a resource), given an optional ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "navigationType"
+                  ]
+                },
+                " (a string) and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "exceptionsEnabled"
+                  ]
+                },
+                " (a boolean) with default false:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "class": "brief",
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "…"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "navigationType"
+                          ]
+                        },
+                        " was given, then do something with ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "navigationType"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "…"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To call algorithms with such optional positional parameters, the optional argument values can be omitted, but only the trailing ones."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-algorithm-optional-positional-params-calling",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Call sites to the previous example’s algorithm would look like one of:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "class": "brief",
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-positional",
+                          "content": [
+                            "Navigate"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "resource"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-positional",
+                          "content": [
+                            "Navigate"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "resource"
+                          ]
+                        },
+                        " given \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "form submission"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-positional",
+                          "content": [
+                            "Navigate"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "resource"
+                          ]
+                        },
+                        " given \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "form submission"
+                          ]
+                        },
+                        "\" and true."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "But, there would be no way to supply a non-default value for the third (",
+                {
+                  "kind": "var",
+                  "content": [
+                    "exceptionsEnabled"
+                  ]
+                },
+                ") argument, while leaving the second (",
+                {
+                  "kind": "var",
+                  "content": [
+                    "navigationType"
+                  ]
+                },
+                ") argument as not-given. Additionally, the last of these calls is fairly unclear for readers, as the fact that \"true\" means \"exceptions enabled\" requires going back to the algorithm’s declaration and counting parameters. Read on for how to fix these issues!"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Optional named parameters, instead of positional ones, can be used to increase clarity and flexibility at the call site. Such parameters are marked up as both variables and definitions, and linked to from their call sites."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-algorithm-optional-named-params",
+          "content": [
+            {
+              "kind": "paragraph",
+              "class": "allow-2119",
+              "content": [
+                "To ",
+                {
+                  "kind": "element",
+                  "attrs": {
+                    "id": "example-navigate-algo-named"
+                  },
+                  "content": [
+                    "navigate"
+                  ],
+                  "tag": "dfn"
+                },
+                " to ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "resource"
+                  ]
+                },
+                " (a resource), given an optional ",
+                {
+                  "kind": "element",
+                  "attrs": {
+                    "id": "example-navigate-algo-navigationType"
+                  },
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "navigationType"
+                      ]
+                    }
+                  ],
+                  "tag": "dfn"
+                },
+                " (a string) and ",
+                {
+                  "kind": "element",
+                  "attrs": {
+                    "id": "example-navigate-algo-exceptionsEnabled"
+                  },
+                  "content": [
+                    {
+                      "kind": "var",
+                      "content": [
+                        "exceptionsEnabled"
+                      ]
+                    }
+                  ],
+                  "tag": "dfn"
+                },
+                " (a boolean) with default false:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "class": "brief",
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "…"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "navigationType"
+                          ]
+                        },
+                        " was given, then do something with ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "navigationType"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "…"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "Call sites would then look like one of:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": false,
+              "class": "brief",
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-named",
+                          "content": [
+                            "Navigate"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "resource"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-named",
+                          "content": [
+                            "Navigate"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "resource"
+                          ]
+                        },
+                        " with ",
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-navigationType",
+                          "content": [
+                            {
+                              "kind": "i",
+                              "content": [
+                                "navigationType"
+                              ]
+                            }
+                          ]
+                        },
+                        " set to \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "form-submission"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-named",
+                          "content": [
+                            "Navigate"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "resource"
+                          ]
+                        },
+                        " with ",
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-exceptionsEnabled",
+                          "content": [
+                            {
+                              "kind": "i",
+                              "content": [
+                                "exceptionsEnabled"
+                              ]
+                            }
+                          ]
+                        },
+                        " set to true."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-named",
+                          "content": [
+                            "Navigate"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "resource"
+                          ]
+                        },
+                        " with ",
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-navigationType",
+                          "content": [
+                            {
+                              "kind": "i",
+                              "content": [
+                                "navigationType"
+                              ]
+                            }
+                          ]
+                        },
+                        " set to \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "form-submission"
+                          ]
+                        },
+                        "\" and ",
+                        {
+                          "kind": "link",
+                          "href": "#example-navigate-algo-exceptionsEnabled",
+                          "content": [
+                            {
+                              "kind": "i",
+                              "content": [
+                                "exceptionsEnabled"
+                              ]
+                            }
+                          ]
+                        },
+                        " set to true."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "Note how within the algorithm steps, the argument value is not linked to the parameter declaration; it remains just a variable reference. Linking to the parameter declaration is done only at the call sites."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Non-optional named parameters may also be used, using the same convention of marking them up as both variables and definitions, and linking to them from call sites. This can improve clarity at the call sites."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "allow-2119 example",
+          "id": "example-algorithm-non-optional-named-params",
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#boolean",
+              "linkType": "dfn",
+              "content": [
+                "Boolean"
+              ]
+            },
+            " parameters are a case where naming the parameter can be significantly clearer than leaving it as positional, regardless of optionality. See ",
+            {
+              "kind": "link",
+              "href": "https://ariya.io/2011/08/hall-of-api-shame-boolean-trap",
+              "content": [
+                {
+                  "kind": "cite",
+                  "content": [
+                    "The Pitfalls of Boolean Trap"
+                  ]
+                }
+              ]
+            },
+            " for discussion of this in the context of programming languages."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Another complementary technique for improving clarity is to package up related values into a ",
+            {
+              "kind": "xref",
+              "href": "#struct",
+              "linkType": "dfn",
+              "content": [
+                "struct"
+              ]
+            },
+            ", and pass that struct as a parameter. This is especially applicable when the same set of related values is used as the input to multiple algorithms."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "variables",
+      "title": [
+        "Variables"
+      ],
+      "number": "3.5",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A variable is declared with \"let\" and changed with \"set\"."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-variable",
+          "content": [
+            "Let ",
+            {
+              "kind": "var",
+              "content": [
+                "list"
+              ]
+            },
+            " be a new ",
+            {
+              "kind": "xref",
+              "href": "#list",
+              "linkType": "dfn",
+              "content": [
+                "list"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-variable-null",
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " be null."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "#string",
+                          "linkType": "dfn",
+                          "content": [
+                            "string"
+                          ]
+                        },
+                        ", then set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Otherwise, set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        ", ",
+                        {
+                          "kind": "xref",
+                          "href": "https://encoding.spec.whatwg.org/#utf-8-decode",
+                          "linkType": "dfn",
+                          "content": [
+                            "UTF-8 decoded"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#assert",
+                          "linkType": "dfn",
+                          "content": [
+                            "Assert"
+                          ]
+                        },
+                        ": ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "#string",
+                          "linkType": "dfn",
+                          "content": [
+                            "string"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-variable-ternary",
+          "content": [
+            "Let ",
+            {
+              "kind": "var",
+              "content": [
+                "activationTarget"
+              ]
+            },
+            " be ",
+            {
+              "kind": "var",
+              "content": [
+                "target"
+              ]
+            },
+            " if ",
+            {
+              "kind": "var",
+              "content": [
+                "isActivationEvent"
+              ]
+            },
+            " is true and ",
+            {
+              "kind": "var",
+              "content": [
+                "target"
+              ]
+            },
+            " has activation behavior; otherwise null."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Variables must not be used before they are declared. Variables are ",
+            {
+              "kind": "link",
+              "href": "https://en.wikipedia.org/wiki/Scope_(computer_science)#Block_scope",
+              "content": [
+                "block scoped"
+              ]
+            },
+            ". Variables must not be declared more than once per algorithm."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A multiple assignment syntax can be used to assign multiple variables to the ",
+            {
+              "kind": "xref",
+              "href": "#tuple",
+              "linkType": "dfn",
+              "content": [
+                "tuple"
+              ]
+            },
+            "’s ",
+            {
+              "kind": "xref",
+              "href": "#struct-item",
+              "linkType": "dfn",
+              "content": [
+                "items"
+              ]
+            },
+            ", by surrounding the variable names with U+0028 LEFT PARENTHESIS and U+0029 RIGHT PARENTHESIS, and separating each variable name with U+002C (,). The number of variables assigned cannot differ from the number of ",
+            {
+              "kind": "xref",
+              "href": "#struct-item",
+              "linkType": "dfn",
+              "content": [
+                "items"
+              ]
+            },
+            " in the ",
+            {
+              "kind": "xref",
+              "href": "#tuple",
+              "linkType": "dfn",
+              "content": [
+                "tuple"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-tuple-multiple-assignment",
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "statusInstance"
+                          ]
+                        },
+                        " be the status (200, `",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "OK"
+                          ]
+                        },
+                        "`)."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let (",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "status"
+                          ]
+                        },
+                        ", ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "statusMessage"
+                          ]
+                        },
+                        ") be ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "statusInstance"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "Assigning ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "status"
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "statusMessage"
+                  ]
+                },
+                " could be written as two separate steps that use an index or ",
+                {
+                  "kind": "xref",
+                  "href": "#struct-name",
+                  "linkType": "dfn",
+                  "content": [
+                    "name"
+                  ]
+                },
+                " to access the ",
+                {
+                  "kind": "xref",
+                  "href": "#tuple",
+                  "linkType": "dfn",
+                  "content": [
+                    "tuple"
+                  ]
+                },
+                "’s ",
+                {
+                  "kind": "xref",
+                  "href": "#struct-item",
+                  "linkType": "dfn",
+                  "content": [
+                    "items"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "algorithm-control-flow",
+      "title": [
+        "Control flow"
+      ],
+      "number": "3.6",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The control flow of algorithms is such that a requirement to \"return\" or \"throw\" terminates the algorithm the statement was in. \"Return\" will hand the given value, if any, to its caller. \"Throw\" will make the caller automatically rethrow the given value, if any, and thereby terminate the caller’s algorithm. Using prose the caller has the ability to \"catch\" the exception and perform another action."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "algorithm-conditional-abort",
+      "title": [
+        "Conditional abort"
+      ],
+      "number": "3.7",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Sometimes it is useful to stop performing a series of steps once a condition becomes true."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "To do this, state that a given series of steps will ",
+            {
+              "kind": "dfn",
+              "id": "abort-when",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "abort when"
+              ]
+            },
+            " a specific ",
+            {
+              "kind": "var",
+              "content": [
+                "condition"
+              ]
+            },
+            " is reached. This indicates that the specified steps must be evaluated, not as-written, but by additionally inserting a step before each of them that evaluates ",
+            {
+              "kind": "var",
+              "content": [
+                "condition"
+              ]
+            },
+            ", and if ",
+            {
+              "kind": "var",
+              "content": [
+                "condition"
+              ]
+            },
+            " evaluates to true, skips the remaining steps."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "In such algorithms, the subsequent step can be annotated to run ",
+            {
+              "kind": "dfn",
+              "id": "if-aborted",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "if aborted"
+              ]
+            },
+            ", in which case it must run if any of the preceding steps were skipped due to the ",
+            {
+              "kind": "var",
+              "content": [
+                "condition"
+              ]
+            },
+            " of the preceding ",
+            {
+              "kind": "xref",
+              "href": "#abort-when",
+              "linkType": "dfn",
+              "content": [
+                "abort when"
+              ]
+            },
+            " step evaluated to true."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-conditional-abort",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "The following algorithm"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "result"
+                          ]
+                        },
+                        " be an empty ",
+                        {
+                          "kind": "xref",
+                          "href": "#list",
+                          "linkType": "dfn",
+                          "content": [
+                            "list"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Run these steps, but ",
+                        {
+                          "kind": "xref",
+                          "href": "#abort-when",
+                          "linkType": "dfn",
+                          "content": [
+                            "abort when"
+                          ]
+                        },
+                        " the user clicks the \"Cancel\" button:"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Compute the first million digits of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "π"
+                                  ]
+                                },
+                                ", and ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#list-append",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "append"
+                                  ]
+                                },
+                                " the result to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "result"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Compute the first million digits of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "e"
+                                  ]
+                                },
+                                ", and ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#list-append",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "append"
+                                  ]
+                                },
+                                " the result to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "result"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Compute the first million digits of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "φ"
+                                  ]
+                                },
+                                ", and ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#list-append",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "append"
+                                  ]
+                                },
+                                " the result to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "result"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#if-aborted",
+                          "linkType": "dfn",
+                          "content": [
+                            "If aborted"
+                          ]
+                        },
+                        ", ",
+                        {
+                          "kind": "xref",
+                          "href": "#list-append",
+                          "linkType": "dfn",
+                          "content": [
+                            "append"
+                          ]
+                        },
+                        " \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "Didn’t finish!"
+                          ]
+                        },
+                        "\" to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "result"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "is equivalent to the more verbose formulation"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "result"
+                          ]
+                        },
+                        " be an empty ",
+                        {
+                          "kind": "xref",
+                          "href": "#list",
+                          "linkType": "dfn",
+                          "content": [
+                            "list"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If the user has not clicked the \"Cancel\" button:"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "Compute the first million digits of ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "π"
+                                  ]
+                                },
+                                ", and ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#list-append",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "append"
+                                  ]
+                                },
+                                " the result to ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "result"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "If the user has not clicked the \"Cancel\" button:"
+                              ]
+                            },
+                            {
+                              "kind": "list",
+                              "ordered": true,
+                              "items": [
+                                {
+                                  "content": [
+                                    {
+                                      "kind": "paragraph",
+                                      "content": [
+                                        "Compute the first million digits of ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "e"
+                                          ]
+                                        },
+                                        ", and ",
+                                        {
+                                          "kind": "xref",
+                                          "href": "#list-append",
+                                          "linkType": "dfn",
+                                          "content": [
+                                            "append"
+                                          ]
+                                        },
+                                        " the result to ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "result"
+                                          ]
+                                        },
+                                        "."
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "content": [
+                                    {
+                                      "kind": "paragraph",
+                                      "content": [
+                                        "If the user has not clicked the \"Cancel\" button, then compute the first million digits of ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "φ"
+                                          ]
+                                        },
+                                        ", and ",
+                                        {
+                                          "kind": "xref",
+                                          "href": "#list-append",
+                                          "linkType": "dfn",
+                                          "content": [
+                                            "append"
+                                          ]
+                                        },
+                                        " the result to ",
+                                        {
+                                          "kind": "var",
+                                          "content": [
+                                            "result"
+                                          ]
+                                        },
+                                        "."
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If the user clicked the \"Cancel\" button, then ",
+                        {
+                          "kind": "xref",
+                          "href": "#list-append",
+                          "linkType": "dfn",
+                          "content": [
+                            "append"
+                          ]
+                        },
+                        " \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "Didn’t finish!"
+                          ]
+                        },
+                        "\" to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "result"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "Whenever this construct is used, implementations are allowed to evaluate ",
+            {
+              "kind": "var",
+              "content": [
+                "condition"
+              ]
+            },
+            " during the specified steps rather than before and after each step, as long as the end result is indistinguishable. For instance, as long as ",
+            {
+              "kind": "var",
+              "content": [
+                "result"
+              ]
+            },
+            " in the above example is not mutated during a compute operation, the user agent could stop the computation."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "algorithm-conditional-statements",
+      "title": [
+        "Conditional statements"
+      ],
+      "number": "3.8",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Algorithms with conditional statements should use the keywords \"if\", \"then\", and \"otherwise\"."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-conditional-statement",
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " be null."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "#string",
+                          "linkType": "dfn",
+                          "content": [
+                            "string"
+                          ]
+                        },
+                        ", then set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Once the keyword \"otherwise\" is used, the keyword \"then\" is omitted."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-conditional-statement-no-then-1",
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " be null."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "#string",
+                          "linkType": "dfn",
+                          "content": [
+                            "string"
+                          ]
+                        },
+                        ", then set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Otherwise, set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " to failure."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-conditional-statement-no-then-2",
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " be null."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "#string",
+                          "linkType": "dfn",
+                          "content": [
+                            "string"
+                          ]
+                        },
+                        ", then set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Otherwise, if ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        " is a ",
+                        {
+                          "kind": "xref",
+                          "href": "#list",
+                          "linkType": "dfn",
+                          "content": [
+                            "list"
+                          ]
+                        },
+                        " of ",
+                        {
+                          "kind": "xref",
+                          "href": "#string",
+                          "linkType": "dfn",
+                          "content": [
+                            "strings"
+                          ]
+                        },
+                        ", set ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "input"
+                          ]
+                        },
+                        "[0]."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Otherwise, throw a ",
+                        {
+                          "kind": "code",
+                          "attrs": {
+                            "class": "idl"
+                          },
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "https://webidl.spec.whatwg.org/#exceptiondef-typeerror",
+                              "linkType": "idl",
+                              "content": [
+                                "TypeError"
+                              ]
+                            }
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Return ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "value"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "algorithm-iteration",
+      "title": [
+        "Iteration"
+      ],
+      "number": "3.9",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "There’s a variety of ways to repeat a set of steps until a condition is reached."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "The Infra Standard is not (yet) exhaustive on this; please file an issue if you need something."
+          ]
+        },
+        {
+          "kind": "definitionList",
+          "items": [
+            {
+              "role": "term",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "For each"
+                  ]
+                }
+              ]
+            },
+            {
+              "role": "description",
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "As defined for ",
+                    {
+                      "kind": "xref",
+                      "href": "#list-iterate",
+                      "linkType": "dfn",
+                      "content": [
+                        "lists"
+                      ]
+                    },
+                    " (and derivatives) and ",
+                    {
+                      "kind": "xref",
+                      "href": "#map-iterate",
+                      "linkType": "dfn",
+                      "content": [
+                        "maps"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            },
+            {
+              "role": "term",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "dfn",
+                      "id": "iteration-while",
+                      "dfnType": "dfn",
+                      "export": true,
+                      "attrs": {
+                        "data-dfn-for": "iteration",
+                        "data-lt": "while"
+                      },
+                      "content": [
+                        "While"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "role": "description",
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "An instruction to repeat a set of steps as long as a condition is met."
+                  ]
+                },
+                {
+                  "kind": "container",
+                  "class": "example",
+                  "id": "example-while",
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "While ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "condition"
+                          ]
+                        },
+                        " is \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "met"
+                          ]
+                        },
+                        "\":"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "…"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "An iteration’s flow can be controlled via requirements to ",
+            {
+              "kind": "dfn",
+              "id": "iteration-continue",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "iteration"
+              },
+              "content": [
+                "continue"
+              ]
+            },
+            " or ",
+            {
+              "kind": "dfn",
+              "id": "iteration-break",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-dfn-for": "iteration"
+              },
+              "content": [
+                "break"
+              ]
+            },
+            ". ",
+            {
+              "kind": "xref",
+              "href": "#iteration-continue",
+              "linkType": "dfn",
+              "content": [
+                "Continue"
+              ]
+            },
+            " will skip over any remaining steps in an iteration, proceeding to the next item. If no further items remain, the iteration will stop. ",
+            {
+              "kind": "xref",
+              "href": "#iteration-break",
+              "linkType": "dfn",
+              "content": [
+                "Break"
+              ]
+            },
+            " will skip over any remaining steps in an iteration, and skip over any remaining items as well, stopping the iteration."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-break-continue",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Let ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "example"
+                  ]
+                },
+                " be the ",
+                {
+                  "kind": "xref",
+                  "href": "#list",
+                  "linkType": "dfn",
+                  "content": [
+                    "list"
+                  ]
+                },
+                " « 1, 2, 3, 4 ». The following prose would perform ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "operation"
+                  ]
+                },
+                " upon 1, then 2, then 3, then 4:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#list-iterate",
+                          "linkType": "dfn",
+                          "content": [
+                            "For each"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "item"
+                          ]
+                        },
+                        " of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "example"
+                          ]
+                        },
+                        ":"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Perform ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "operation"
+                                  ]
+                                },
+                                " on ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "item"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "The following prose would perform ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "operation"
+                  ]
+                },
+                " upon 1, then 2, then 4. 3 would be skipped."
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#list-iterate",
+                          "linkType": "dfn",
+                          "content": [
+                            "For each"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "item"
+                          ]
+                        },
+                        " of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "example"
+                          ]
+                        },
+                        ":"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "If ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "item"
+                                  ]
+                                },
+                                " is 3, then ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#iteration-continue",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "continue"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Perform ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "operation"
+                                  ]
+                                },
+                                " on ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "item"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "The following prose would perform ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "operation"
+                  ]
+                },
+                " upon 1, then 2. 3 and 4 would be skipped."
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#list-iterate",
+                          "linkType": "dfn",
+                          "content": [
+                            "For each"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "item"
+                          ]
+                        },
+                        " of ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "example"
+                          ]
+                        },
+                        ":"
+                      ]
+                    },
+                    {
+                      "kind": "list",
+                      "ordered": true,
+                      "items": [
+                        {
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "If ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "item"
+                                  ]
+                                },
+                                " is 3, then ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#iteration-break",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "break"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Perform ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "operation"
+                                  ]
+                                },
+                                " on ",
+                                {
+                                  "kind": "var",
+                                  "content": [
+                                    "item"
+                                  ]
+                                },
+                                "."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "assertions",
+      "title": [
+        "Assertions"
+      ],
+      "number": "3.10",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To improve readability, it can sometimes help to add assertions to algorithms, stating invariants. To do this, write \"",
+            {
+              "kind": "dfn",
+              "id": "assert",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "Assert"
+              ]
+            },
+            ":\", followed by a statement that must be true. If the statement ends up being false that indicates an issue with the document using the Infra Standard that should be reported and addressed."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "Since the statement can only ever be true, it has no implications for implementations."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-assert",
+          "content": [
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "x"
+                          ]
+                        },
+                        " be \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "Aperture Science"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#assert",
+                          "linkType": "dfn",
+                          "content": [
+                            "Assert"
+                          ]
+                        },
+                        ": ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "x"
+                          ]
+                        },
+                        " is \"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "Aperture Science"
+                          ]
+                        },
+                        "\"."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "identity-and-equality",
+      "title": [
+        "Identity and equality"
+      ],
+      "number": "3.11",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A value ",
+            {
+              "kind": "var",
+              "content": [
+                "a"
+              ]
+            },
+            " ",
+            {
+              "kind": "dfn",
+              "id": "is",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-lt": "is|identical to"
+              },
+              "content": [
+                "is"
+              ]
+            },
+            " (or is ",
+            {
+              "kind": "xref",
+              "href": "#is",
+              "linkType": "dfn",
+              "content": [
+                "identical to"
+              ]
+            },
+            ") a value ",
+            {
+              "kind": "var",
+              "content": [
+                "b"
+              ]
+            },
+            " if they are the same value. For values of primitive data types this means that they have the same contents, e.g., two ",
+            {
+              "kind": "xref",
+              "href": "#string",
+              "linkType": "dfn",
+              "content": [
+                "strings"
+              ]
+            },
+            " are identical when they consist of the same sequence of ",
+            {
+              "kind": "xref",
+              "href": "#code-unit",
+              "linkType": "dfn",
+              "content": [
+                "code units"
+              ]
+            },
+            ". For values of other data types, such as ",
+            {
+              "kind": "xref",
+              "href": "#list",
+              "linkType": "dfn",
+              "content": [
+                "lists"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "maps"
+              ]
+            },
+            ", and ",
+            {
+              "kind": "xref",
+              "href": "#struct",
+              "linkType": "dfn",
+              "content": [
+                "structs"
+              ]
+            },
+            ", this means that they are the same instance; two such values that were created separately are never identical to each other, even if their contents are the same."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A data type has an ",
+            {
+              "kind": "dfn",
+              "id": "equality",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "equality"
+              ]
+            },
+            ", which is an algorithm that takes two values of that data type and returns a ",
+            {
+              "kind": "xref",
+              "href": "#boolean",
+              "linkType": "dfn",
+              "content": [
+                "boolean"
+              ]
+            },
+            ". Unless defined otherwise, a data type’s ",
+            {
+              "kind": "xref",
+              "href": "#equality",
+              "linkType": "dfn",
+              "content": [
+                "equality"
+              ]
+            },
+            " returns true if the two values are ",
+            {
+              "kind": "xref",
+              "href": "#is",
+              "linkType": "dfn",
+              "content": [
+                "identical to"
+              ]
+            },
+            " each other; otherwise false. This standard defines a different ",
+            {
+              "kind": "xref",
+              "href": "#equality",
+              "linkType": "dfn",
+              "content": [
+                "equality"
+              ]
+            },
+            " for ",
+            {
+              "kind": "xref",
+              "href": "#list",
+              "linkType": "dfn",
+              "content": [
+                "lists"
+              ]
+            },
+            ", ",
+            {
+              "kind": "xref",
+              "href": "#ordered-map",
+              "linkType": "dfn",
+              "content": [
+                "maps"
+              ]
+            },
+            ", and ",
+            {
+              "kind": "xref",
+              "href": "#tuple",
+              "linkType": "dfn",
+              "content": [
+                "tuples"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A value ",
+            {
+              "kind": "var",
+              "content": [
+                "a"
+              ]
+            },
+            " ",
+            {
+              "kind": "dfn",
+              "id": "equal",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-lt": "equal|equals"
+              },
+              "content": [
+                "equals"
+              ]
+            },
+            " (or is ",
+            {
+              "kind": "xref",
+              "href": "#equal",
+              "linkType": "dfn",
+              "content": [
+                "equal"
+              ]
+            },
+            " to) a value ",
+            {
+              "kind": "var",
+              "content": [
+                "b"
+              ]
+            },
+            " if ",
+            {
+              "kind": "var",
+              "content": [
+                "a"
+              ]
+            },
+            " ",
+            {
+              "kind": "xref",
+              "href": "#is",
+              "linkType": "dfn",
+              "content": [
+                "is"
+              ]
+            },
+            " ",
+            {
+              "kind": "var",
+              "content": [
+                "b"
+              ]
+            },
+            ", or if ",
+            {
+              "kind": "var",
+              "content": [
+                "a"
+              ]
+            },
+            " and ",
+            {
+              "kind": "var",
+              "content": [
+                "b"
+              ]
+            },
+            " are of the same data type and that data type’s ",
+            {
+              "kind": "xref",
+              "href": "#equality",
+              "linkType": "dfn",
+              "content": [
+                "equality"
+              ]
+            },
+            " returns true given ",
+            {
+              "kind": "var",
+              "content": [
+                "a"
+              ]
+            },
+            " and ",
+            {
+              "kind": "var",
+              "content": [
+                "b"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "container",
+          "class": "example",
+          "id": "example-equality",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "A ",
+                {
+                  "kind": "element",
+                  "content": [
+                    "key value"
+                  ],
+                  "tag": "dfn"
+                },
+                " is an example ",
+                {
+                  "kind": "xref",
+                  "href": "#tuple",
+                  "linkType": "dfn",
+                  "content": [
+                    "tuple"
+                  ]
+                },
+                " consisting of a ",
+                {
+                  "kind": "element",
+                  "content": [
+                    "key"
+                  ],
+                  "tag": "dfn"
+                },
+                " (a ",
+                {
+                  "kind": "xref",
+                  "href": "#string",
+                  "linkType": "dfn",
+                  "content": [
+                    "string"
+                  ]
+                },
+                ") and a ",
+                {
+                  "kind": "element",
+                  "content": [
+                    "value"
+                  ],
+                  "tag": "dfn"
+                },
+                " (a ",
+                {
+                  "kind": "xref",
+                  "href": "#list",
+                  "linkType": "dfn",
+                  "content": [
+                    "list"
+                  ]
+                },
+                " of numbers)."
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "original"
+                          ]
+                        },
+                        " be the key value (\"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "x"
+                          ]
+                        },
+                        "\", « 1, 2, 3, 4 »)."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "alsoOriginal"
+                          ]
+                        },
+                        " be ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "original"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "copy"
+                          ]
+                        },
+                        " be the key value (\"",
+                        {
+                          "kind": "code",
+                          "content": [
+                            "x"
+                          ]
+                        },
+                        "\", « 1, 2, 3, 4 »)."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#assert",
+                          "linkType": "dfn",
+                          "content": [
+                            "Assert"
+                          ]
+                        },
+                        ": ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "original"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "xref",
+                          "href": "#is",
+                          "linkType": "dfn",
+                          "content": [
+                            "is"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "alsoOriginal"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#assert",
+                          "linkType": "dfn",
+                          "content": [
+                            "Assert"
+                          ]
+                        },
+                        ": ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "original"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "xref",
+                          "href": "#is",
+                          "linkType": "dfn",
+                          "content": [
+                            "is"
+                          ]
+                        },
+                        " not ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "copy"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#assert",
+                          "linkType": "dfn",
+                          "content": [
+                            "Assert"
+                          ]
+                        },
+                        ": ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "original"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "xref",
+                          "href": "#equal",
+                          "linkType": "dfn",
+                          "content": [
+                            "equals"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "copy"
+                          ]
+                        },
+                        ", as their keys are ",
+                        {
+                          "kind": "xref",
+                          "href": "#is",
+                          "linkType": "dfn",
+                          "content": [
+                            "identical to"
+                          ]
+                        },
+                        " each other and their values are ",
+                        {
+                          "kind": "xref",
+                          "href": "#equal",
+                          "linkType": "dfn",
+                          "content": [
+                            "equal"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "As the ",
+                {
+                  "kind": "xref",
+                  "href": "#equality",
+                  "linkType": "dfn",
+                  "content": [
+                    "equality"
+                  ]
+                },
+                " of ",
+                {
+                  "kind": "xref",
+                  "href": "#list",
+                  "linkType": "dfn",
+                  "content": [
+                    "lists"
+                  ]
+                },
+                ", ",
+                {
+                  "kind": "xref",
+                  "href": "#ordered-map",
+                  "linkType": "dfn",
+                  "content": [
+                    "maps"
+                  ]
+                },
+                ", and ",
+                {
+                  "kind": "xref",
+                  "href": "#tuple",
+                  "linkType": "dfn",
+                  "content": [
+                    "tuples"
+                  ]
+                },
+                " compares their contents using ",
+                {
+                  "kind": "xref",
+                  "href": "#equal",
+                  "linkType": "dfn",
+                  "content": [
+                    "equals"
+                  ]
+                },
+                ", comparing values that contain themselves, directly or indirectly, is to be avoided, as it can result in an infinite loop:"
+              ]
+            },
+            {
+              "kind": "list",
+              "ordered": true,
+              "items": [
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "a"
+                          ]
+                        },
+                        " be « »."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#list-append",
+                          "linkType": "dfn",
+                          "content": [
+                            "Append"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "a"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "a"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "Let ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "b"
+                          ]
+                        },
+                        " be « »."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#list-append",
+                          "linkType": "dfn",
+                          "content": [
+                            "Append"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "b"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "b"
+                          ]
+                        },
+                        "."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "content": [
+                    {
+                      "kind": "paragraph",
+                      "content": [
+                        "If ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "a"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "xref",
+                          "href": "#equal",
+                          "linkType": "dfn",
+                          "content": [
+                            "equals"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "var",
+                          "content": [
+                            "b"
+                          ]
+                        },
+                        ", then …"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "The last step never finishes: ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "a"
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "b"
+                  ]
+                },
+                " are not ",
+                {
+                  "kind": "xref",
+                  "href": "#is",
+                  "linkType": "dfn",
+                  "content": [
+                    "identical to"
+                  ]
+                },
+                " each other and have the same ",
+                {
+                  "kind": "xref",
+                  "href": "#list-size",
+                  "linkType": "dfn",
+                  "content": [
+                    "size"
+                  ]
+                },
+                ", so determining whether they are ",
+                {
+                  "kind": "xref",
+                  "href": "#equal",
+                  "linkType": "dfn",
+                  "content": [
+                    "equal"
+                  ]
+                },
+                " requires determining whether ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "a"
+                  ]
+                },
+                "[0] ",
+                {
+                  "kind": "xref",
+                  "href": "#equal",
+                  "linkType": "dfn",
+                  "content": [
+                    "equals"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "b"
+                  ]
+                },
+                "[0], which is the same question, as ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "a"
+                  ]
+                },
+                "[0] ",
+                {
+                  "kind": "xref",
+                  "href": "#is",
+                  "linkType": "dfn",
+                  "content": [
+                    "is"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "a"
+                  ]
+                },
+                " and ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "b"
+                  ]
+                },
+                "[0] ",
+                {
+                  "kind": "xref",
+                  "href": "#is",
+                  "linkType": "dfn",
+                  "content": [
+                    "is"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "var",
+                  "content": [
+                    "b"
+                  ]
+                },
+                "."
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

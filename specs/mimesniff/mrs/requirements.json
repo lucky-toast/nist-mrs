@@ -1,0 +1,100 @@
+{
+  "requirements": [
+    {
+      "id": "req-conformance-requirements-1",
+      "section": "conformance-requirements",
+      "level": "MUST NOT",
+      "keywords": [
+        "must",
+        "must not",
+        "required",
+        "should",
+        "should not",
+        "may",
+        "optional"
+      ],
+      "statement": "The keywords \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in RFC 2119. For readability, these keywords will generally not appear in all uppercase letters."
+    },
+    {
+      "id": "req-mime-type-writing-1",
+      "section": "mime-type-writing",
+      "level": "MAY",
+      "keywords": [
+        "may"
+      ],
+      "statement": "A valid MIME type string is a string that matches the media-type token production. In particular, a valid MIME type string may include parameters."
+    },
+    {
+      "id": "req-handling-a-resource-1",
+      "section": "handling-a-resource",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "For each resource it handles, the user agent must keep track of the following associated metadata:"
+    },
+    {
+      "id": "req-interpreting-the-resource-metadata-1",
+      "section": "interpreting-the-resource-metadata",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "To determine the supplied MIME type of a resource, user agents must use the following supplied MIME type detection algorithm:"
+    },
+    {
+      "id": "req-reading-the-resource-header-1",
+      "section": "reading-the-resource-header",
+      "level": "MAY",
+      "keywords": [
+        "may"
+      ],
+      "statement": "However, certain factors (such as a slow connection) may prevent the user agent from reading 1445 bytes in a reasonable amount of time."
+    },
+    {
+      "id": "req-determining-the-computed-mime-type-of-a-resource-1",
+      "section": "determining-the-computed-mime-type-of-a-resource",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "To determine the computed MIME type of a resource, user agents must use the following MIME type sniffing algorithm:"
+    },
+    {
+      "id": "req-identifying-a-resource-with-an-unknown-mime-type-1",
+      "section": "identifying-a-resource-with-an-unknown-mime-type",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "If the setting of the sniff-scriptable flag is not specified when calling the rules for identifying an unknown MIME type, the sniff-scriptable flag must default to unset."
+    },
+    {
+      "id": "req-identifying-a-resource-with-an-unknown-mime-type-2",
+      "section": "identifying-a-resource-with-an-unknown-mime-type",
+      "level": "MAY",
+      "keywords": [
+        "may"
+      ],
+      "statement": "User agents may implicitly extend this table to support additional MIME types."
+    },
+    {
+      "id": "req-identifying-a-resource-with-an-unknown-mime-type-3",
+      "section": "identifying-a-resource-with-an-unknown-mime-type",
+      "level": "SHOULD NOT",
+      "keywords": [
+        "should not"
+      ],
+      "statement": "However, user agents should not implicitly extend this table to include additional byte patterns for any computed MIME type already present in this table, as doing so could introduce privilege escalation vulnerabilities."
+    },
+    {
+      "id": "req-identifying-a-resource-with-an-unknown-mime-type-4",
+      "section": "identifying-a-resource-with-an-unknown-mime-type",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "User agents must not introduce any privilege escalation vulnerabilities when extending this table."
+    }
+  ]
+}

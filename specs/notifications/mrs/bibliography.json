@@ -1,0 +1,114 @@
+{
+  "bibliography": [
+    {
+      "key": "BCP47",
+      "status": "normative",
+      "authors": "A. Phillips, Ed.; M. Davis, Ed.",
+      "title": "Tags for Identifying Languages",
+      "url": "https://www.rfc-editor.org/rfc/rfc5646",
+      "notes": [
+        "September 2009",
+        "Best Current Practice"
+      ]
+    },
+    {
+      "key": "BIDI",
+      "status": "normative",
+      "authors": "Manish Goregaokar मनीष गोरेगांवकर; Robin Leroy",
+      "title": "Unicode Bidirectional Algorithm",
+      "url": "https://www.unicode.org/reports/tr9/tr9-51.html",
+      "notes": [
+        "13 August 2025",
+        "Unicode Standard Annex #9"
+      ]
+    },
+    {
+      "key": "DOM",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "FETCH",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "HR-TIME",
+      "status": "normative",
+      "authors": "Yoav Weiss",
+      "title": "High Resolution Time",
+      "url": "https://w3c.github.io/hr-time/"
+    },
+    {
+      "key": "HTML",
+      "status": "normative",
+      "authors": "Anne van Kesteren; et al",
+      "title": "HTML Standard",
+      "url": "https://html.spec.whatwg.org/multipage/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "INFRA",
+      "status": "normative",
+      "authors": "Anne van Kesteren; Domenic Denicola",
+      "title": "Infra Standard",
+      "url": "https://infra.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "Permissions",
+      "status": "normative",
+      "authors": "Marcos Caceres; Mike Taylor",
+      "title": "Permissions",
+      "url": "https://w3c.github.io/permissions/"
+    },
+    {
+      "key": "SERVICE-WORKERS",
+      "status": "normative",
+      "authors": "Monica CHINTALA; Yoshisato Yanagisawa",
+      "title": "Service Workers Nightly",
+      "url": "https://w3c.github.io/ServiceWorker/"
+    },
+    {
+      "key": "URL",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "URL Standard",
+      "url": "https://url.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "WEBIDL",
+      "status": "normative",
+      "authors": "Edgar Chen; Timothy Gu",
+      "title": "Web IDL Standard",
+      "url": "https://webidl.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "PUSH-API",
+      "status": "informative",
+      "authors": "Marcos Caceres; Kagami Rosylight",
+      "title": "Push API",
+      "url": "https://w3c.github.io/push-api/"
+    }
+  ]
+}

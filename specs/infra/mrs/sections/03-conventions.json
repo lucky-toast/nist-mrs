@@ -1,0 +1,459 @@
+{
+  "id": "conventions",
+  "title": [
+    "Conventions"
+  ],
+  "number": "2",
+  "content": [],
+  "sections": [
+    {
+      "id": "conformance",
+      "title": [
+        "Conformance"
+      ],
+      "number": "2.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "All assertions, diagrams, examples, and notes are non-normative, as are all sections explicitly marked non-normative. Everything else is normative."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "The keywords \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and \"OPTIONAL\" are to be interpreted as described in RFC 2119. ",
+            {
+              "kind": "biblioRef",
+              "key": "RFC2119"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "These keywords have equivalent meaning when written in lowercase and cannot appear in non-normative content."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "note",
+          "content": [
+            "This is a ",
+            {
+              "kind": "xref",
+              "href": "#willful-violation",
+              "linkType": "dfn",
+              "content": [
+                "willful violation"
+              ]
+            },
+            " of RFC 8174, motivated by legibility and a desire to preserve long-standing practice in many non-IETF-published pre-RFC 8174 documents. ",
+            {
+              "kind": "biblioRef",
+              "key": "RFC8174"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "All of the above is applicable to both this standard and any document that uses this standard. Documents using this standard are encouraged to limit themselves to \"must\", \"must not\", \"should\", and \"may\", and to use these in their lowercase form as that is generally considered to be more readable."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "For non-normative content \"strongly encouraged\", \"strongly discouraged\", \"encouraged\", \"discouraged\", \"can\", \"cannot\", \"could\", \"could not\", \"might\", and \"might not\" can be used instead."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "other-specs",
+      "title": [
+        "Compliance with other specifications"
+      ],
+      "number": "2.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "In general, specifications interact with and rely on a wide variety of other specifications. In certain circumstances, unfortunately, conflicting needs require a specification to violate the requirements of other specifications. When this occurs, a document using the Infra Standard should denote such transgressions as a ",
+            {
+              "kind": "dfn",
+              "id": "willful-violation",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "willful violation"
+              ]
+            },
+            ", and note the reason for that violation."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-willful-violation",
+          "content": [
+            "The previous section, ",
+            {
+              "kind": "sectionRef",
+              "target": "conformance"
+            },
+            ", documents a ",
+            {
+              "kind": "xref",
+              "href": "#willful-violation",
+              "linkType": "dfn",
+              "content": [
+                "willful violation"
+              ]
+            },
+            " of RFC 8174 committed by ",
+            {
+              "kind": "cite",
+              "content": [
+                "Infra"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "terminology",
+      "title": [
+        "Terminology"
+      ],
+      "number": "2.3",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The word \"or\", in cases where both inclusive \"or\" and exclusive \"or\" are possible (e.g., \"if either width or height is zero\"), means an inclusive \"or\" (implying \"or both\"), unless it is called out as being exclusive (with \"but not both\")."
+          ]
+        },
+        {
+          "kind": "rule"
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A ",
+            {
+              "kind": "dfn",
+              "id": "user-agent",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "user agent"
+              ]
+            },
+            " is any software entity that acts on behalf of a user, for example by retrieving and rendering web content and facilitating end user interaction with it. In specifications using the Infra Standard, the user agent is generally an instance of the client software that implements the specification. The client software itself is known as an ",
+            {
+              "kind": "dfn",
+              "id": "implementation",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "implementation"
+              ]
+            },
+            ". A person can use many different ",
+            {
+              "kind": "xref",
+              "href": "#user-agent",
+              "linkType": "dfn",
+              "content": [
+                "user agents"
+              ]
+            },
+            " in their day-to-day life, including by configuring an ",
+            {
+              "kind": "xref",
+              "href": "#implementation",
+              "linkType": "dfn",
+              "content": [
+                "implementation"
+              ]
+            },
+            " to act as several ",
+            {
+              "kind": "xref",
+              "href": "#user-agent",
+              "linkType": "dfn",
+              "content": [
+                "user agents"
+              ]
+            },
+            " at once, for example by using multiple profiles or the implementation’s private browsing mode."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "If something is said to be ",
+            {
+              "kind": "dfn",
+              "id": "implementation-defined",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "implementation-defined"
+              ]
+            },
+            ", the particulars of what is said to be ",
+            {
+              "kind": "xref",
+              "href": "#implementation-defined",
+              "linkType": "dfn",
+              "content": [
+                "implementation-defined"
+              ]
+            },
+            " are up to the ",
+            {
+              "kind": "xref",
+              "href": "#implementation",
+              "linkType": "dfn",
+              "content": [
+                "implementation"
+              ]
+            },
+            ". In the absence of such language, the reverse holds: ",
+            {
+              "kind": "xref",
+              "href": "#implementation",
+              "linkType": "dfn",
+              "content": [
+                "implementations"
+              ]
+            },
+            " have to follow the rules laid out in documents using this standard."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "class": "example",
+          "id": "example-implementation-defined",
+          "content": [
+            "Insert U+000A (LF) code points into ",
+            {
+              "kind": "var",
+              "content": [
+                "input"
+              ]
+            },
+            " in an ",
+            {
+              "kind": "xref",
+              "href": "#implementation-defined",
+              "linkType": "dfn",
+              "content": [
+                "implementation-defined"
+              ]
+            },
+            " manner such that each resulting line has no more than ",
+            {
+              "kind": "var",
+              "content": [
+                "width"
+              ]
+            },
+            " code points. For the purposes of this requirement, lines are delimited by the start of ",
+            {
+              "kind": "var",
+              "content": [
+                "input"
+              ]
+            },
+            ", the end of ",
+            {
+              "kind": "var",
+              "content": [
+                "input"
+              ]
+            },
+            ", and U+000A (LF)."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "privacy",
+      "title": [
+        "Privacy concerns"
+      ],
+      "number": "2.4",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "Some features that are defined in documents using the Infra Standard might trade user convenience for a measure of user privacy."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "In general, due to the internet’s architecture, a user can be distinguished from another by the user’s IP address. IP addresses do not perfectly match to a user; as a user moves from device to device, or from network to network, their IP address will change; similarly, NAT routing, proxy servers, and shared computers enable packets that appear to all come from a single IP address to actually map to multiple users. Technologies such as onion routing can be used to further anonymize requests so that requests from a single user at one node on the internet appear to come from many disparate parts of the network. ",
+            {
+              "kind": "biblioRef",
+              "key": "RFC791"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "However, the IP address used for a user’s requests is not the only mechanism by which a user’s requests could be related to each other. Cookies, for example, are designed specifically to enable this, and are the basis of most of the web’s session features that enable you to log into a site with which you have an account. More generally, any kind of cache mechanism or shared state, including but not limited to HSTS, the HTTP cache, grouping of connections, storage APIs, can and ought to be expected to be abused. ",
+            {
+              "kind": "biblioRef",
+              "key": "COOKIES"
+            },
+            " ",
+            {
+              "kind": "biblioRef",
+              "key": "RFC6797"
+            },
+            " ",
+            {
+              "kind": "biblioRef",
+              "key": "STORAGE"
+            }
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "There are other mechanisms that are more subtle. Certain characteristics of a user’s system can be used to distinguish groups of users from each other. By collecting enough such information, an individual user’s browser’s \"digital fingerprint\" can be computed, which can be better than an IP address in ascertaining which requests are from the same user."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Grouping requests in this manner, especially across multiple sites, can be used for malevolent purposes, e.g., governments combining information such as the person’s home address (determined from the addresses they use when getting driving directions on one site) with their apparent political affiliations (determined by examining the forum sites that they participate in) to determine whether the person should be prevented from voting in an election."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Since the malevolent purposes can be remarkably evil, user agent implementors and specification authors are strongly encouraged to minimize leaking information that could be used to fingerprint or track a user."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Unfortunately, as the first paragraph in this section implies, sometimes there is great benefit to be derived from exposing APIs that can also be abused for fingerprinting and tracking purposes, so it’s not as easy as blocking all possible leaks. For instance, the ability to log into a site to post under a specific identity requires that the user’s requests be identifiable as all being from the same user, more or less by definition. More subtly, though, information such as how wide text is, which is necessary for many effects that involve drawing text onto a canvas (e.g., any effect that involves drawing a border around the text) also leaks information that can be used to group a user’s requests. (In this case, by potentially exposing, via a brute force search, which fonts a user has installed, information which can vary considerably from user to user.)"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            {
+              "kind": "link",
+              "href": "https://infra.spec.whatwg.org/#tracking-vector",
+              "attrs": {
+                "class": "tracking-vector",
+                "style": "color: currentcolor"
+              },
+              "content": [
+                {
+                  "kind": "img",
+                  "attrs": {
+                    "alt": "(This is a tracking vector.)",
+                    "class": "darkmode-aware",
+                    "crossorigin": "",
+                    "height": "64",
+                    "src": "https://resources.whatwg.org/tracking-vector.svg",
+                    "title": "There is a tracking vector here.",
+                    "width": "46"
+                  }
+                }
+              ]
+            },
+            " Features that are defined in documents using the Infra Standard that can be used as a ",
+            {
+              "kind": "dfn",
+              "id": "tracking-vector",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "tracking vector"
+              ]
+            },
+            " are marked as this paragraph is."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Other features in the platform can be used for the same purpose, including, but not limited to:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The exact list of which features a user agents supports."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The maximum allowed stack depth for recursion in script."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Features that describe the user’s environment."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The user’s time zone."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "HTTP request headers."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

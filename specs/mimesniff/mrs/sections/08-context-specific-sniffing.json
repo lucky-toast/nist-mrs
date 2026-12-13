@@ -1,0 +1,1284 @@
+{
+  "id": "context-specific-sniffing",
+  "title": [
+    "Context-specific sniffing"
+  ],
+  "number": "8",
+  "content": [
+    {
+      "kind": "paragraph",
+      "class": "XXX",
+      "id": "issue-475cca4f",
+      "content": [
+        "A ",
+        {
+          "kind": "dfn",
+          "id": "context",
+          "dfnType": "dfn",
+          "export": false,
+          "content": [
+            "context"
+          ]
+        },
+        " is …."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "In certain ",
+        {
+          "kind": "xref",
+          "href": "#context",
+          "linkType": "dfn",
+          "content": [
+            "contexts"
+          ]
+        },
+        ", it is only useful to identify ",
+        {
+          "kind": "xref",
+          "href": "#resource",
+          "linkType": "dfn",
+          "content": [
+            "resources"
+          ]
+        },
+        " that belong to a certain subset of ",
+        {
+          "kind": "xref",
+          "href": "#mime-type",
+          "linkType": "dfn",
+          "content": [
+            "MIME types"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "In such ",
+        {
+          "kind": "xref",
+          "href": "#context",
+          "linkType": "dfn",
+          "content": [
+            "contexts"
+          ]
+        },
+        ", it is appropriate to use a ",
+        {
+          "kind": "xref",
+          "href": "#context-specific-sniffing-algorithm",
+          "linkType": "dfn",
+          "content": [
+            "context-specific sniffing algorithm"
+          ]
+        },
+        " in place of the ",
+        {
+          "kind": "xref",
+          "href": "#mime-type-sniffing-algorithm",
+          "linkType": "dfn",
+          "content": [
+            "MIME type sniffing algorithm"
+          ]
+        },
+        " in order to determine the ",
+        {
+          "kind": "xref",
+          "href": "#computed-mime-type",
+          "linkType": "dfn",
+          "content": [
+            "computed MIME type"
+          ]
+        },
+        " of a ",
+        {
+          "kind": "xref",
+          "href": "#resource",
+          "linkType": "dfn",
+          "content": [
+            "resource"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "A ",
+        {
+          "kind": "dfn",
+          "id": "context-specific-sniffing-algorithm",
+          "dfnType": "dfn",
+          "export": false,
+          "content": [
+            "context-specific sniffing algorithm"
+          ]
+        },
+        " determines the ",
+        {
+          "kind": "xref",
+          "href": "#computed-mime-type",
+          "linkType": "dfn",
+          "content": [
+            "computed MIME type"
+          ]
+        },
+        " of a ",
+        {
+          "kind": "xref",
+          "href": "#resource",
+          "linkType": "dfn",
+          "content": [
+            "resource"
+          ]
+        },
+        " only if the ",
+        {
+          "kind": "xref",
+          "href": "#resource",
+          "linkType": "dfn",
+          "content": [
+            "resource"
+          ]
+        },
+        " is a ",
+        {
+          "kind": "xref",
+          "href": "#mime-type",
+          "linkType": "dfn",
+          "content": [
+            "MIME type"
+          ]
+        },
+        " relevant to a particular ",
+        {
+          "kind": "xref",
+          "href": "#context",
+          "linkType": "dfn",
+          "content": [
+            "context"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "sniffing-in-a-browsing-context",
+      "title": [
+        "Sniffing in a browsing context"
+      ],
+      "number": "8.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "class": "XXX",
+          "id": "issue-623b4dbe",
+          "content": [
+            "Use the ",
+            {
+              "kind": "xref",
+              "href": "#mime-type-sniffing-algorithm",
+              "linkType": "dfn",
+              "content": [
+                "MIME type sniffing algorithm"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "sniffing-in-an-image-context",
+      "title": [
+        "Sniffing in an image context"
+      ],
+      "number": "8.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To determine the ",
+            {
+              "kind": "xref",
+              "href": "#computed-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "computed MIME type"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " with an ",
+            {
+              "kind": "xref",
+              "href": "#image-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "image MIME type"
+              ]
+            },
+            ", execute the following ",
+            {
+              "kind": "dfn",
+              "id": "rules-for-sniffing-images-specifically",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-lt": "rules for sniffing images specifically"
+              },
+              "content": [
+                "rules for sniffing images specifically"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    " is an ",
+                    {
+                      "kind": "xref",
+                      "href": "#xml-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "XML MIME type"
+                      ]
+                    },
+                    ", the ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Abort these steps."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "image-type-matched"
+                      ]
+                    },
+                    " be the result of executing the ",
+                    {
+                      "kind": "xref",
+                      "href": "#image-type-pattern-matching-algorithm",
+                      "linkType": "dfn",
+                      "content": [
+                        "image type pattern matching algorithm"
+                      ]
+                    },
+                    " with the ",
+                    {
+                      "kind": "xref",
+                      "href": "#resource-header",
+                      "linkType": "dfn",
+                      "content": [
+                        "resource header"
+                      ]
+                    },
+                    " as the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#byte-sequence",
+                      "linkType": "dfn",
+                      "content": [
+                        "byte sequence"
+                      ]
+                    },
+                    " to be matched."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "image-type-matched"
+                      ]
+                    },
+                    " is not undefined, the ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "image-type-matched"
+                      ]
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Abort these steps."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "sniffing-in-an-audio-or-video-context",
+      "title": [
+        "Sniffing in an audio or video context"
+      ],
+      "number": "8.3",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To determine the ",
+            {
+              "kind": "xref",
+              "href": "#computed-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "computed MIME type"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " with an ",
+            {
+              "kind": "xref",
+              "href": "#audio-or-video-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "audio or video MIME type"
+              ]
+            },
+            ", execute the following ",
+            {
+              "kind": "dfn",
+              "id": "rules-for-sniffing-audio-and-video-specifically",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-lt": "rules for sniffing audio and video specifically"
+              },
+              "content": [
+                "rules for sniffing audio and video specifically"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    " is an ",
+                    {
+                      "kind": "xref",
+                      "href": "#xml-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "XML MIME type"
+                      ]
+                    },
+                    ", the ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Abort these steps."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "audio-or-video-type-matched"
+                      ]
+                    },
+                    " be the result of executing the ",
+                    {
+                      "kind": "xref",
+                      "href": "#audio-or-video-type-pattern-matching-algorithm",
+                      "linkType": "dfn",
+                      "content": [
+                        "audio or video type pattern matching algorithm"
+                      ]
+                    },
+                    " with the ",
+                    {
+                      "kind": "xref",
+                      "href": "#resource-header",
+                      "linkType": "dfn",
+                      "content": [
+                        "resource header"
+                      ]
+                    },
+                    " as the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#byte-sequence",
+                      "linkType": "dfn",
+                      "content": [
+                        "byte sequence"
+                      ]
+                    },
+                    " to be matched."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "audio-or-video-type-matched"
+                      ]
+                    },
+                    " is not undefined, the ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "audio-or-video-type-matched"
+                      ]
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Abort these steps."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "sniffing-in-a-plugin-context",
+      "title": [
+        "Sniffing in a plugin context"
+      ],
+      "number": "8.4",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To determine the ",
+            {
+              "kind": "xref",
+              "href": "#computed-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "computed MIME type"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " ",
+            {
+              "kind": "xref",
+              "href": "https://fetch.spec.whatwg.org/#concept-fetch",
+              "linkType": "dfn",
+              "content": [
+                "fetched"
+              ]
+            },
+            " in a plugin context, execute the following ",
+            {
+              "kind": "dfn",
+              "id": "rules-for-sniffing-in-a-plugin-context",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "rules for sniffing in a plugin context"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "class": "XXX",
+              "id": "issue-3d9a37d6",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    " is undefined, the ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "application/octet-stream"
+                      ]
+                    },
+                    "\"."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "sniffing-in-a-style-context",
+      "title": [
+        "Sniffing in a style context"
+      ],
+      "number": "8.5",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To determine the ",
+            {
+              "kind": "xref",
+              "href": "#computed-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "computed MIME type"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " ",
+            {
+              "kind": "xref",
+              "href": "https://fetch.spec.whatwg.org/#concept-fetch",
+              "linkType": "dfn",
+              "content": [
+                "fetched"
+              ]
+            },
+            " in a style context, execute the following ",
+            {
+              "kind": "dfn",
+              "id": "rules-for-sniffing-in-a-style-context",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "rules for sniffing in a style context"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "class": "XXX",
+              "id": "issue-7d29e6b7",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    " is undefined, …."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "sniffing-in-a-script-context",
+      "title": [
+        "Sniffing in a script context"
+      ],
+      "number": "8.6",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To determine the ",
+            {
+              "kind": "xref",
+              "href": "#computed-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "computed MIME type"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " ",
+            {
+              "kind": "xref",
+              "href": "https://fetch.spec.whatwg.org/#concept-fetch",
+              "linkType": "dfn",
+              "content": [
+                "fetched"
+              ]
+            },
+            " in a script context, execute the following ",
+            {
+              "kind": "dfn",
+              "id": "rules-for-sniffing-in-a-script-context",
+              "dfnType": "dfn",
+              "export": true,
+              "content": [
+                "rules for sniffing in a script context"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "class": "XXX",
+              "id": "issue-7d29e6b7①",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    " is undefined, …."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "sniffing-in-a-font-context",
+      "title": [
+        "Sniffing in a font context"
+      ],
+      "number": "8.7",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "To determine the ",
+            {
+              "kind": "xref",
+              "href": "#computed-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "computed MIME type"
+              ]
+            },
+            " of a ",
+            {
+              "kind": "xref",
+              "href": "#resource",
+              "linkType": "dfn",
+              "content": [
+                "resource"
+              ]
+            },
+            " with a ",
+            {
+              "kind": "xref",
+              "href": "#font-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "font MIME type"
+              ]
+            },
+            ", execute the following ",
+            {
+              "kind": "dfn",
+              "id": "rules-for-sniffing-fonts-specifically",
+              "dfnType": "dfn",
+              "export": true,
+              "attrs": {
+                "data-lt": "rules for sniffing fonts specifically"
+              },
+              "content": [
+                "rules for sniffing fonts specifically"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    " is an ",
+                    {
+                      "kind": "xref",
+                      "href": "#xml-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "XML MIME type"
+                      ]
+                    },
+                    ", the ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Abort these steps."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "font-type-matched"
+                      ]
+                    },
+                    " be the result of executing the ",
+                    {
+                      "kind": "xref",
+                      "href": "#font-type-pattern-matching-algorithm",
+                      "linkType": "dfn",
+                      "content": [
+                        "font type pattern matching algorithm"
+                      ]
+                    },
+                    " with the ",
+                    {
+                      "kind": "xref",
+                      "href": "#resource-header",
+                      "linkType": "dfn",
+                      "content": [
+                        "resource header"
+                      ]
+                    },
+                    " as the ",
+                    {
+                      "kind": "xref",
+                      "href": "https://infra.spec.whatwg.org/#byte-sequence",
+                      "linkType": "dfn",
+                      "content": [
+                        "byte sequence"
+                      ]
+                    },
+                    " to be matched."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "font-type-matched"
+                      ]
+                    },
+                    " is not undefined, the ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "font-type-matched"
+                      ]
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Abort these steps."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#computed-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "computed MIME type"
+                      ]
+                    },
+                    " is the ",
+                    {
+                      "kind": "xref",
+                      "href": "#supplied-mime-type",
+                      "linkType": "dfn",
+                      "content": [
+                        "supplied MIME type"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "sniffing-in-a-text-track-context",
+      "title": [
+        "Sniffing in a text track context"
+      ],
+      "number": "8.8",
+      "content": [
+        {
+          "kind": "paragraph",
+          "class": "XXX",
+          "id": "issue-840a4a45",
+          "content": [
+            "The ",
+            {
+              "kind": "xref",
+              "href": "#computed-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "computed MIME type"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "text/vtt"
+              ]
+            },
+            "\"."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "sniffing-in-a-cache-manifest-context",
+      "title": [
+        "Sniffing in a cache manifest context"
+      ],
+      "number": "8.9",
+      "content": [
+        {
+          "kind": "paragraph",
+          "class": "XXX",
+          "id": "issue-cf161134",
+          "content": [
+            "The ",
+            {
+              "kind": "xref",
+              "href": "#computed-mime-type",
+              "linkType": "dfn",
+              "content": [
+                "computed MIME type"
+              ]
+            },
+            " is \"",
+            {
+              "kind": "code",
+              "content": [
+                "text/cache-manifest"
+              ]
+            },
+            "\"."
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ]
+}

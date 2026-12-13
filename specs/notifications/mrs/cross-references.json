@@ -1,0 +1,772 @@
+{
+  "crossReferences": [
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-event-fire",
+      "term": "fire an event",
+      "linkText": "fire an event",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-event-listener",
+      "term": "event listener",
+      "linkText": "event listener",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#dom-event-cancelable",
+      "term": "cancelable",
+      "linkText": "cancelable",
+      "type": "attribute",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#eventtarget",
+      "term": "EventTarget",
+      "linkText": "EventTarget",
+      "type": "interface",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-fetch",
+      "term": "fetch",
+      "linkText": "fetch",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-request",
+      "term": "request",
+      "linkText": "request",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-request-client",
+      "term": "client",
+      "linkText": "client",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-request-credentials-mode",
+      "term": "credentials mode",
+      "linkText": "credentials mode",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-request-destination",
+      "term": "destination",
+      "linkText": "destination",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-request-mode",
+      "term": "mode",
+      "linkText": "mode",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-request-origin",
+      "term": "origin",
+      "linkText": "origin",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-request-referrer",
+      "term": "referrer",
+      "linkText": "referrer",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-request-url",
+      "term": "URL",
+      "linkText": "url",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#concept-response",
+      "term": "response",
+      "linkText": "response",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#fetch-useparallelqueue",
+      "term": "useParallelQueue",
+      "linkText": "useparallelqueue",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#process-response-end-of-body",
+      "term": "processResponseConsumeBody",
+      "linkText": "processresponseconsumebody",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://fetch.spec.whatwg.org/#request-service-workers-mode",
+      "term": "service-workers mode",
+      "linkText": "service-workers mode",
+      "type": "dfn",
+      "spec": "fetch",
+      "biblioKey": "FETCH"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin",
+      "term": "origin",
+      "linkText": "origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#same-origin",
+      "term": "same origin",
+      "linkText": "same origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsing-the-web.html#navigate",
+      "term": "navigate",
+      "linkText": "navigate",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#browsing-context",
+      "term": "browsing context",
+      "linkText": "browsing context",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#create-a-fresh-top-level-traversable",
+      "term": "create a fresh top-level traversable",
+      "linkText": "create a fresh top-level traversable",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-traversable",
+      "term": "top-level traversable",
+      "linkText": "top-level traversable",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-traversable-set",
+      "term": "top-level traversable set",
+      "linkText": "top-level traversable set",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/infrastructure.html#in-parallel",
+      "term": "in parallel",
+      "linkText": "in parallel",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/interaction.html#dom-window-focus",
+      "term": "focus()",
+      "linkText": "focus()",
+      "type": "method",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/structured-data.html#structureddeserialize",
+      "term": "StructuredDeserialize",
+      "linkText": "StructuredDeserialize",
+      "type": "abstract-op",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializeforstorage",
+      "term": "StructuredSerializeForStorage",
+      "linkText": "StructuredSerializeForStorage",
+      "type": "abstract-op",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#api-base-url",
+      "term": "API base URL",
+      "linkText": "api base url",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-global",
+      "term": "relevant global object",
+      "linkText": "relevant global object",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-relevant-realm",
+      "term": "relevant realm",
+      "linkText": "relevant realm",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin",
+      "term": "origin (for environment settings object)",
+      "linkText": "origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#current-global-object",
+      "term": "current global object",
+      "linkText": "current global object",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#current-settings-object",
+      "term": "current settings object",
+      "linkText": "current settings object",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#dom-manipulation-task-source",
+      "term": "DOM manipulation task source",
+      "linkText": "dom manipulation task source",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#environment-settings-object",
+      "term": "environment settings object",
+      "linkText": "environment settings object",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-event-type",
+      "term": "event handler event type",
+      "linkText": "event handler event type",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#event-handlers",
+      "term": "event handler",
+      "linkText": "event handler",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#eventhandler",
+      "term": "EventHandler",
+      "linkText": "EventHandler",
+      "type": "typedef",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-global-task",
+      "term": "queue a global task",
+      "linkText": "queue a global task",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#queue-a-task",
+      "term": "queue a task",
+      "linkText": "queue a task",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object",
+      "term": "relevant settings object",
+      "linkText": "relevant settings object",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#boolean",
+      "term": "boolean",
+      "linkText": "boolean",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#byte-sequence",
+      "term": "byte sequence",
+      "linkText": "byte sequence",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#implementation-defined",
+      "term": "implementation-defined",
+      "linkText": "implementation-defined",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list",
+      "term": "list",
+      "linkText": "list",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-append",
+      "term": "append",
+      "linkText": "append",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-contain",
+      "term": "contain",
+      "linkText": "contain",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-empty",
+      "term": "empty",
+      "linkText": "empty",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-iterate",
+      "term": "for each",
+      "linkText": "for each",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-remove",
+      "term": "remove",
+      "linkText": "remove",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-replace",
+      "term": "replace",
+      "linkText": "replace",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#map-exists",
+      "term": "exist",
+      "linkText": "exist",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://tc39.github.io/ecma262/#sec-list-and-record-specification-type",
+      "term": "Record",
+      "linkText": "record",
+      "type": "dfn",
+      "spec": "",
+      "biblioKey": ""
+    },
+    {
+      "href": "https://tc39.github.io/ecma262/#sec-object.freeze",
+      "term": "freeze",
+      "linkText": "freeze",
+      "type": "dfn",
+      "spec": "",
+      "biblioKey": ""
+    },
+    {
+      "href": "https://url.spec.whatwg.org/#concept-url",
+      "term": "URL",
+      "linkText": "url",
+      "type": "dfn",
+      "spec": "url",
+      "biblioKey": "URL"
+    },
+    {
+      "href": "https://url.spec.whatwg.org/#concept-url-parser",
+      "term": "URL parser",
+      "linkText": "url parser",
+      "type": "dfn",
+      "spec": "url",
+      "biblioKey": "URL"
+    },
+    {
+      "href": "https://url.spec.whatwg.org/#concept-url-serializer",
+      "term": "URL serializer",
+      "linkText": "url serializer",
+      "type": "dfn",
+      "spec": "url",
+      "biblioKey": "URL"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#dfn-active-worker",
+      "term": "active worker",
+      "linkText": "active worker",
+      "type": "dfn",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#dfn-service-worker",
+      "term": "service worker",
+      "linkText": "service worker",
+      "type": "dfn",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#dfn-service-worker-registration",
+      "term": "service worker registration",
+      "linkText": "service worker registration",
+      "type": "dfn",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#dictdef-extendableeventinit",
+      "term": "ExtendableEventInit",
+      "linkText": "ExtendableEventInit",
+      "type": "dictionary",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#extendableevent",
+      "term": "ExtendableEvent",
+      "linkText": "ExtendableEvent",
+      "type": "interface",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#fire-functional-event",
+      "term": "Fire Functional Event",
+      "linkText": "fire functional event",
+      "type": "dfn",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#serviceworkerglobalscope",
+      "term": "ServiceWorkerGlobalScope",
+      "linkText": "ServiceWorkerGlobalScope",
+      "type": "interface",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#serviceworkerregistration",
+      "term": "ServiceWorkerRegistration",
+      "linkText": "ServiceWorkerRegistration",
+      "type": "interface",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/ServiceWorker/#serviceworkerregistration-service-worker-registration",
+      "term": "service worker registration (for ServiceWorkerRegistration)",
+      "linkText": "service worker registration",
+      "type": "dfn",
+      "spec": "service-workers",
+      "biblioKey": "SERVICE-WORKERS"
+    },
+    {
+      "href": "https://w3c.github.io/hr-time/#dfn-eso-current-wall-time",
+      "term": "current wall time",
+      "linkText": "current wall time",
+      "type": "dfn",
+      "spec": "hr-time-3",
+      "biblioKey": "HR-TIME"
+    },
+    {
+      "href": "https://w3c.github.io/hr-time/#dfn-unix-epoch",
+      "term": "unix epoch",
+      "linkText": "unix epoch",
+      "type": "dfn",
+      "spec": "hr-time-3",
+      "biblioKey": "HR-TIME"
+    },
+    {
+      "href": "https://w3c.github.io/hr-time/#typedefdef-epochtimestamp",
+      "term": "EpochTimeStamp",
+      "linkText": "EpochTimeStamp",
+      "type": "typedef",
+      "spec": "hr-time-3",
+      "biblioKey": "HR-TIME"
+    },
+    {
+      "href": "https://w3c.github.io/permissions/#dfn-getting-the-current-permission-state",
+      "term": "getting the current permission state",
+      "linkText": "getting the current permission state",
+      "type": "dfn",
+      "spec": "permissions",
+      "biblioKey": "Permissions"
+    },
+    {
+      "href": "https://w3c.github.io/permissions/#dfn-name",
+      "term": "name",
+      "linkText": "name",
+      "type": "dfn",
+      "spec": "permissions",
+      "biblioKey": "Permissions"
+    },
+    {
+      "href": "https://w3c.github.io/permissions/#dfn-powerful-feature",
+      "term": "powerful feature",
+      "linkText": "powerful feature",
+      "type": "dfn",
+      "spec": "permissions",
+      "biblioKey": "Permissions"
+    },
+    {
+      "href": "https://w3c.github.io/permissions/#dfn-request-permission-to-use",
+      "term": "requesting permission to use",
+      "linkText": "requesting permission to use",
+      "type": "dfn",
+      "spec": "permissions",
+      "biblioKey": "Permissions"
+    },
+    {
+      "href": "https://w3c.github.io/permissions/#dom-permissions-query",
+      "term": "query()",
+      "linkText": "query()",
+      "type": "method",
+      "spec": "permissions",
+      "biblioKey": "Permissions"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#Exposed",
+      "term": "Exposed",
+      "linkText": "Exposed",
+      "type": "extended-attribute",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#SameObject",
+      "term": "SameObject",
+      "linkText": "SameObject",
+      "type": "extended-attribute",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#a-new-promise",
+      "term": "a new promise",
+      "linkText": "a new promise",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#dfn-create-frozen-array",
+      "term": "create a frozen array",
+      "linkText": "create a frozen array",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#dfn-dictionary",
+      "term": "dictionary",
+      "linkText": "dictionary",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#dfn-throw",
+      "term": "throw",
+      "linkText": "throw",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#exceptiondef-typeerror",
+      "term": "TypeError",
+      "linkText": "TypeError",
+      "type": "exception",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-DOMString",
+      "term": "DOMString",
+      "linkText": "DOMString",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-USVString",
+      "term": "USVString",
+      "linkText": "USVString",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-any",
+      "term": "any",
+      "linkText": "any",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-boolean",
+      "term": "boolean",
+      "linkText": "boolean",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-frozen-array",
+      "term": "FrozenArray",
+      "linkText": "FrozenArray",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-promise",
+      "term": "Promise",
+      "linkText": "Promise",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-sequence",
+      "term": "sequence",
+      "linkText": "sequence",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+      "term": "undefined",
+      "linkText": "undefined",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-unsigned-long",
+      "term": "unsigned long",
+      "linkText": "unsigned long",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#invoke-a-callback-function",
+      "term": "invoke",
+      "linkText": "invoke",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#new",
+      "term": "new",
+      "linkText": "new",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#reject",
+      "term": "reject",
+      "linkText": "reject",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#resolve",
+      "term": "resolve",
+      "linkText": "resolve",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#this",
+      "term": "this",
+      "linkText": "this",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    }
+  ]
+}

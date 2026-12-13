@@ -1,0 +1,1772 @@
+{
+  "id": "indexes",
+  "title": [
+    "Indexes"
+  ],
+  "number": "5",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "Most legacy ",
+        {
+          "kind": "xref",
+          "href": "#encoding",
+          "linkType": "dfn",
+          "content": [
+            "encodings"
+          ]
+        },
+        " make use of an ",
+        {
+          "kind": "dfn",
+          "id": "index",
+          "dfnType": "dfn",
+          "export": false,
+          "content": [
+            "index"
+          ]
+        },
+        ". An ",
+        {
+          "kind": "xref",
+          "href": "#index",
+          "linkType": "dfn",
+          "content": [
+            "index"
+          ]
+        },
+        " is an ordered list of entries, each entry consisting of a pointer and a corresponding code point. Within an ",
+        {
+          "kind": "xref",
+          "href": "#index",
+          "linkType": "dfn",
+          "content": [
+            "index"
+          ]
+        },
+        " pointers are unique and code points can be duplicated."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "no-backref note",
+      "content": [
+        "An efficient implementation likely has two ",
+        {
+          "kind": "xref",
+          "href": "#index",
+          "linkType": "dfn",
+          "content": [
+            "indexes"
+          ]
+        },
+        " per ",
+        {
+          "kind": "xref",
+          "href": "#encoding",
+          "linkType": "dfn",
+          "content": [
+            "encoding"
+          ]
+        },
+        ". One optimized for its ",
+        {
+          "kind": "xref",
+          "href": "#decoder",
+          "linkType": "dfn",
+          "content": [
+            "decoder"
+          ]
+        },
+        " and one for its ",
+        {
+          "kind": "xref",
+          "href": "#encoder",
+          "linkType": "dfn",
+          "content": [
+            "encoder"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "To find the pointers and their corresponding code points in an ",
+        {
+          "kind": "xref",
+          "href": "#index",
+          "linkType": "dfn",
+          "content": [
+            "index"
+          ]
+        },
+        ", let ",
+        {
+          "kind": "var",
+          "content": [
+            "lines"
+          ]
+        },
+        " be the result of splitting the resource’s contents on U+000A LF. Then remove each item in ",
+        {
+          "kind": "var",
+          "content": [
+            "lines"
+          ]
+        },
+        " that is the empty string or starts with U+0023 (#). Then the pointers and their corresponding code points are found by splitting each item in ",
+        {
+          "kind": "var",
+          "content": [
+            "lines"
+          ]
+        },
+        " on U+0009 TAB. The first subitem is the pointer (as a decimal number) and the second is the corresponding code point (as a hexadecimal number). Other subitems are not relevant."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "no-backref note",
+      "content": [
+        "To signify changes an ",
+        {
+          "kind": "xref",
+          "href": "#index",
+          "linkType": "dfn",
+          "content": [
+            "index"
+          ]
+        },
+        " includes an ",
+        {
+          "kind": "i",
+          "content": [
+            "Identifier"
+          ]
+        },
+        " and a ",
+        {
+          "kind": "i",
+          "content": [
+            "Date"
+          ]
+        },
+        ". If an ",
+        {
+          "kind": "i",
+          "content": [
+            "Identifier"
+          ]
+        },
+        " has changed, so has the ",
+        {
+          "kind": "xref",
+          "href": "#index",
+          "linkType": "dfn",
+          "content": [
+            "index"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The ",
+        {
+          "kind": "dfn",
+          "id": "index-code-point",
+          "dfnType": "dfn",
+          "export": false,
+          "content": [
+            "index code point"
+          ]
+        },
+        " for ",
+        {
+          "kind": "var",
+          "content": [
+            "pointer"
+          ]
+        },
+        " in ",
+        {
+          "kind": "var",
+          "content": [
+            "index"
+          ]
+        },
+        " is the code point corresponding to ",
+        {
+          "kind": "var",
+          "content": [
+            "pointer"
+          ]
+        },
+        " in ",
+        {
+          "kind": "var",
+          "content": [
+            "index"
+          ]
+        },
+        ", or null if ",
+        {
+          "kind": "var",
+          "content": [
+            "pointer"
+          ]
+        },
+        " is not in ",
+        {
+          "kind": "var",
+          "content": [
+            "index"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The ",
+        {
+          "kind": "dfn",
+          "id": "index-pointer",
+          "dfnType": "dfn",
+          "export": false,
+          "content": [
+            "index pointer"
+          ]
+        },
+        " for ",
+        {
+          "kind": "var",
+          "content": [
+            "codePoint"
+          ]
+        },
+        " in ",
+        {
+          "kind": "var",
+          "content": [
+            "index"
+          ]
+        },
+        " is the ",
+        {
+          "kind": "em",
+          "content": [
+            "first"
+          ]
+        },
+        " pointer corresponding to ",
+        {
+          "kind": "var",
+          "content": [
+            "codePoint"
+          ]
+        },
+        " in ",
+        {
+          "kind": "var",
+          "content": [
+            "index"
+          ]
+        },
+        ", or null if ",
+        {
+          "kind": "var",
+          "content": [
+            "codePoint"
+          ]
+        },
+        " is not in ",
+        {
+          "kind": "var",
+          "content": [
+            "index"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "note",
+      "id": "visualization",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "There is a non-normative visualization for each ",
+            {
+              "kind": "xref",
+              "href": "#index",
+              "linkType": "dfn",
+              "content": [
+                "index"
+              ]
+            },
+            " other than ",
+            {
+              "kind": "xref",
+              "href": "#index-gb18030-ranges",
+              "linkType": "dfn",
+              "content": [
+                "index gb18030 ranges"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "#index-iso-2022-jp-katakana",
+              "linkType": "dfn",
+              "content": [
+                "index ISO-2022-JP katakana"
+              ]
+            },
+            ". ",
+            {
+              "kind": "xref",
+              "href": "#index-jis0208",
+              "linkType": "dfn",
+              "content": [
+                "index jis0208"
+              ]
+            },
+            " also has an alternative ",
+            {
+              "kind": "xref",
+              "href": "#shift_jis",
+              "linkType": "dfn",
+              "content": [
+                "Shift_JIS"
+              ]
+            },
+            " visualization. Additionally, there is visualization of the Basic Multilingual Plane coverage of each index other than ",
+            {
+              "kind": "xref",
+              "href": "#index-gb18030-ranges",
+              "linkType": "dfn",
+              "content": [
+                "index gb18030 ranges"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "#index-iso-2022-jp-katakana",
+              "linkType": "dfn",
+              "content": [
+                "index ISO-2022-JP katakana"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "The legend for the visualizations is:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": false,
+          "class": "visualizationlegend",
+          "items": [
+            {
+              "class": "unmapped",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Unmapped"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "mid",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Two bytes in UTF-8"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "contiguous mid",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Two bytes in UTF-8, code point follows immediately the code point of previous pointer"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "upper",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Three bytes in UTF-8 (non-PUA)"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "contiguous upper",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Three bytes in UTF-8 (non-PUA), code point follows immediately the code point of previous pointer"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "pua",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Private Use"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "contiguous pua",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Private Use, code point follows immediately the code point of previous pointer"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "astral",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Four bytes in UTF-8"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "astral contiguous",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Four bytes in UTF-8, code point follows immediately the code point of previous pointer"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "duplicate",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "Duplicate code point already mapped at an earlier index"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "compatibility",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "CJK Compatibility Ideograph"
+                  ]
+                }
+              ]
+            },
+            {
+              "class": "ext",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    "CJK Unified Ideographs Extension A"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "These are the ",
+        {
+          "kind": "xref",
+          "href": "#index",
+          "linkType": "dfn",
+          "content": [
+            "indexes"
+          ]
+        },
+        " defined by this specification, excluding ",
+        {
+          "kind": "xref",
+          "href": "#index-single-byte",
+          "linkType": "dfn",
+          "content": [
+            "index single-byte"
+          ]
+        },
+        ", which have their own table:"
+      ]
+    },
+    {
+      "kind": "table",
+      "groups": [
+        {
+          "group": "tbody",
+          "rows": [
+            {
+              "cells": [
+                {
+                  "header": true,
+                  "attrs": {
+                    "colspan": "4"
+                  },
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "xref",
+                          "href": "#index",
+                          "linkType": "dfn",
+                          "content": [
+                            "Index"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": true,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "Notes"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "index-big5",
+                          "dfnType": "dfn",
+                          "export": true,
+                          "content": [
+                            "index Big5"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "index-big5.txt",
+                          "content": [
+                            "index-big5.txt"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "big5.html",
+                          "content": [
+                            "index Big5 visualization"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "big5-bmp.html",
+                          "content": [
+                            "index Big5 BMP coverage"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "This matches the Big5 standard in combination with the Hong Kong Supplementary Character Set and other common extensions."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "index-euc-kr",
+                          "dfnType": "dfn",
+                          "export": true,
+                          "content": [
+                            "index EUC-KR"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "index-euc-kr.txt",
+                          "content": [
+                            "index-euc-kr.txt"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "euc-kr.html",
+                          "content": [
+                            "index EUC-KR visualization"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "euc-kr-bmp.html",
+                          "content": [
+                            "index EUC-KR BMP coverage"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "This matches the KS X 1001 standard and the Unified Hangul Code, more commonly known together as Windows Codepage 949. It covers the Hangul Syllables block of Unicode in its entirety. The Hangul block whose top left corner in the visualization is at pointer 9026 is in the Unicode order. Taken separately, the rest of the Hangul syllables in this index are in the Unicode order, too."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "index-gb18030",
+                          "dfnType": "dfn",
+                          "export": true,
+                          "content": [
+                            "index gb18030"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "index-gb18030.txt",
+                          "content": [
+                            "index-gb18030.txt"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "gb18030.html",
+                          "content": [
+                            "index gb18030 visualization"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "gb18030-bmp.html",
+                          "content": [
+                            "index gb18030 BMP coverage"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "This matches the GB18030-2022 standard for code points encoded as two bytes, except for 0xA3 0xA0 which maps to U+3000 IDEOGRAPHIC SPACE to be compatible with deployed content. This index covers the CJK Unified Ideographs block of Unicode in its entirety. Entries from that block that are above or to the left of (the first) U+3000 in the visualization are in the Unicode order."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "index-gb18030-ranges",
+                          "dfnType": "dfn",
+                          "export": true,
+                          "content": [
+                            "index gb18030 ranges"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "attrs": {
+                    "colspan": "3"
+                  },
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "index-gb18030-ranges.txt",
+                          "content": [
+                            "index-gb18030-ranges.txt"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "This ",
+                        {
+                          "kind": "xref",
+                          "href": "#index",
+                          "linkType": "dfn",
+                          "content": [
+                            "index"
+                          ]
+                        },
+                        " works different from all others. Listing all code points would result in over a million items whereas they can be represented neatly in 207 ranges combined with trivial limit checks. It therefore only superficially matches the GB18030-2000 standard for code points encoded as four bytes. The change for the GB18030-2005 revision is handled inline by the ",
+                        {
+                          "kind": "xref",
+                          "href": "#index-gb18030-ranges-code-point",
+                          "linkType": "dfn",
+                          "content": [
+                            "index gb18030 ranges code point"
+                          ]
+                        },
+                        " and ",
+                        {
+                          "kind": "xref",
+                          "href": "#index-gb18030-ranges-pointer",
+                          "linkType": "dfn",
+                          "content": [
+                            "index gb18030 ranges pointer"
+                          ]
+                        },
+                        " algorithms below that accompany this index. And the changes for the GB18030-2022 revision are handled differently again to not further increase the number of byte sequences mapping to Private Use code points. The relevant Private Use code points are mapped in the ",
+                        {
+                          "kind": "xref",
+                          "href": "#gb18030-encoder",
+                          "linkType": "dfn",
+                          "content": [
+                            "gb18030 encoder"
+                          ]
+                        },
+                        " directly through a side table to preserve compatibility with how they were mapped before."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "index-jis0208",
+                          "dfnType": "dfn",
+                          "export": true,
+                          "content": [
+                            "index jis0208"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "index-jis0208.txt",
+                          "content": [
+                            "index-jis0208.txt"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "jis0208.html",
+                          "content": [
+                            "index jis0208 visualization"
+                          ]
+                        },
+                        ", ",
+                        {
+                          "kind": "link",
+                          "href": "shift_jis.html",
+                          "content": [
+                            "Shift_JIS visualization"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "jis0208-bmp.html",
+                          "content": [
+                            "index jis0208 BMP coverage"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "This is the JIS X 0208 standard including formerly proprietary extensions from IBM and NEC."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "index-jis0212",
+                          "dfnType": "dfn",
+                          "export": true,
+                          "content": [
+                            "index jis0212"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "index-jis0212.txt",
+                          "content": [
+                            "index-jis0212.txt"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "jis0212.html",
+                          "content": [
+                            "index jis0212 visualization"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "jis0212-bmp.html",
+                          "content": [
+                            "index jis0212 BMP coverage"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "This is the JIS X 0212 standard. It is only used by the ",
+                        {
+                          "kind": "xref",
+                          "href": "#euc-jp-decoder",
+                          "linkType": "dfn",
+                          "content": [
+                            "EUC-JP decoder"
+                          ]
+                        },
+                        " due to lack of widespread support elsewhere."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "cells": [
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "dfn",
+                          "id": "index-iso-2022-jp-katakana",
+                          "dfnType": "dfn",
+                          "export": true,
+                          "content": [
+                            "index ISO-2022-JP katakana"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "attrs": {
+                    "colspan": "3"
+                  },
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        {
+                          "kind": "link",
+                          "href": "index-iso-2022-jp-katakana.txt",
+                          "content": [
+                            "index-iso-2022-jp-katakana.txt"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "header": false,
+                  "content": [
+                    {
+                      "kind": "inline",
+                      "content": [
+                        "This maps halfwidth to fullwidth katakana as per Unicode Normalization Form KC, except that U+FF9E (ﾞ) and U+FF9F (ﾟ) map to U+309B (゛) and U+309C (゜) rather than U+3099 (◌゙) and U+309A (◌゚). It is only used by the ",
+                        {
+                          "kind": "xref",
+                          "href": "#iso-2022-jp-encoder",
+                          "linkType": "dfn",
+                          "content": [
+                            "ISO-2022-JP encoder"
+                          ]
+                        },
+                        ". ",
+                        {
+                          "kind": "biblioRef",
+                          "key": "UNICODE"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "algorithm",
+      "attrs": {
+        "data-algorithm": "index gb18030 ranges code point"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "index-gb18030-ranges-code-point",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "index gb18030 ranges code point"
+              ]
+            },
+            " for ",
+            {
+              "kind": "var",
+              "content": [
+                "pointer"
+              ]
+            },
+            " is the return value of these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "pointer"
+                      ]
+                    },
+                    " is greater than 39419 and less than 189000, or ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "pointer"
+                      ]
+                    },
+                    " is greater than 1237575, then return null."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "pointer"
+                      ]
+                    },
+                    " is 7457, then return code point U+E7C7."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "offset"
+                      ]
+                    },
+                    " be the last pointer in ",
+                    {
+                      "kind": "xref",
+                      "href": "#index-gb18030-ranges",
+                      "linkType": "dfn",
+                      "content": [
+                        "index gb18030 ranges"
+                      ]
+                    },
+                    " that is less than or equal to ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "pointer"
+                      ]
+                    },
+                    " and let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePointOffset"
+                      ]
+                    },
+                    " be its corresponding code point."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return a code point whose value is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePointOffset"
+                      ]
+                    },
+                    " + ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "pointer"
+                      ]
+                    },
+                    " − ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "offset"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "algorithm",
+      "attrs": {
+        "data-algorithm": "index gb18030 ranges pointer"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "index-gb18030-ranges-pointer",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "index gb18030 ranges pointer"
+              ]
+            },
+            " for ",
+            {
+              "kind": "var",
+              "content": [
+                "codePoint"
+              ]
+            },
+            " is the return value of these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePoint"
+                      ]
+                    },
+                    " is U+E7C7, then return pointer 7457."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "offset"
+                      ]
+                    },
+                    " be the last code point in ",
+                    {
+                      "kind": "xref",
+                      "href": "#index-gb18030-ranges",
+                      "linkType": "dfn",
+                      "content": [
+                        "index gb18030 ranges"
+                      ]
+                    },
+                    " that is less than or equal to ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePoint"
+                      ]
+                    },
+                    " and let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "pointerOffset"
+                      ]
+                    },
+                    " be its corresponding pointer."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return a pointer whose value is ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "pointerOffset"
+                      ]
+                    },
+                    " + ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePoint"
+                      ]
+                    },
+                    " − ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "offset"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "algorithm",
+      "attrs": {
+        "data-algorithm": "index Shift_JIS pointer"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "index-shift_jis-pointer",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "index Shift_JIS pointer"
+              ]
+            },
+            " for ",
+            {
+              "kind": "var",
+              "content": [
+                "codePoint"
+              ]
+            },
+            " is the return value of these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "index"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "xref",
+                      "href": "#index-jis0208",
+                      "linkType": "dfn",
+                      "content": [
+                        "index jis0208"
+                      ]
+                    },
+                    " excluding all entries whose pointer is in the range 8272 to 8835, inclusive."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "class": "note",
+                  "content": [
+                    "The ",
+                    {
+                      "kind": "xref",
+                      "href": "#index-jis0208",
+                      "linkType": "dfn",
+                      "content": [
+                        "index jis0208"
+                      ]
+                    },
+                    " contains duplicate code points so the exclusion of these entries causes later code points to be used."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return the ",
+                    {
+                      "kind": "xref",
+                      "href": "#index-pointer",
+                      "linkType": "dfn",
+                      "content": [
+                        "index pointer"
+                      ]
+                    },
+                    " for ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePoint"
+                      ]
+                    },
+                    " in ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "index"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "algorithm",
+      "attrs": {
+        "data-algorithm": "index Big5 pointer"
+      },
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The ",
+            {
+              "kind": "dfn",
+              "id": "index-big5-pointer",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "index Big5 pointer"
+              ]
+            },
+            " for ",
+            {
+              "kind": "var",
+              "content": [
+                "codePoint"
+              ]
+            },
+            " is the return value of these steps:"
+          ]
+        },
+        {
+          "kind": "list",
+          "ordered": true,
+          "items": [
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Let ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "index"
+                      ]
+                    },
+                    " be ",
+                    {
+                      "kind": "xref",
+                      "href": "#index-big5",
+                      "linkType": "dfn",
+                      "content": [
+                        "index Big5"
+                      ]
+                    },
+                    " excluding all entries whose pointer is less than (0xA1 - 0x81) × 157."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "class": "note",
+                  "content": [
+                    "Avoid returning Hong Kong Supplementary Character Set extensions literally."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "If ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePoint"
+                      ]
+                    },
+                    " is U+2550 (═), U+255E (╞), U+2561 (╡), U+256A (╪), U+5341 (十), or U+5345 (卅), then return the ",
+                    {
+                      "kind": "em",
+                      "content": [
+                        "last"
+                      ]
+                    },
+                    " pointer corresponding to ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePoint"
+                      ]
+                    },
+                    " in ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "index"
+                      ]
+                    },
+                    "."
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "class": "note",
+                  "content": [
+                    "There are other duplicate code points, but for those the ",
+                    {
+                      "kind": "em",
+                      "content": [
+                        "first"
+                      ]
+                    },
+                    " pointer is to be used."
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    "Return the ",
+                    {
+                      "kind": "xref",
+                      "href": "#index-pointer",
+                      "linkType": "dfn",
+                      "content": [
+                        "index pointer"
+                      ]
+                    },
+                    " for ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "codePoint"
+                      ]
+                    },
+                    " in ",
+                    {
+                      "kind": "var",
+                      "content": [
+                        "index"
+                      ]
+                    },
+                    "."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "rule"
+    },
+    {
+      "kind": "paragraph",
+      "class": "no-backref note",
+      "content": [
+        "All ",
+        {
+          "kind": "xref",
+          "href": "#index",
+          "linkType": "dfn",
+          "content": [
+            "indexes"
+          ]
+        },
+        " are also available as a non-normative ",
+        {
+          "kind": "link",
+          "href": "indexes.json",
+          "content": [
+            "indexes.json"
+          ]
+        },
+        " resource. (",
+        {
+          "kind": "xref",
+          "href": "#index-gb18030-ranges",
+          "linkType": "dfn",
+          "content": [
+            "Index gb18030 ranges"
+          ]
+        },
+        " has a slightly different format here, to be able to represent ranges.)"
+      ]
+    }
+  ],
+  "sections": []
+}

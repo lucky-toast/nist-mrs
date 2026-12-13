@@ -27,7 +27,7 @@
     {
       "href": "https://html.spec.whatwg.org/multipage/document-sequences.html#nav-traversable",
       "term": "traversable navigable (for navigable)",
-      "linkText": "traversable navigable (for navigable)",
+      "linkText": "traversable navigable",
       "type": "dfn",
       "spec": "html",
       "biblioKey": "HTML"
@@ -91,7 +91,7 @@
     {
       "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin",
       "term": "origin (for environment settings object)",
-      "linkText": "origin (for environment settings object)",
+      "linkText": "origin",
       "type": "dfn",
       "spec": "html",
       "biblioKey": "HTML"
@@ -195,7 +195,7 @@
     {
       "href": "https://infra.spec.whatwg.org/#list-iterate",
       "term": "for each (for list)",
-      "linkText": "for each (for list)",
+      "linkText": "for each",
       "type": "dfn",
       "spec": "infra",
       "biblioKey": "INFRA"
@@ -227,7 +227,7 @@
     {
       "href": "https://infra.spec.whatwg.org/#map-iterate",
       "term": "for each (for map)",
-      "linkText": "for each (for map)",
+      "linkText": "for each",
       "type": "dfn",
       "spec": "infra",
       "biblioKey": "INFRA"

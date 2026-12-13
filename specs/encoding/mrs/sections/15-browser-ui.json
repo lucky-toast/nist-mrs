@@ -1,0 +1,34 @@
+{
+  "id": "browser-ui",
+  "title": [
+    "Browser UI"
+  ],
+  "number": "15",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "Browsers are encouraged to not enable overriding the encoding of a resource. If such a feature is nonetheless present, browsers should not offer ",
+        {
+          "kind": "xref",
+          "href": "#utf-16be-le",
+          "linkType": "dfn",
+          "content": [
+            "UTF-16BE/LE"
+          ]
+        },
+        " as an option, due to the aforementioned security issues. Browsers should also disable this feature if the resource was decoded using ",
+        {
+          "kind": "xref",
+          "href": "#utf-16be-le",
+          "linkType": "dfn",
+          "content": [
+            "UTF-16BE/LE"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "sections": []
+}

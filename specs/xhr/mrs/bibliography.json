@@ -1,0 +1,154 @@
+{
+  "bibliography": [
+    {
+      "key": "DOM",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "DOM-PARSING",
+      "status": "normative",
+      "authors": "Travis Leithead",
+      "title": "DOM Parsing and Serialization",
+      "url": "https://w3c.github.io/DOM-Parsing/"
+    },
+    {
+      "key": "ECMASCRIPT",
+      "status": "normative",
+      "title": "ECMAScript Language Specification",
+      "content": [
+        {
+          "kind": "link",
+          "href": "https://tc39.es/ecma262/multipage/",
+          "content": [
+            {
+              "kind": "cite",
+              "content": [
+                "ECMAScript Language Specification"
+              ]
+            }
+          ]
+        },
+        ". URL: ",
+        {
+          "kind": "link",
+          "href": "https://tc39.es/ecma262/multipage/",
+          "content": [
+            "https://tc39.es/ecma262/multipage/"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ENCODING",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "Encoding Standard",
+      "url": "https://encoding.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "FETCH",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "FILEAPI",
+      "status": "normative",
+      "authors": "Marijn Kruisselbrink",
+      "title": "File API",
+      "url": "https://w3c.github.io/FileAPI/"
+    },
+    {
+      "key": "HTML",
+      "status": "normative",
+      "authors": "Anne van Kesteren; et al",
+      "title": "HTML Standard",
+      "url": "https://html.spec.whatwg.org/multipage/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "INFRA",
+      "status": "normative",
+      "authors": "Anne van Kesteren; Domenic Denicola",
+      "title": "Infra Standard",
+      "url": "https://infra.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "MIMESNIFF",
+      "status": "normative",
+      "authors": "Gordon P. Hemsley",
+      "title": "MIME Sniffing Standard",
+      "url": "https://mimesniff.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "URL",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "URL Standard",
+      "url": "https://url.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "WEBDRIVER-BIDI",
+      "status": "normative",
+      "authors": "James Graham; Alex Rudenko; Maksim Sadym",
+      "title": "WebDriver BiDi",
+      "url": "https://w3c.github.io/webdriver-bidi/"
+    },
+    {
+      "key": "WEBIDL",
+      "status": "normative",
+      "authors": "Edgar Chen; Timothy Gu",
+      "title": "Web IDL Standard",
+      "url": "https://webidl.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "XML",
+      "status": "normative",
+      "authors": "Tim Bray; et al",
+      "title": "Extensible Markup Language (XML) 1.0 (Fifth Edition)",
+      "url": "https://www.w3.org/TR/xml/",
+      "notes": [
+        "26 November 2008",
+        "REC"
+      ]
+    },
+    {
+      "key": "XML-NAMES",
+      "status": "normative",
+      "authors": "Tim Bray; et al",
+      "title": "Namespaces in XML 1.0 (Third Edition)",
+      "url": "https://www.w3.org/TR/xml-names/",
+      "notes": [
+        "8 December 2009",
+        "REC"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "bibliography": [
+    {
+      "key": "CSS-2026",
+      "status": "normative",
+      "authors": "Tab Atkins Jr.; et al",
+      "title": "CSS Snapshot 2026",
+      "url": "https://drafts.csswg.org/css-2026/"
+    },
+    {
+      "key": "CSS-ALIGN-3",
+      "status": "normative",
+      "authors": "Elika Etemad; Tab Atkins Jr.",
+      "title": "CSS Box Alignment Module Level 3",
+      "url": "https://drafts.csswg.org/css-align/"
+    },
+    {
+      "key": "CSS-ANIMATIONS-1",
+      "status": "normative",
+      "authors": "David Baron; et al",
+      "title": "CSS Animations Level 1",
+      "url": "https://drafts.csswg.org/css-animations/"
+    },
+    {
+      "key": "CSS-ANIMATIONS-2",
+      "status": "normative",
+      "authors": "David Baron; Brian Birtles",
+      "title": "CSS Animations Level 2",
+      "url": "https://drafts.csswg.org/css-animations-2/"
+    },
+    {
+      "key": "CSS-BACKGROUNDS-3",
+      "status": "normative",
+      "authors": "Elika Etemad; Brad Kemper",
+      "title": "CSS Backgrounds and Borders Module Level 3",
+      "url": "https://drafts.csswg.org/css-backgrounds/"
+    },
+    {
+      "key": "CSS-BORDERS-4",
+      "status": "normative",
+      "authors": "Elika Etemad; et al",
+      "title": "CSS Borders and Box Decorations Module Level 4",
+      "url": "https://drafts.csswg.org/css-borders-4/"
+    },
+    {
+      "key": "CSS-CASCADE-5",
+      "status": "normative",
+      "authors": "Elika Etemad; Miriam Suzanne; Tab Atkins Jr.",
+      "title": "CSS Cascading and Inheritance Level 5",
+      "url": "https://drafts.csswg.org/css-cascade-5/"
+    },
+    {
+      "key": "CSS-COLOR-4",
+      "status": "normative",
+      "authors": "Tab Atkins Jr.; Chris Lilley; Lea Verou",
+      "title": "CSS Color Module Level 4",
+      "url": "https://drafts.csswg.org/css-color-4/"
+    },
+    {
+      "key": "CSS-COLOR-5",
+      "status": "normative",
+      "authors": "Chris Lilley; Una Kravets; Lea Verou",
+      "title": "CSS Color Module Level 5",
+      "url": "https://drafts.csswg.org/css-color-5/"
+    },
+    {
+      "key": "CSS-CONDITIONAL-3",
+      "status": "normative",
+      "authors": "Chris Lilley; David Baron; Elika Etemad",
+      "title": "CSS Conditional Rules Module Level 3",
+      "url": "https://drafts.csswg.org/css-conditional-3/"
+    },
+    {
+      "key": "CSS-DISPLAY-3",
+      "status": "normative",
+      "authors": "Elika Etemad; Tab Atkins Jr.",
+      "title": "CSS Display Module Level 3",
+      "url": "https://drafts.csswg.org/css-display/"
+    },
+    {
+      "key": "CSS-DISPLAY-4",
+      "status": "normative",
+      "authors": "Elika Etemad; Tab Atkins Jr.",
+      "title": "CSS Display Module Level 4",
+      "url": "https://drafts.csswg.org/css-display-4/"
+    },
+    {
+      "key": "CSS-FLEXBOX-1",
+      "status": "normative",
+      "authors": "Elika Etemad; Tab Atkins Jr.; Rossen Atanassov",
+      "title": "CSS Flexible Box Layout Module Level 1",
+      "url": "https://drafts.csswg.org/css-flexbox/"
+    },
+    {
+      "key": "CSS-FLEXBOX-2",
+      "status": "normative",
+      "title": "CSS Flexible Box Layout Module Level 2",
+      "content": [
+        {
+          "kind": "link",
+          "href": "https://drafts.csswg.org/css-flexbox-2/",
+          "content": [
+            {
+              "kind": "cite",
+              "content": [
+                "CSS Flexible Box Layout Module Level 2"
+              ]
+            }
+          ]
+        },
+        ". Editor's Draft. URL: ",
+        {
+          "kind": "link",
+          "href": "https://drafts.csswg.org/css-flexbox-2/",
+          "content": [
+            "https://drafts.csswg.org/css-flexbox-2/"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "CSS-IMAGES-4",
+      "status": "normative",
+      "authors": "Elika Etemad; Tab Atkins Jr.; Lea Verou",
+      "title": "CSS Images Module Level 4",
+      "url": "https://drafts.csswg.org/css-images-4/"
+    },
+    {
+      "key": "CSS-MASKING-1",
+      "status": "normative",
+      "authors": "Dirk Schulze; Brian Birtles; Tab Atkins Jr.",
+      "title": "CSS Masking Module Level 1",
+      "url": "https://drafts.csswg.org/css-masking-1/"
+    },
+    {
+      "key": "CSS-PSEUDO-4",
+      "status": "normative",
+      "authors": "Elika Etemad; Alan Stearns",
+      "title": "CSS Pseudo-Elements Module Level 4",
+      "url": "https://drafts.csswg.org/css-pseudo-4/"
+    },
+    {
+      "key": "CSS-SIZE-ADJUST-1",
+      "status": "normative",
+      "title": "CSS Mobile Text Size Adjustment Module Level 1",
+      "content": [
+        {
+          "kind": "link",
+          "href": "https://drafts.csswg.org/css-size-adjust-1/",
+          "content": [
+            {
+              "kind": "cite",
+              "content": [
+                "CSS Mobile Text Size Adjustment Module Level 1"
+              ]
+            }
+          ]
+        },
+        ". Editor's Draft. URL: ",
+        {
+          "kind": "link",
+          "href": "https://drafts.csswg.org/css-size-adjust-1/",
+          "content": [
+            "https://drafts.csswg.org/css-size-adjust-1/"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "CSS-SIZING-3",
+      "status": "normative",
+      "authors": "Tab Atkins Jr.; Elika Etemad",
+      "title": "CSS Box Sizing Module Level 3",
+      "url": "https://drafts.csswg.org/css-sizing-3/"
+    },
+    {
+      "key": "CSS-SYNTAX-3",
+      "status": "normative",
+      "authors": "Tab Atkins Jr.; Simon Sapin",
+      "title": "CSS Syntax Module Level 3",
+      "url": "https://drafts.csswg.org/css-syntax/"
+    },
+    {
+      "key": "CSS-TRANSFORMS-1",
+      "status": "normative",
+      "authors": "Simon Fraser; et al",
+      "title": "CSS Transforms Module Level 1",
+      "url": "https://drafts.csswg.org/css-transforms/"
+    },
+    {
+      "key": "CSS-TRANSFORMS-2",
+      "status": "normative",
+      "authors": "Tab Atkins Jr.; et al",
+      "title": "CSS Transforms Module Level 2",
+      "url": "https://drafts.csswg.org/css-transforms-2/"
+    },
+    {
+      "key": "CSS-TRANSITIONS-1",
+      "status": "normative",
+      "authors": "Chris Marrin; et al",
+      "title": "CSS Transitions Module Level 1",
+      "url": "https://drafts.csswg.org/css-transitions/"
+    },
+    {
+      "key": "CSS-VALUES-4",
+      "status": "normative",
+      "authors": "Tab Atkins Jr.; Elika Etemad",
+      "title": "CSS Values and Units Module Level 4",
+      "url": "https://drafts.csswg.org/css-values-4/"
+    },
+    {
+      "key": "CSS3-IMAGES-20110217",
+      "status": "normative",
+      "authors": "Elika Etemad; Tab Atkins Jr.",
+      "title": "CSS Image Values and Replaced Content Module Level 3",
+      "url": "https://www.w3.org/TR/2011/WD-css3-images-20110217/"
+    },
+    {
+      "key": "DOM",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "DOM Standard",
+      "url": "https://dom.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "FETCH",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "Fetch Standard",
+      "url": "https://fetch.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "FILTER-EFFECTS-1",
+      "status": "normative",
+      "authors": "Dirk Schulze; Dean Jackson",
+      "title": "Filter Effects Module Level 1",
+      "url": "https://drafts.csswg.org/filter-effects-1/"
+    },
+    {
+      "key": "GEOMETRY-1",
+      "status": "normative",
+      "authors": "Sebastian Zartner; Yehonatan Daniv",
+      "title": "Geometry Interfaces Module Level 1",
+      "url": "https://drafts.csswg.org/geometry/"
+    },
+    {
+      "key": "HTML",
+      "status": "normative",
+      "authors": "Anne van Kesteren; et al",
+      "title": "HTML Standard",
+      "url": "https://html.spec.whatwg.org/multipage/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "HTTP-SEMANTICS",
+      "status": "normative",
+      "authors": "R. Fielding; M. Nottingham; J. Reschke",
+      "title": "HTTP Semantics",
+      "url": "https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html"
+    },
+    {
+      "key": "INFRA",
+      "status": "normative",
+      "authors": "Anne van Kesteren; Domenic Denicola",
+      "title": "Infra Standard",
+      "url": "https://infra.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "MEDIAQUERIES-4",
+      "status": "normative",
+      "authors": "Tab Atkins Jr.; Florian Rivoal",
+      "title": "Media Queries Level 4",
+      "url": "https://drafts.csswg.org/mediaqueries-4/"
+    },
+    {
+      "key": "MEDIAQUERIES-5",
+      "status": "normative",
+      "authors": "Tab Atkins Jr.; et al",
+      "title": "Media Queries Level 5",
+      "url": "https://drafts.csswg.org/mediaqueries-5/"
+    },
+    {
+      "key": "POINTEREVENTS2",
+      "status": "normative",
+      "authors": "Matt Brubeck; et al",
+      "title": "Pointer Events",
+      "url": "https://w3c.github.io/pointerevents/"
+    },
+    {
+      "key": "RFC2119",
+      "status": "normative",
+      "authors": "S. Bradner",
+      "title": "Key words for use in RFCs to Indicate Requirement Levels",
+      "url": "https://datatracker.ietf.org/doc/html/rfc2119",
+      "notes": [
+        "March 1997",
+        "Best Current Practice"
+      ]
+    },
+    {
+      "key": "SCREEN-ORIENTATION",
+      "status": "normative",
+      "authors": "Marcos Caceres",
+      "title": "Screen Orientation",
+      "url": "https://w3c.github.io/screen-orientation/"
+    },
+    {
+      "key": "SELECTORS-4",
+      "status": "normative",
+      "authors": "Elika Etemad; Tab Atkins Jr.",
+      "title": "Selectors Level 4",
+      "url": "https://drafts.csswg.org/selectors/"
+    },
+    {
+      "key": "SVG2",
+      "status": "normative",
+      "authors": "Amelia Bellamy-Royds; et al",
+      "title": "Scalable Vector Graphics (SVG) 2",
+      "url": "https://w3c.github.io/svgwg/svg2-draft/"
+    },
+    {
+      "key": "WEBIDL",
+      "status": "normative",
+      "authors": "Edgar Chen; Timothy Gu",
+      "title": "Web IDL Standard",
+      "url": "https://webidl.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "CSS-UI-4",
+      "status": "informative",
+      "authors": "Tab Atkins Jr.; Florian Rivoal",
+      "title": "CSS Basic User Interface Module Level 4",
+      "url": "https://drafts.csswg.org/css-ui-4/"
+    },
+    {
+      "key": "CSSOM-1",
+      "status": "informative",
+      "authors": "Daniel Glazman; Emilio Cobos Álvarez",
+      "title": "CSS Object Model (CSSOM)",
+      "url": "https://drafts.csswg.org/cssom/"
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "requirements": [
+    {
+      "id": "req-other-specs-1",
+      "section": "other-specs",
+      "level": "SHOULD",
+      "keywords": [
+        "should"
+      ],
+      "statement": "In general, specifications interact with and rely on a wide variety of other specifications. In certain circumstances, unfortunately, conflicting needs require a specification to violate the requirements of other specifications. When this occurs, a document using the Infra Standard should denote such transgressions as a willful violation, and note the reason for that violation."
+    },
+    {
+      "id": "req-privacy-1",
+      "section": "privacy",
+      "level": "SHOULD",
+      "keywords": [
+        "should"
+      ],
+      "statement": "Grouping requests in this manner, especially across multiple sites, can be used for malevolent purposes, e.g., governments combining information such as the person’s home address (determined from the addresses they use when getting driving directions on one site) with their apparent political affiliations (determined by examining the forum sites that they participate in) to determine whether the person should be prevented from voting in an election."
+    },
+    {
+      "id": "req-algorithm-conformance-1",
+      "section": "algorithm-conformance",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "Algorithms, and requirements phrased in the imperative as part of algorithms (such as \"strip any leading spaces\" or \"return false\") are to be interpreted with the meaning of the keyword (e.g., \"must\") used in introducing the algorithm or step. If no such keyword is used, must is implied."
+    },
+    {
+      "id": "req-algorithm-conformance-2",
+      "section": "algorithm-conformance",
+      "level": "MAY",
+      "keywords": [
+        "may"
+      ],
+      "statement": "Conformance requirements phrased as algorithms or specific steps may be implemented in any manner, so long as the end result is equivalent. (In particular, the algorithms are intended to be easy to follow, and not intended to be performant.)"
+    },
+    {
+      "id": "req-algorithm-limits-1",
+      "section": "algorithm-limits",
+      "level": "SHOULD NOT",
+      "keywords": [
+        "should not"
+      ],
+      "statement": "A document using the Infra Standard generally should not enforce specific limits on algorithm inputs with regards to their size, resource usage, or equivalent. This allows for competition among user agents and avoids constraining the potential computing needs of the future."
+    },
+    {
+      "id": "req-algorithm-limits-2",
+      "section": "algorithm-limits",
+      "level": "MAY",
+      "keywords": [
+        "may"
+      ],
+      "statement": "Nevertheless, user agents may impose implementation-defined limits on otherwise unconstrained inputs. E.g., to prevent denial of service attacks, to guard against running out of memory, or to work around platform-specific limitations."
+    },
+    {
+      "id": "req-algorithm-declaration-1",
+      "section": "algorithm-declaration",
+      "level": "SHOULD",
+      "keywords": [
+        "should",
+        "may"
+      ],
+      "statement": "Types should be included in algorithm declarations, but may be omitted if the parameter name is clear enough, or if they are otherwise clear from context. (For example, because the algorithm is a simple wrapper around another one.)"
+    },
+    {
+      "id": "req-algorithm-params-1",
+      "section": "algorithm-params",
+      "level": "MUST",
+      "keywords": [
+        "optional",
+        "must"
+      ],
+      "statement": "Algorithm parameters can be optional, in which case the algorithm declaration must list them as such, and list them after any non-optional parameters. They can either be given a default value, or the algorithm body can check whether or not the argument was given. Concretely, use the following forms:"
+    },
+    {
+      "id": "req-algorithm-params-2",
+      "section": "algorithm-params",
+      "level": "MAY",
+      "keywords": [
+        "optional"
+      ],
+      "statement": "… an optional [parameter] ([type]) …"
+    },
+    {
+      "id": "req-algorithm-params-3",
+      "section": "algorithm-params",
+      "level": "MAY",
+      "keywords": [
+        "optional"
+      ],
+      "statement": "The latter form does not use \"optional\", as a parameter with a default value is always optional."
+    },
+    {
+      "id": "req-algorithm-params-4",
+      "section": "algorithm-params",
+      "level": "MUST",
+      "keywords": [
+        "optional",
+        "must"
+      ],
+      "statement": "Optional boolean parameters must have a default value specified, and that default must be false."
+    },
+    {
+      "id": "req-algorithm-params-5",
+      "section": "algorithm-params",
+      "level": "MAY",
+      "keywords": [
+        "optional"
+      ],
+      "statement": "To call algorithms with such optional positional parameters, the optional argument values can be omitted, but only the trailing ones."
+    },
+    {
+      "id": "req-algorithm-params-6",
+      "section": "algorithm-params",
+      "level": "MAY",
+      "keywords": [
+        "optional"
+      ],
+      "statement": "Optional named parameters, instead of positional ones, can be used to increase clarity and flexibility at the call site. Such parameters are marked up as both variables and definitions, and linked to from their call sites."
+    },
+    {
+      "id": "req-algorithm-params-7",
+      "section": "algorithm-params",
+      "level": "MAY",
+      "keywords": [
+        "optional",
+        "may"
+      ],
+      "statement": "Non-optional named parameters may also be used, using the same convention of marking them up as both variables and definitions, and linking to them from call sites. This can improve clarity at the call sites."
+    },
+    {
+      "id": "req-variables-1",
+      "section": "variables",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "Variables must not be used before they are declared. Variables are block scoped. Variables must not be declared more than once per algorithm."
+    },
+    {
+      "id": "req-algorithm-conditional-abort-1",
+      "section": "algorithm-conditional-abort",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "To do this, state that a given series of steps will abort when a specific condition is reached. This indicates that the specified steps must be evaluated, not as-written, but by additionally inserting a step before each of them that evaluates condition, and if condition evaluates to true, skips the remaining steps."
+    },
+    {
+      "id": "req-algorithm-conditional-abort-2",
+      "section": "algorithm-conditional-abort",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "In such algorithms, the subsequent step can be annotated to run if aborted, in which case it must run if any of the preceding steps were skipped due to the condition of the preceding abort when step evaluated to true."
+    },
+    {
+      "id": "req-algorithm-conditional-statements-1",
+      "section": "algorithm-conditional-statements",
+      "level": "SHOULD",
+      "keywords": [
+        "should"
+      ],
+      "statement": "Algorithms with conditional statements should use the keywords \"if\", \"then\", and \"otherwise\"."
+    },
+    {
+      "id": "req-assertions-1",
+      "section": "assertions",
+      "level": "MUST",
+      "keywords": [
+        "must",
+        "should"
+      ],
+      "statement": "To improve readability, it can sometimes help to add assertions to algorithms, stating invariants. To do this, write \"Assert:\", followed by a statement that must be true. If the statement ends up being false that indicates an issue with the document using the Infra Standard that should be reported and addressed."
+    },
+    {
+      "id": "req-bytes-1",
+      "section": "bytes",
+      "level": "MAY",
+      "keywords": [
+        "may"
+      ],
+      "statement": "An ASCII byte is a byte in the range 0x00 (NUL) to 0x7F (DEL), inclusive. As illustrated, an ASCII byte, excluding 0x28 and 0x29, may be followed by the representation outlined in the Standard Code section of ASCII format for Network Interchange, between parentheses."
+    },
+    {
+      "id": "req-bytes-2",
+      "section": "bytes",
+      "level": "MAY",
+      "keywords": [
+        "may"
+      ],
+      "statement": "0x28 may be followed by \"(left parenthesis)\" and 0x29 by \"(right parenthesis)\"."
+    },
+    {
+      "id": "req-code-points-1",
+      "section": "code-points",
+      "level": "MAY",
+      "keywords": [
+        "may"
+      ],
+      "statement": "A code point may be followed by its name, by its rendered form between parentheses when it is not U+0028 or U+0029, or by both. Documents using the Infra Standard are encouraged to follow code points by their name when they cannot be rendered or are U+0028 or U+0029; otherwise, follow them by their rendered form between parentheses, for legibility."
+    },
+    {
+      "id": "req-strings-1",
+      "section": "strings",
+      "level": "MAY",
+      "keywords": [
+        "optional"
+      ],
+      "statement": "To concatenate list (a list of strings), given an optional separator (a string):"
+    },
+    {
+      "id": "req-lists-1",
+      "section": "lists",
+      "level": "MUST",
+      "keywords": [
+        "may",
+        "must"
+      ],
+      "statement": "For notational convenience, a multiple assignment syntax may be used to assign multiple variables to the list’s items, by surrounding the variables to be assigned with U+00AB («) and U+00BB (») (same as lists), and separating each variable name with U+002C (,). The list’s size must be the same as the number of variables to be assigned. Each variable given is then set to the value of the list’s item at the corresponding index."
+    },
+    {
+      "id": "req-lists-2",
+      "section": "lists",
+      "level": "SHOULD",
+      "keywords": [
+        "should"
+      ],
+      "statement": "When a list’s contents are not fully controlled, as is the case for lists from user input, the list’s size should be checked to ensure it is the expected size before list multiple assignment syntax is used."
+    },
+    {
+      "id": "req-lists-3",
+      "section": "lists",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "To sort in ascending order list (a list), given lessThanAlgo (a less than algorithm), is to create a new list sorted, containing the same items as list but sorted so that according to lessThanAlgo, each item is less than the one following it, if any. For items that sort the same (i.e., for which lessThanAlgo returns false for both comparisons), their relative order in sorted must be the same as it was in list."
+    },
+    {
+      "id": "req-lists-4",
+      "section": "lists",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "To sort in descending order list (a list), given lessThanAlgo (a less than algorithm), is to create a new list sorted, containing the same items as list but sorted so that according to lessThanAlgo, each item is less than the one preceding it, if any. For items that sort the same (i.e., for which lessThanAlgo returns false for both comparisons), their relative order in sorted must be the same as it was in list."
+    },
+    {
+      "id": "req-stacks-1",
+      "section": "stacks",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "Although stacks are lists, for each must not be used with them; instead, a combination of while and pop is more appropriate."
+    },
+    {
+      "id": "req-queues-1",
+      "section": "queues",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "Although queues are lists, for each must not be used with them; instead, a combination of while and dequeue is more appropriate."
+    },
+    {
+      "id": "req-sets-1",
+      "section": "sets",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "Some lists are designated as ordered sets. An ordered set is a list with the additional semantic that it must not contain two items that are equal."
+    },
+    {
+      "id": "req-maps-1",
+      "section": "maps",
+      "level": "MAY",
+      "keywords": [
+        "optional"
+      ],
+      "statement": "To get the value of an entry in map (an ordered map) given key and an optional default:"
+    },
+    {
+      "id": "req-maps-2",
+      "section": "maps",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "To sort in ascending order map (a map), given lessThanAlgo (a less than algorithm), is to create a new map sorted, containing the same entries as map but sorted so that according to lessThanAlgo, each entry is less than the one following it, if any. For entries that sort the same (i.e., for which lessThanAlgo returns false for both comparisons), their relative order in sorted must be the same as it was in map."
+    },
+    {
+      "id": "req-maps-3",
+      "section": "maps",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "To sort in descending order map (a map), given lessThanAlgo (a less than algorithm), is to create a new map sorted, containing the same entries as map but sorted so that according to lessThanAlgo, each entry is less than the one preceding it, if any. For entries that sort the same (i.e., for which lessThanAlgo returns false for both comparisons), their relative order in sorted must be the same as it was in map."
+    }
+  ]
+}

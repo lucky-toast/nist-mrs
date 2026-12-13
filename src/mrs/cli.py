@@ -15,7 +15,7 @@ def command_extract(arguments) -> int:
     written, unmodeled = bootstrap(Path(arguments.source).read_text(encoding="utf-8"), Path(arguments.partials))
     print(f"Wrote {len(written)} partial files to {arguments.partials}")
     if unmodeled:
-        print(f"Kept {len(unmodeled)} unmodeled elements as html fallbacks: {sorted(set(unmodeled))}")
+        print(f"Kept {len(unmodeled)} elements without a specific kind as generic elements: {sorted(set(unmodeled))}")
     return 0
 
 

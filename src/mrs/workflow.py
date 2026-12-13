@@ -49,7 +49,7 @@ def bootstrap(source_html: str, partials: Path) -> tuple[list[Path], list[str]]:
 
 def unmodeled_count(document: MrsDocument) -> int:
     blocks = [block for section in document.walk() for block in section.content]
-    return sum(1 for node in iter_inline(blocks) if node.get("kind") == "html")
+    return sum(1 for node in iter_inline(blocks) if node.get("kind") in ("html", "element"))
 
 
 def run_build(layout: SpecLayout, build_root: Path, log=print) -> BuildResult:
@@ -88,7 +88,7 @@ def run_build(layout: SpecLayout, build_root: Path, log=print) -> BuildResult:
     log("[3/5] Rendering HTML from the MRS only")
     mrs = MrsDocument(document)
     html = render(mrs)
-    log(f"    ✔ {len(list(mrs.walk()))} sections, {unmodeled_count(mrs)} unmodeled fallback blocks")
+    log(f"    ✔ {len(list(mrs.walk()))} sections, {unmodeled_count(mrs)} generic elements without a specific kind")
 
     log("[4/5] Post-processing")
     result = postprocess(html)

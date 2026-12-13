@@ -1,0 +1,796 @@
+{
+  "crossReferences": [
+    {
+      "href": "https://encoding.spec.whatwg.org/#concept-stream",
+      "term": "I/O queue",
+      "linkText": "i/o queue",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#encode-or-fail",
+      "term": "encode or fail",
+      "linkText": "encode or fail",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#encoding",
+      "term": "encoding",
+      "linkText": "encoding",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#get-an-encoder",
+      "term": "getting an encoder",
+      "linkText": "getting an encoder",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#get-an-output-encoding",
+      "term": "get an output encoding",
+      "linkText": "get an output encoding",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#iso-2022-jp",
+      "term": "ISO-2022-JP",
+      "linkText": "iso-2022-jp",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#iso-2022-jp-encoder",
+      "term": "ISO-2022-JP encoder",
+      "linkText": "iso-2022-jp encoder",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#shift_jis",
+      "term": "Shift_JIS",
+      "linkText": "shift_jis",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#utf-8",
+      "term": "UTF-8",
+      "linkText": "utf-8",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#utf-8-decode-without-bom",
+      "term": "UTF-8 decode without BOM",
+      "linkText": "utf-8 decode without bom",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#utf-8-decode-without-bom-or-fail",
+      "term": "UTF-8 decode without BOM or fail",
+      "linkText": "utf-8 decode without bom or fail",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://encoding.spec.whatwg.org/#utf-8-encode",
+      "term": "UTF-8 encode",
+      "linkText": "utf-8 encode",
+      "type": "dfn",
+      "spec": "encoding",
+      "biblioKey": "ENCODING"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#ascii-serialisation-of-an-origin",
+      "term": "serialization of an origin",
+      "linkText": "serialization of an origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin",
+      "term": "origin",
+      "linkText": "origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin-opaque",
+      "term": "opaque origin",
+      "linkText": "opaque origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin-tuple",
+      "term": "tuple origin",
+      "linkText": "tuple origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#extract-an-origin",
+      "term": "extract an origin",
+      "linkText": "extract an origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#same-origin",
+      "term": "same origin",
+      "linkText": "same origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#same-site",
+      "term": "same site",
+      "linkText": "same site",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/browsers.html#schemelessly-same-site",
+      "term": "schemelessly same site",
+      "linkText": "schemelessly same site",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-location-protocol",
+      "term": "protocol",
+      "linkText": "protocol",
+      "type": "attribute",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#hashchangeevent",
+      "term": "HashChangeEvent",
+      "linkText": "HashChangeEvent",
+      "type": "interface",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/nav-history-apis.html#location",
+      "term": "Location",
+      "linkText": "Location",
+      "type": "interface",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/server-sent-events.html#eventsource",
+      "term": "EventSource",
+      "linkText": "EventSource",
+      "type": "interface",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/system-state.html#dom-navigator-registerprotocolhandler",
+      "term": "registerProtocolHandler(scheme, url)",
+      "linkText": "registerProtocolHandler(scheme, url)",
+      "type": "method",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/webappapis.html#concept-settings-object-origin",
+      "term": "origin (for environment settings object)",
+      "linkText": "origin",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#128-bit-unsigned-integer",
+      "term": "128-bit unsigned integer",
+      "linkText": "128-bit unsigned integer",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#16-bit-unsigned-integer",
+      "term": "16-bit unsigned integer",
+      "linkText": "16-bit unsigned integer",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#32-bit-unsigned-integer",
+      "term": "32-bit unsigned integer",
+      "linkText": "32-bit unsigned integer",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-alpha",
+      "term": "ASCII alpha",
+      "linkText": "ascii alpha",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-alphanumeric",
+      "term": "ASCII alphanumeric",
+      "linkText": "ascii alphanumeric",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-byte",
+      "term": "ASCII byte",
+      "linkText": "ascii byte",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-case-insensitive",
+      "term": "ASCII case-insensitive",
+      "linkText": "ascii case-insensitive",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-code-point",
+      "term": "ASCII code point",
+      "linkText": "ascii code point",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-digit",
+      "term": "ASCII digit",
+      "linkText": "ascii digit",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-hex-digit",
+      "term": "ASCII hex digit",
+      "linkText": "ascii hex digit",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-lowercase",
+      "term": "ASCII lowercase",
+      "linkText": "ascii lowercase",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-string",
+      "term": "ASCII string",
+      "linkText": "ascii string",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-tab-or-newline",
+      "term": "ASCII tab or newline",
+      "linkText": "ascii tab or newline",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ascii-upper-hex-digit",
+      "term": "ASCII upper hex digit",
+      "linkText": "ascii upper hex digit",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#assert",
+      "term": "assert",
+      "linkText": "assert",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#byte",
+      "term": "byte",
+      "linkText": "byte",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#byte-sequence",
+      "term": "byte sequence",
+      "linkText": "byte sequence",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#byte-value",
+      "term": "value (for byte)",
+      "linkText": "value",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#c0-control",
+      "term": "c0 control",
+      "linkText": "c0 control",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#c0-control-or-space",
+      "term": "c0 control or space",
+      "linkText": "c0 control or space",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#code-point",
+      "term": "code point",
+      "linkText": "code point",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#code-point-substring-to-the-end-of-the-string",
+      "term": "code point substring to the end of the string",
+      "linkText": "code point substring to the end of the string",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#code-point-value",
+      "term": "value (for code point)",
+      "linkText": "value",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#code-unit-less-than",
+      "term": "code unit less than",
+      "linkText": "code unit less than",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#isomorphic-decode",
+      "term": "isomorphic decode",
+      "linkText": "isomorphic decode",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#iteration-break",
+      "term": "break",
+      "linkText": "break",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#iteration-continue",
+      "term": "continue",
+      "linkText": "continue",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list",
+      "term": "list",
+      "linkText": "list",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-append",
+      "term": "append",
+      "linkText": "append",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-clone",
+      "term": "clone",
+      "linkText": "clone",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-contain",
+      "term": "contain",
+      "linkText": "contain",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-empty",
+      "term": "empty",
+      "linkText": "empty",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-get-the-indices",
+      "term": "indices",
+      "linkText": "indices",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-is-empty",
+      "term": "is empty",
+      "linkText": "is empty",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-item",
+      "term": "item",
+      "linkText": "item",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-iterate",
+      "term": "for each (for list)",
+      "linkText": "for each",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-remove",
+      "term": "remove",
+      "linkText": "remove",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-size",
+      "term": "size",
+      "linkText": "size",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#list-sort-in-ascending-order",
+      "term": "sorting in ascending order",
+      "linkText": "sorting in ascending order",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#map-iterate",
+      "term": "for each (for map)",
+      "linkText": "for each",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#noncharacter",
+      "term": "noncharacter",
+      "linkText": "noncharacter",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#ordered-set",
+      "term": "set",
+      "linkText": "set",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#scalar-value",
+      "term": "scalar value",
+      "linkText": "scalar value",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#scalar-value-string",
+      "term": "scalar value string",
+      "linkText": "scalar value string",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#strictly-split",
+      "term": "strictly split",
+      "linkText": "strictly split",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#string",
+      "term": "string",
+      "linkText": "string",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#string-code-point-length",
+      "term": "code point length",
+      "linkText": "code point length",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#string-ends-with",
+      "term": "ends with",
+      "linkText": "ends with",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#string-length",
+      "term": "length",
+      "linkText": "length",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#string-starts-with",
+      "term": "starts with",
+      "linkText": "starts with",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#struct",
+      "term": "struct",
+      "linkText": "struct",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#surrogate",
+      "term": "surrogate",
+      "linkText": "surrogate",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://infra.spec.whatwg.org/#tuple",
+      "term": "tuple",
+      "linkText": "tuple",
+      "type": "dfn",
+      "spec": "infra",
+      "biblioKey": "INFRA"
+    },
+    {
+      "href": "https://tc39.es/ecma262/#sec-encodeuricomponent-uricomponent",
+      "term": "\"encodeURIComponent() [sic]\"",
+      "linkText": "\"encodeURIComponent() [sic]\"",
+      "type": "method",
+      "spec": "ecma-262",
+      "biblioKey": "ECMA-262"
+    },
+    {
+      "href": "https://w3c.github.io/FileAPI/#BlobURLStore",
+      "term": "blob URL store",
+      "linkText": "blob url store",
+      "type": "dfn",
+      "spec": "fileapi",
+      "biblioKey": "FILEAPI"
+    },
+    {
+      "href": "https://w3c.github.io/FileAPI/#blob-url-entry",
+      "term": "blob URL entry",
+      "linkText": "blob url entry",
+      "type": "dfn",
+      "spec": "fileapi",
+      "biblioKey": "FILEAPI"
+    },
+    {
+      "href": "https://w3c.github.io/FileAPI/#blob-url-entry-environment",
+      "term": "environment",
+      "linkText": "environment",
+      "type": "dfn",
+      "spec": "fileapi",
+      "biblioKey": "FILEAPI"
+    },
+    {
+      "href": "https://w3c.github.io/FileAPI/#blob-url-resolve",
+      "term": "resolve a blob URL",
+      "linkText": "resolve a blob url",
+      "type": "dfn",
+      "spec": "fileapi",
+      "biblioKey": "FILEAPI"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#LegacyWindowAlias",
+      "term": "LegacyWindowAlias",
+      "linkText": "LegacyWindowAlias",
+      "type": "extended-attribute",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#SameObject",
+      "term": "SameObject",
+      "linkText": "SameObject",
+      "type": "extended-attribute",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#dfn-iterable",
+      "term": "iterable",
+      "linkText": "iterable",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#dfn-throw",
+      "term": "throw",
+      "linkText": "throw",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#dfn-value-pairs-to-iterate-over",
+      "term": "value pairs to iterate over",
+      "linkText": "value pairs to iterate over",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#exceptiondef-typeerror",
+      "term": "TypeError",
+      "linkText": "TypeError",
+      "type": "exception",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-USVString",
+      "term": "USVString",
+      "linkText": "USVString",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-boolean",
+      "term": "boolean",
+      "linkText": "boolean",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-record",
+      "term": "record",
+      "linkText": "record",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-sequence",
+      "term": "sequence",
+      "linkText": "sequence",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-undefined",
+      "term": "undefined",
+      "linkText": "undefined",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#idl-unsigned-long",
+      "term": "unsigned long",
+      "linkText": "unsigned long",
+      "type": "interface",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://webidl.spec.whatwg.org/#this",
+      "term": "this",
+      "linkText": "this",
+      "type": "dfn",
+      "spec": "webidl",
+      "biblioKey": "WEBIDL"
+    },
+    {
+      "href": "https://www.unicode.org/reports/tr46/#ToASCII",
+      "term": "ToASCII",
+      "linkText": "ToASCII",
+      "type": "abstract-op",
+      "spec": "uts46",
+      "biblioKey": "UTS46"
+    },
+    {
+      "href": "https://www.unicode.org/reports/tr46/#ToUnicode",
+      "term": "ToUnicode",
+      "linkText": "ToUnicode",
+      "type": "abstract-op",
+      "spec": "uts46",
+      "biblioKey": "UTS46"
+    }
+  ]
+}

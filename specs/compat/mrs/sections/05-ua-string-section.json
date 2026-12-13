@@ -1,0 +1,2047 @@
+{
+  "id": "ua-string-section",
+  "title": [
+    "The User-Agent String"
+  ],
+  "number": "5",
+  "content": [
+    {
+      "kind": "element",
+      "tag": "em",
+      "content": [
+        {
+          "kind": "inline",
+          "content": [
+            "This section is non-normative."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The ",
+        {
+          "kind": "code",
+          "content": [
+            "User-Agent"
+          ]
+        },
+        " header field syntax is formally defined by ",
+        {
+          "kind": "biblioRef",
+          "key": "HTTP-SEMANTICS"
+        },
+        " and provides SHOULD-level guidance on its value. This section describes the ",
+        {
+          "kind": "code",
+          "content": [
+            "User-Agent"
+          ]
+        },
+        " patterns found in the so-called major web browsers, but much of it will apply to other browsers with a shared heritage (i.e., forks and embedders) as well as any ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#user-agent",
+          "linkType": "dfn",
+          "content": [
+            "user agent"
+          ]
+        },
+        " in the more general sense that send a ",
+        {
+          "kind": "code",
+          "content": [
+            "User-Agent"
+          ]
+        },
+        " ",
+        {
+          "kind": "xref",
+          "href": "https://fetch.spec.whatwg.org/#concept-header",
+          "linkType": "dfn",
+          "content": [
+            "header"
+          ]
+        },
+        "."
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "ua-string-patterns",
+      "title": [
+        "User-Agent Tokens"
+      ],
+      "number": "5.1",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "A User-Agent ",
+            {
+              "kind": "dfn",
+              "id": "token",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "token"
+              ]
+            },
+            " is a string that represents an abstraction over a semantic unit in the ",
+            {
+              "kind": "code",
+              "content": [
+                "User-Agent"
+              ]
+            },
+            " string. This document formalizes a ",
+            {
+              "kind": "xref",
+              "href": "#token",
+              "linkType": "dfn",
+              "content": [
+                "token"
+              ]
+            },
+            " as a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#string",
+              "linkType": "dfn",
+              "content": [
+                "string"
+              ]
+            },
+            " that begins with an opening bracket \"<\" and ends with a closing \">\" bracket, e.g., ",
+            {
+              "kind": "code",
+              "content": [
+                "<version>"
+              ]
+            },
+            ". A ",
+            {
+              "kind": "xref",
+              "href": "#token",
+              "linkType": "dfn",
+              "content": [
+                "token"
+              ]
+            },
+            " may also contain other ",
+            {
+              "kind": "xref",
+              "href": "#token",
+              "linkType": "dfn",
+              "content": [
+                "tokens"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "A User-Agent ",
+            {
+              "kind": "dfn",
+              "id": "constant",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "constant"
+              ]
+            },
+            " is a ",
+            {
+              "kind": "xref",
+              "href": "https://infra.spec.whatwg.org/#string",
+              "linkType": "dfn",
+              "content": [
+                "string"
+              ]
+            },
+            " whose value does not change."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "When a ",
+            {
+              "kind": "xref",
+              "href": "#token",
+              "linkType": "dfn",
+              "content": [
+                "token"
+              ]
+            },
+            "’s value is made up from one or more ",
+            {
+              "kind": "xref",
+              "href": "#token",
+              "linkType": "dfn",
+              "content": [
+                "tokens"
+              ]
+            },
+            ", and optionally ",
+            {
+              "kind": "xref",
+              "href": "#constant",
+              "linkType": "dfn",
+              "content": [
+                "constants"
+              ]
+            },
+            ", it is said to ",
+            {
+              "kind": "dfn",
+              "id": "decompose",
+              "dfnType": "dfn",
+              "export": false,
+              "content": [
+                "decompose"
+              ]
+            },
+            " to those ",
+            {
+              "kind": "xref",
+              "href": "#token",
+              "linkType": "dfn",
+              "content": [
+                "tokens"
+              ]
+            },
+            " and ",
+            {
+              "kind": "xref",
+              "href": "#constant",
+              "linkType": "dfn",
+              "content": [
+                "constants"
+              ]
+            },
+            "."
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "ua-string-token-reference",
+          "title": [
+            "User-Agent Token Reference"
+          ],
+          "number": "5.1.1",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "This is a non-exhaustive list of common User-Agent ",
+                {
+                  "kind": "xref",
+                  "href": "#token",
+                  "linkType": "dfn",
+                  "content": [
+                    "tokens"
+                  ]
+                },
+                "."
+              ]
+            },
+            {
+              "kind": "table",
+              "groups": [
+                {
+                  "group": "thead",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": true,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Tokens"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": true,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Description"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "group": "tbody",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "devicecompat",
+                                      "dfnType": "dfn",
+                                      "export": true,
+                                      "content": [
+                                        "deviceCompat"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Represents the form-factor of the device. Primarily this is \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Mobile "
+                                  ]
+                                },
+                                "\", or just the empty string, for Desktop or non-mobile devices. Some browsers have also sent token values such as \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Tablet"
+                                  ]
+                                },
+                                "\", \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "TV"
+                                  ]
+                                },
+                                "\", \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Mobile VR"
+                                  ]
+                                },
+                                "\", etc., or included build information as well."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "majorversion",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "content": [
+                                        "majorVersion"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Represents the browser’s major version number."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "minorversion",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "content": [
+                                        "minorVersion"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Represents the browser’s non-major version numbers."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "oscpu",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "content": [
+                                        "oscpu"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Represents the device operating system and (optionally) CPU architecture."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "platform",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "content": [
+                                        "platform"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Represents the underlying device platform."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "ua-string-meta-structure",
+      "title": [
+        "Meta Structure"
+      ],
+      "number": "5.2",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "The User-Agent strings that follow share the common meta structure:"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "\"",
+            {
+              "kind": "code",
+              "content": [
+                "Mozilla/5.0"
+              ]
+            },
+            " (",
+            {
+              "kind": "code",
+              "content": [
+                "a"
+              ]
+            },
+            ") ",
+            {
+              "kind": "code",
+              "content": [
+                "b"
+              ]
+            },
+            "\""
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Where ",
+            {
+              "kind": "code",
+              "content": [
+                "a"
+              ]
+            },
+            " is one or more ",
+            {
+              "kind": "xref",
+              "href": "#token",
+              "linkType": "dfn",
+              "content": [
+                "tokens"
+              ]
+            },
+            " representing device information and ",
+            {
+              "kind": "code",
+              "content": [
+                "b"
+              ]
+            },
+            " is one or more ",
+            {
+              "kind": "xref",
+              "href": "#token",
+              "linkType": "dfn",
+              "content": [
+                "tokens"
+              ]
+            },
+            " representing browser information."
+          ]
+        }
+      ],
+      "sections": []
+    },
+    {
+      "id": "ua-string-chrome",
+      "title": [
+        "Chrome"
+      ],
+      "number": "5.3",
+      "content": [],
+      "sections": [
+        {
+          "id": "ua-string-pattern-chrome",
+          "title": [
+            "Chrome User-Agent pattern"
+          ],
+          "number": "5.3.1",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "\"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "Mozilla/5.0 (<",
+                    {
+                      "kind": "xref",
+                      "href": "#chrome-unifiedplatform",
+                      "linkType": "dfn",
+                      "content": [
+                        "unifiedPlatform"
+                      ]
+                    },
+                    ">) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/<",
+                    {
+                      "kind": "xref",
+                      "href": "#majorversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "majorVersion"
+                      ]
+                    },
+                    ">.0.0.0 <",
+                    {
+                      "kind": "xref",
+                      "href": "#devicecompat",
+                      "linkType": "dfn",
+                      "content": [
+                        "deviceCompat"
+                      ]
+                    },
+                    ">Safari/537.36"
+                  ]
+                },
+                "\""
+              ]
+            },
+            {
+              "kind": "container",
+              "class": "example",
+              "id": "chrome-ua-examples",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "strong",
+                      "content": [
+                        "Desktop"
+                      ]
+                    },
+                    ": \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "Mozilla/5.0 (",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "Macintosh; Intel Mac OS X 10_15_7"
+                          ]
+                        },
+                        ") AppleWebKit/537.36 (KHTML, like Gecko) Chrome/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "110"
+                          ]
+                        },
+                        ".0.0.0 Safari/537.36"
+                      ]
+                    },
+                    "\""
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "strong",
+                      "content": [
+                        "Mobile"
+                      ]
+                    },
+                    ": \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "Mozilla/5.0 (",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "Linux; Android 10; K"
+                          ]
+                        },
+                        ") AppleWebKit/537.36 (KHTML, like Gecko) Chrome/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "110"
+                          ]
+                        },
+                        ".0.0.0 ",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "Mobile"
+                          ]
+                        },
+                        " Safari/537.36"
+                      ]
+                    },
+                    "\""
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "ua-string-tokens-chrome",
+          "title": [
+            "Chrome-specific tokens"
+          ],
+          "number": "5.3.2",
+          "content": [
+            {
+              "kind": "table",
+              "groups": [
+                {
+                  "group": "thead",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": true,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Tokens"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": true,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Description"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "group": "tbody",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "chrome-unifiedplatform",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "attrs": {
+                                        "data-dfn-for": "chrome"
+                                      },
+                                      "content": [
+                                        "unifiedPlatform"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Per-platform ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#constant",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "constant"
+                                  ]
+                                },
+                                " that is one of the following values:"
+                              ]
+                            },
+                            {
+                              "kind": "paragraph",
+                              "content": [
+                                "\"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Linux; Android 10; K"
+                                  ]
+                                },
+                                "\"",
+                                {
+                                  "kind": "br"
+                                },
+                                " \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Windows NT 10.0; Win64; x64"
+                                  ]
+                                },
+                                "\"",
+                                {
+                                  "kind": "br"
+                                },
+                                " \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Macintosh; Intel Mac OS X 10_15_7"
+                                  ]
+                                },
+                                "\"",
+                                {
+                                  "kind": "br"
+                                },
+                                " \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "X11; Linux x86_64"
+                                  ]
+                                },
+                                "\"",
+                                {
+                                  "kind": "br"
+                                },
+                                " \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "X11; CrOS x86_64 14541.0.0"
+                                  ]
+                                },
+                                "\"",
+                                {
+                                  "kind": "br"
+                                },
+                                " \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Fuchsia"
+                                  ]
+                                },
+                                "\"",
+                                {
+                                  "kind": "br"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "ua-string-firefox",
+      "title": [
+        "Firefox"
+      ],
+      "number": "5.4",
+      "content": [],
+      "sections": [
+        {
+          "id": "ua-string-pattern-firefox",
+          "title": [
+            "Firefox User-Agent pattern"
+          ],
+          "number": "5.4.1",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "\"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "Mozilla/5.0 (<",
+                    {
+                      "kind": "xref",
+                      "href": "#firefoxplatform",
+                      "linkType": "dfn",
+                      "content": [
+                        "firefoxPlatform"
+                      ]
+                    },
+                    ">; rv: <",
+                    {
+                      "kind": "xref",
+                      "href": "#firefoxversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "firefoxVersion"
+                      ]
+                    },
+                    ">) Gecko/<",
+                    {
+                      "kind": "xref",
+                      "href": "#geckoversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "geckoVersion"
+                      ]
+                    },
+                    "> Firefox/<",
+                    {
+                      "kind": "xref",
+                      "href": "#firefoxversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "firefoxVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                "\""
+              ]
+            },
+            {
+              "kind": "container",
+              "class": "example",
+              "id": "firefox-ua-examples",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "strong",
+                      "content": [
+                        "Desktop"
+                      ]
+                    },
+                    ": \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "Mozilla/5.0 (",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "Windows NT 10.0"
+                          ]
+                        },
+                        "; ",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "Win64; x64;"
+                          ]
+                        },
+                        " rv:",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "100"
+                          ]
+                        },
+                        ".0) Gecko/20100101 Firefox/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "100"
+                          ]
+                        },
+                        ".0"
+                      ]
+                    },
+                    "\""
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "strong",
+                      "content": [
+                        "Mobile"
+                      ]
+                    },
+                    ": \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "Mozilla/5.0 (",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "Android 10"
+                          ]
+                        },
+                        "; ",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "Mobile;"
+                          ]
+                        },
+                        " rv:",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "100"
+                          ]
+                        },
+                        ".0) Gecko/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "100"
+                          ]
+                        },
+                        ".0 Firefox/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "100"
+                          ]
+                        },
+                        ".0"
+                      ]
+                    },
+                    "\""
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "ua-string-tokens-firefox",
+          "title": [
+            "Firefox-specific tokens"
+          ],
+          "number": "5.4.2",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "dfn",
+                      "id": "firefoxversion",
+                      "dfnType": "dfn",
+                      "export": false,
+                      "content": [
+                        "firefoxVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "xref",
+                  "href": "#decompose",
+                  "linkType": "dfn",
+                  "content": [
+                    "decomposes"
+                  ]
+                },
+                " to the following:"
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "\"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "xref",
+                      "href": "#majorversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "majorVersion"
+                      ]
+                    },
+                    ">.0"
+                  ]
+                },
+                "\""
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "In Firefox on desktop platforms (Windows, macOS, Linux, etc.), ",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "dfn",
+                      "id": "geckoversion",
+                      "dfnType": "dfn",
+                      "export": false,
+                      "content": [
+                        "geckoVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                " is the frozen build date \"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "20100101"
+                  ]
+                },
+                "\". In Firefox for Android, ",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "xref",
+                      "href": "#geckoversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "geckoVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                " is the same value as ",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "xref",
+                      "href": "#firefoxversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "firefoxVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                "."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "dfn",
+                      "id": "firefoxplatform",
+                      "dfnType": "dfn",
+                      "export": false,
+                      "content": [
+                        "firefoxPlatform"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "xref",
+                  "href": "#decompose",
+                  "linkType": "dfn",
+                  "content": [
+                    "decomposes"
+                  ]
+                },
+                " to the following:"
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "On desktop platforms, \"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "xref",
+                      "href": "#platform",
+                      "linkType": "dfn",
+                      "content": [
+                        "platform"
+                      ]
+                    },
+                    ">; <",
+                    {
+                      "kind": "xref",
+                      "href": "#oscpu",
+                      "linkType": "dfn",
+                      "content": [
+                        "oscpu"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                "\"."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "On Firefox for Android, \"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "xref",
+                      "href": "#platform",
+                      "linkType": "dfn",
+                      "content": [
+                        "platform"
+                      ]
+                    },
+                    ">; <",
+                    {
+                      "kind": "xref",
+                      "href": "#firefox-devicecompat",
+                      "linkType": "dfn",
+                      "content": [
+                        "deviceCompat"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                "\"."
+              ]
+            },
+            {
+              "kind": "table",
+              "groups": [
+                {
+                  "group": "thead",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": true,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Tokens"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": true,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Description"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "group": "tbody",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "firefox-devicecompat",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "attrs": {
+                                        "data-dfn-for": "firefox"
+                                      },
+                                      "content": [
+                                        "deviceCompat"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "The string \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "Mobile"
+                                  ]
+                                },
+                                "\", without any leading or trailing spaces."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    },
+    {
+      "id": "ua-string-safari",
+      "title": [
+        "Safari"
+      ],
+      "number": "5.5",
+      "content": [],
+      "sections": [
+        {
+          "id": "ua-string-pattern-safari",
+          "title": [
+            "Safari User-Agent pattern"
+          ],
+          "number": "5.5.1",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "\"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "Mozilla/5.0 (<",
+                    {
+                      "kind": "xref",
+                      "href": "#safariplatform",
+                      "linkType": "dfn",
+                      "content": [
+                        "safariPlatform"
+                      ]
+                    },
+                    ">) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/<",
+                    {
+                      "kind": "xref",
+                      "href": "#safariversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "safariVersion"
+                      ]
+                    },
+                    "> <",
+                    {
+                      "kind": "xref",
+                      "href": "#devicecompat",
+                      "linkType": "dfn",
+                      "content": [
+                        "deviceCompat"
+                      ]
+                    },
+                    "> Safari/<",
+                    {
+                      "kind": "xref",
+                      "href": "#webkitversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "webkitVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                "\""
+              ]
+            },
+            {
+              "kind": "container",
+              "class": "example",
+              "id": "safari-ua-examples",
+              "content": [
+                {
+                  "kind": "inline",
+                  "content": [
+                    {
+                      "kind": "strong",
+                      "content": [
+                        "Desktop"
+                      ]
+                    },
+                    ": \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "15.6"
+                          ]
+                        },
+                        " Safari/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "605.1.15"
+                          ]
+                        }
+                      ]
+                    },
+                    "\""
+                  ]
+                },
+                {
+                  "kind": "paragraph",
+                  "content": [
+                    {
+                      "kind": "strong",
+                      "content": [
+                        "Mobile"
+                      ]
+                    },
+                    ": \"",
+                    {
+                      "kind": "code",
+                      "content": [
+                        "Mozilla/5.0 (",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "iPhone"
+                          ]
+                        },
+                        "; CPU ",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "iPhone OS"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "15_6"
+                          ]
+                        },
+                        " like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "15.6"
+                          ]
+                        },
+                        " ",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "Mobile/15E148"
+                          ]
+                        },
+                        " Safari/",
+                        {
+                          "kind": "mark",
+                          "content": [
+                            "604.1"
+                          ]
+                        },
+                        "\""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        },
+        {
+          "id": "ua-string-tokens-safari",
+          "title": [
+            "Safari-specific tokens"
+          ],
+          "number": "5.5.2",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "dfn",
+                      "id": "safariversion",
+                      "dfnType": "dfn",
+                      "export": false,
+                      "content": [
+                        "safariVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "xref",
+                  "href": "#decompose",
+                  "linkType": "dfn",
+                  "content": [
+                    "decomposes"
+                  ]
+                },
+                " to the following:"
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "\"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "xref",
+                      "href": "#majorversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "majorVersion"
+                      ]
+                    },
+                    ">.<",
+                    {
+                      "kind": "xref",
+                      "href": "#minorversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "minorVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                "\", where ",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "xref",
+                      "href": "#minorversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "minorVersion"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                " is a single digit."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "dfn",
+                      "id": "safariplatform",
+                      "dfnType": "dfn",
+                      "export": false,
+                      "content": [
+                        "safariPlatform"
+                      ]
+                    },
+                    ">"
+                  ]
+                },
+                " ",
+                {
+                  "kind": "xref",
+                  "href": "#decompose",
+                  "linkType": "dfn",
+                  "content": [
+                    "decomposes"
+                  ]
+                },
+                " to the following:"
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "On desktop and larger iPad form factors, the ",
+                {
+                  "kind": "xref",
+                  "href": "#constant",
+                  "linkType": "dfn",
+                  "content": [
+                    "constant"
+                  ]
+                },
+                " \"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "Macintosh; Intel Mac OS X 10_15_7"
+                  ]
+                },
+                "\"."
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "content": [
+                "On mobile platforms, including smaller iPad form factors \"",
+                {
+                  "kind": "code",
+                  "content": [
+                    "<",
+                    {
+                      "kind": "xref",
+                      "href": "#appleproduct",
+                      "linkType": "dfn",
+                      "content": [
+                        "appleProduct"
+                      ]
+                    },
+                    ">; CPU <",
+                    {
+                      "kind": "xref",
+                      "href": "#mobileosname",
+                      "linkType": "dfn",
+                      "content": [
+                        "mobileOSName"
+                      ]
+                    },
+                    "> <",
+                    {
+                      "kind": "xref",
+                      "href": "#iosversion",
+                      "linkType": "dfn",
+                      "content": [
+                        "iOSVersion"
+                      ]
+                    },
+                    "> like Mac OS X"
+                  ]
+                },
+                "\"."
+              ]
+            },
+            {
+              "kind": "table",
+              "groups": [
+                {
+                  "group": "thead",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": true,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Tokens"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": true,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Description"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "group": "tbody",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "appleproduct",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "content": [
+                                        "appleProduct"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Represents the marketing product name of the mobile device, which is one of \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "iPad"
+                                  ]
+                                },
+                                "\", \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "iPhone"
+                                  ]
+                                },
+                                "\", and \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "iPod"
+                                  ]
+                                },
+                                "\"."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "iosversion",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "content": [
+                                        "iOSVersion"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Represents the iOS version number, delimited by an underscore (",
+                                {
+                                  "kind": "link",
+                                  "href": "https://github.com/WebKit/WebKit/blob/8afe31a018b11741abdf9b4d5bb973d7c1d9ff05/Source/WebCore/platform/cocoa/UserAgentCocoa.mm#L35-L37",
+                                  "content": [
+                                    " for historical compatibility reasons"
+                                  ]
+                                },
+                                ")."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "mobileosname",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "content": [
+                                        "mobileOSName"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "A ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#constant",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "constant"
+                                  ]
+                                },
+                                " that is one of two values: \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "OS"
+                                  ]
+                                },
+                                "\" (for iPad-like devices) or \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "iPhone OS"
+                                  ]
+                                },
+                                "\" (non-iPad-like devices)."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "<",
+                                    {
+                                      "kind": "dfn",
+                                      "id": "webkitversion",
+                                      "dfnType": "dfn",
+                                      "export": false,
+                                      "content": [
+                                        "webkitVersion"
+                                      ]
+                                    },
+                                    ">"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "A ",
+                                {
+                                  "kind": "xref",
+                                  "href": "#constant",
+                                  "linkType": "dfn",
+                                  "content": [
+                                    "constant"
+                                  ]
+                                },
+                                " that is one of two values: \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "605.1.15"
+                                  ]
+                                },
+                                "\" (for larger devices, including non-mini iPad) or \"",
+                                {
+                                  "kind": "code",
+                                  "content": [
+                                    "604.1"
+                                  ]
+                                },
+                                "\" (for smaller mobile devices, including iPad mini)."
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sections": []
+        }
+      ]
+    }
+  ]
+}

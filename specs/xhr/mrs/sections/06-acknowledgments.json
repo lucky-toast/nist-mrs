@@ -1,0 +1,125 @@
+{
+  "id": "acknowledgments",
+  "title": [
+    "Acknowledgments"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "Thanks to Addison Phillips, Adrian Bateman, Ahmed Kamel, Alan Thomas, Alex Hopmann, Alex Vincent, Alexey Proskuryakov, Ali Alabbas, Andrea Marchesini, Asbjørn Ulsberg, Bertrand Guay-Paquet, Björn Höhrmann, Boris Zbarsky, Caitlin Potter, Cameron McCormack, 白丞祐 (Cheng-You Bai), Chris Marrin, Christophe Jolif, Charles McCathieNevile, Chirag S Kumar, Dan Winship, David Andersson, David Flanagan, David Håsäther, David Levin, Dean Jackson, Denis Sureau, Domenic Denicola, Dominik Röttsches, Doug Schepers, Douglas Livingstone, Elliott Sprehn, Elliotte Harold, Eric Lawrence, Eric Uhrhane, Erik Arvidsson, Erik Dahlström, Feras Moussa, Gideon Cohn, Glenn Adams, Gorm Haug Eriksen, Gregory Terzian, Håkon Wium Lie, Hallvord R. M. Steen, Henri Sivonen, Hiroshige Hayashizaki, Huub Schaeks, Ian Clelland, Ian Davis, Ian Hickson, Ivan Herman, Jake Archibald, Jared Jacobs, Jarred Nicholls, Jeff Walden, Jens Lindström, Jim Deegan, Jim Ley, Joe Farro, Jonas Sicking, Julian Reschke, 송정기 (Jungkee Song), 呂康豪 (Kang-Hao Lu), Karl Dubost, Keith Yeung, 田村健人 (Kent TAMURA), Lachlan Hunt, Maciej Stachowiak, Magnus Kristiansen, Manish Goregaokar, Marc Hadley, Marcos Caceres, Mark Baker, Mark Birbeck, Mark Nottingham, Mark S. Miller, Martin Hassman, Mike Pennisi, Mohamed Zergaoui, Ms2ger, Noam Rosenthal, Odin Hørthe Omdal, Olli Pettay, Pawel Glowacki, Peter Michaux, Philip Jägenstedt, Philip Taylor, Rashika Jaggi, Robin Berjon, Rune ",
+        {
+          "kind": "span",
+          "attrs": {
+            "title": "Fabulous"
+          },
+          "content": [
+            "F."
+          ]
+        },
+        " Halvorsen, Ruud Steltenpool, Ryo Onodera, Sam Sneddon, Sergiu Dumitriu, Shivakumar Jagalur Matt, Sigbjørn Finne, Simon Pieters, Stewart Brodie, Sunava Dutta, Takeshi Kurosawa, Takeshi Yoshino, Thomas Roessler, Thomas Wisniewski, Tom Magliery, Travis Leithead, triple-underscore, Yaron Tausky, Yehuda Katz, Youenn Fablet, and Zhenbin Xu for their contributions to this standard."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Special thanks to the Microsoft employees who first implemented the ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#xmlhttprequest",
+              "linkType": "idl",
+              "content": [
+                "XMLHttpRequest"
+              ]
+            }
+          ]
+        },
+        " interface, which was first widely deployed by the Windows Internet Explorer browser."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Special thanks to Ian Hickson for drafting an initial version of this specification in the HTML Standard (then Web Applications 1.0). ",
+        {
+          "kind": "biblioRef",
+          "key": "HTML"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Special thanks to the W3C SVG WG for drafting the original ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "#progressevent",
+              "linkType": "idl",
+              "content": [
+                "ProgressEvent"
+              ]
+            }
+          ]
+        },
+        " class as part of the ",
+        {
+          "kind": "link",
+          "href": "https://www.w3.org/TR/2008/REC-SVGTiny12-20081222/svgudom.html",
+          "content": [
+            "SVG Micro DOM"
+          ]
+        },
+        "."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This standard is written by ",
+        {
+          "kind": "link",
+          "href": "https://annevankesteren.nl/",
+          "attrs": {
+            "lang": "nl"
+          },
+          "content": [
+            "Anne van Kesteren"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "https://www.apple.com/",
+          "content": [
+            "Apple"
+          ]
+        },
+        ", ",
+        {
+          "kind": "link",
+          "href": "mailto:annevk@annevk.nl",
+          "content": [
+            "annevk@annevk.nl"
+          ]
+        },
+        ")."
+      ]
+    }
+  ],
+  "sections": []
+}

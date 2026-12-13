@@ -1,0 +1,50 @@
+{
+  "requirements": [
+    {
+      "id": "req-garbage-collection-1",
+      "section": "garbage-collection",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "An XMLHttpRequest object must not be garbage collected if its state is either opened with send() invoked being true, headers received, or loading, and it has one or more event listeners registered whose type is one of readystatechange, progress, abort, error, load, timeout, and loadend."
+    },
+    {
+      "id": "req-garbage-collection-2",
+      "section": "garbage-collection",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "If an XMLHttpRequest object is garbage collected while its connection is still open, the user agent must terminate the XMLHttpRequest object’s fetch controller."
+    },
+    {
+      "id": "req-event-handlers-1",
+      "section": "event-handlers",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "The following are the event handlers (and their corresponding event handler event types) that must be supported on objects implementing an interface that inherits from XMLHttpRequestEventTarget as attributes:"
+    },
+    {
+      "id": "req-event-handlers-2",
+      "section": "event-handlers",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "The following is the event handler (and its corresponding event handler event type) that must be supported as attribute solely by the XMLHttpRequest object:"
+    },
+    {
+      "id": "req-the-open()-method-1",
+      "section": "the-open()-method",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not",
+        "may"
+      ],
+      "statement": "Synchronous XMLHttpRequest outside of workers is in the process of being removed from the web platform as it has detrimental effects to the end user’s experience. (This is a long process that takes many years.) Developers must not pass false for the async argument when the current global object is a Window object. User agents are strongly encouraged to warn about such usage in developer tools and may experiment with throwing an \"InvalidAccessError\" DOMException when it occurs."
+    }
+  ]
+}

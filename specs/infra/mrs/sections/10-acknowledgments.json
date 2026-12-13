@@ -1,0 +1,75 @@
+{
+  "id": "acknowledgments",
+  "title": [
+    "Acknowledgments"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "Many thanks to Addison Phillips, Andreu Botella, Aryeh Gregor, Ben Kelly, Chris Rebert, Daniel Ehrenberg, Dominic Farolino, Gabriel Pivovarov, Ian Hickson, Jakob Ackermann, Jake Archibald, Jeff Hodges, Jeffrey Yasskin, Jungkee Song, Leonid Vasilyev, Maciej Stachowiak, Malika Aubakirova, Martin Thomson, Michael™ Smith, Mike West, Mike Taylor, Ms2ger, Noam Rosenthal, Pavel \"Al Arz\" Kurochkin, Philip Jägenstedt, Rashaun \"Snuggs\" Stovall, Sergey Shekyan, Simon Pieters, Tab Atkins, Tobie Langel, triple-underscore, Wolf Lammen, and Xue Fuqiao for being awesome!"
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This standard is written by ",
+        {
+          "kind": "link",
+          "href": "https://annevankesteren.nl/",
+          "attrs": {
+            "lang": "nl"
+          },
+          "content": [
+            "Anne van Kesteren"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "https://www.apple.com/",
+          "content": [
+            "Apple"
+          ]
+        },
+        ", ",
+        {
+          "kind": "link",
+          "href": "mailto:annevk@annevk.nl",
+          "content": [
+            "annevk@annevk.nl"
+          ]
+        },
+        ") and ",
+        {
+          "kind": "link",
+          "href": "https://domenic.me/",
+          "content": [
+            "Domenic Denicola"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "https://www.google.com/",
+          "content": [
+            "Google"
+          ]
+        },
+        ", ",
+        {
+          "kind": "link",
+          "href": "mailto:d@domenic.me",
+          "content": [
+            "d@domenic.me"
+          ]
+        },
+        ")."
+      ]
+    }
+  ],
+  "sections": []
+}

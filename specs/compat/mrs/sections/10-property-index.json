@@ -1,0 +1,1014 @@
+{
+  "id": "property-index",
+  "title": [
+    "Property Index"
+  ],
+  "flags": [
+    "no-num",
+    "no-ref"
+  ],
+  "content": [
+    {
+      "kind": "container",
+      "class": "big-element-wrapper",
+      "content": [
+        {
+          "kind": "table",
+          "class": "index",
+          "groups": [
+            {
+              "group": "thead",
+              "rows": [
+                {
+                  "cells": [
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Name"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Value"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Initial"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Applies to"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Inh."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "%ages"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Anim­ation type"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Canonical order"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Com­puted value"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "col"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Media"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "group": "tbody",
+              "rows": [
+                {
+                  "cells": [
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "row"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#propdef--webkit-text-fill-color",
+                              "linkType": "property",
+                              "class": "css",
+                              "content": [
+                                "-webkit-text-fill-color"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "<color>"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "currentcolor"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "all elements"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "yes"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "N/A"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "by computed value type"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "per grammar"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "computed color"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "visual"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "row"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#propdef--webkit-text-stroke",
+                              "linkType": "property",
+                              "class": "css",
+                              "content": [
+                                "-webkit-text-stroke"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "<line-width> || <color>"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "See individual properties"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "See individual properties"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "yes"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "N/A"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "See individual properties"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "per grammar"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "See individual properties"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "visual"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "row"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#propdef--webkit-text-stroke-color",
+                              "linkType": "property",
+                              "class": "css",
+                              "content": [
+                                "-webkit-text-stroke-color"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "<color>"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "currentcolor"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "all elements"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "yes"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "N/A"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "by computed value type"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "per grammar"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "computed color"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "visual"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "row"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#propdef--webkit-text-stroke-width",
+                              "linkType": "property",
+                              "class": "css",
+                              "content": [
+                                "-webkit-text-stroke-width"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "<line-width>"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "0"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "all elements"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "yes"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "N/A"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "discrete"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "per grammar"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "absolute length"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "visual"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "cells": [
+                    {
+                      "header": true,
+                      "attrs": {
+                        "scope": "row"
+                      },
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            {
+                              "kind": "xref",
+                              "href": "#propdef-touch-action",
+                              "linkType": "property",
+                              "class": "css",
+                              "content": [
+                                "touch-action"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "auto | none | [ [ pan-x | pan-left | pan-right ] || [ pan-y | pan-up | pan-down ] || pinch-zoom ] | manipulation"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "auto"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "all elements except: non-replaced inline elements, table rows, row groups, table columns, and column groups."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "no"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "N/A"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "not animatable"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "per grammar"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "Same as specified value"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "content": [
+                        {
+                          "kind": "inline",
+                          "content": [
+                            "visual"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "media-descriptor-table",
+      "title": [
+        {
+          "kind": "xref",
+          "href": "https://drafts.csswg.org/css-conditional-3/#at-ruledef-media",
+          "linkType": "at-rule",
+          "class": "css",
+          "content": [
+            "@media"
+          ]
+        },
+        " Descriptors"
+      ],
+      "flags": [
+        "no-num",
+        "no-ref"
+      ],
+      "content": [
+        {
+          "kind": "container",
+          "class": "big-element-wrapper",
+          "content": [
+            {
+              "kind": "table",
+              "class": "index",
+              "groups": [
+                {
+                  "group": "thead",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": true,
+                          "attrs": {
+                            "scope": "col"
+                          },
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Name"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": true,
+                          "attrs": {
+                            "scope": "col"
+                          },
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Value"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": true,
+                          "attrs": {
+                            "scope": "col"
+                          },
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Initial"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": true,
+                          "attrs": {
+                            "scope": "col"
+                          },
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "Type"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "group": "tbody",
+                  "rows": [
+                    {
+                      "cells": [
+                        {
+                          "header": true,
+                          "attrs": {
+                            "scope": "row"
+                          },
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "#descdef-media--webkit-device-pixel-ratio",
+                                  "linkType": "descriptor",
+                                  "class": "css",
+                                  "content": [
+                                    "-webkit-device-pixel-ratio"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "<number>"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": []
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "range"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "cells": [
+                        {
+                          "header": true,
+                          "attrs": {
+                            "scope": "row"
+                          },
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                {
+                                  "kind": "xref",
+                                  "href": "#descdef-media--webkit-transform-3d",
+                                  "linkType": "descriptor",
+                                  "class": "css",
+                                  "content": [
+                                    "-webkit-transform-3d"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "<mq-boolean>"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "header": false,
+                          "content": []
+                        },
+                        {
+                          "header": false,
+                          "content": [
+                            {
+                              "kind": "inline",
+                              "content": [
+                                "discrete"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sections": []
+    }
+  ],
+  "placement": "afterMain"
+}

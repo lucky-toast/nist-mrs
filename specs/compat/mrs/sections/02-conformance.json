@@ -1,0 +1,38 @@
+{
+  "id": "conformance",
+  "title": [
+    "Conformance"
+  ],
+  "number": "2",
+  "content": [
+    {
+      "kind": "inline",
+      "content": [
+        "All diagrams, examples, and notes in this specification are non-normative, as are all sections explicitly marked non-normative. Everything else in this specification is normative."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "The keywords \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in RFC 2119. For readability, these words do not appear in all uppercase letters in this specification. ",
+        {
+          "kind": "biblioRef",
+          "key": "RFC2119"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Requirements phrased in the imperative as part of algorithms (such as \"strip any leading space characters\" or \"return false and terminate these steps\") are to be interpreted with the meaning of the keyword (\"must\", \"should\", \"may\", etc.) used in introducing the algorithm."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Conformance requirements phrased as algorithms or specific steps may be implemented in any manner, so long as the end result is equivalent. (In particular, the algorithms defined in this specification are intended to be easy to follow, and not intended to be performant.)"
+      ]
+    }
+  ],
+  "sections": []
+}

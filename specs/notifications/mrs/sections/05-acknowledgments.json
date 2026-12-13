@@ -1,0 +1,67 @@
+{
+  "id": "acknowledgments",
+  "title": [
+    "Acknowledgments"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "Thanks to Addison Phillips, Aharon (Vladimir) Lanin, Alex Russell, Anssi Kostiainen, Arkadiusz Michalski, Boris Zbarsky, Brady Eidson, David Håsäther, Doug Turner, Drew Wilson, Ehsan Akhgari, Frederick Hirsch, Ian Hickson, Jake Archibald, James Graham, John Mellor, Jon Lee, Jonas Sicking, Kagami Sascha Rosylight, Leo Tenenbaum, Michael Cooper, Michael Henretty, Michael™ Smith, Michael van Ouwerkerk, Mike Taylor, Nicolás Satragno, Olli Pettay, Peter Beverloo, Philip Jägenstedt, Reuben Morais, Rich Tibbett, Robert Bindar, 박상현 (Sanghyun Park), Simon Pieters, Theresa O’Connor, timeless, and triple-underscore for being awesome."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This standard is written by ",
+        {
+          "kind": "link",
+          "href": "https://annevankesteren.nl/",
+          "attrs": {
+            "lang": "nl"
+          },
+          "content": [
+            "Anne van Kesteren"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "https://www.apple.com/",
+          "content": [
+            "Apple"
+          ]
+        },
+        ", ",
+        {
+          "kind": "link",
+          "href": "mailto:annevk@annevk.nl",
+          "content": [
+            "annevk@annevk.nl"
+          ]
+        },
+        "). An earlier iteration was written by John Gregg (",
+        {
+          "kind": "link",
+          "href": "https://www.google.com/",
+          "content": [
+            "Google"
+          ]
+        },
+        ", ",
+        {
+          "kind": "link",
+          "href": "mailto:johnnyg@google.com",
+          "content": [
+            "johnnyg@google.com"
+          ]
+        },
+        ")."
+      ]
+    }
+  ],
+  "sections": []
+}

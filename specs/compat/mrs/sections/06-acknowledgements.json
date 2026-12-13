@@ -1,0 +1,81 @@
+{
+  "id": "acknowledgements",
+  "title": [
+    "Acknowledgements"
+  ],
+  "flags": [
+    "no-num"
+  ],
+  "content": [
+    {
+      "kind": "inline",
+      "content": [
+        "Thanks to Alan Cutter, Cameron McCormack, Chris Rebert, Chun-Min (Jeremy) Chen, Daniel Holbert, David Håsäther, Domenic Denicola, Eric Portis, hexalys, Jean-Yves Perrier, Jacob Rossi, Karl Dubost, Philip Jägenstedt, Rick Byers, Simon Pieters, Stanley Stuart, William Chen and Your Name Here for feedback and contributions to this standard."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Thanks to Mounir Lamouri and Marcos Cáceres for defining the ",
+        {
+          "kind": "code",
+          "attrs": {
+            "class": "idl"
+          },
+          "content": [
+            {
+              "kind": "xref",
+              "href": "https://w3c.github.io/screen-orientation/#dom-screenorientation",
+              "linkType": "idl",
+              "content": [
+                "ScreenOrientation"
+              ]
+            }
+          ]
+        },
+        " interface. ",
+        {
+          "kind": "biblioRef",
+          "key": "screen-orientation"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "Special thanks to Apple and the WebKit.org blog authors for providing initial descriptions of much of the content defined in this specification."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This standard is written by ",
+        {
+          "kind": "link",
+          "href": "https://miketaylr.com/",
+          "content": [
+            "Mike Taylor"
+          ]
+        },
+        " (",
+        {
+          "kind": "link",
+          "href": "https://google.com/",
+          "content": [
+            "Google"
+          ]
+        },
+        ", ",
+        {
+          "kind": "link",
+          "href": "mailto:miketaylr@google.com",
+          "content": [
+            "miketaylr@google.com"
+          ]
+        },
+        ")."
+      ]
+    }
+  ],
+  "sections": []
+}

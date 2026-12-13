@@ -1,0 +1,80 @@
+{
+  "id": "terminology",
+  "title": [
+    "Terminology"
+  ],
+  "number": "2",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "This specification depends on the Infra Standard. ",
+        {
+          "kind": "biblioRef",
+          "key": "INFRA"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This specification uses terminology from DOM, DOM Parsing and Serialization, Encoding, Fetch, File API, HTML, URL, Web IDL, and XML."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        {
+          "kind": "biblioRef",
+          "key": "DOM"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "DOM-PARSING"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "ENCODING"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "FETCH"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "FILEAPI"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "HTML"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "URL"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "WEBIDL"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "XML"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "XML-NAMES"
+        }
+      ]
+    }
+  ],
+  "sections": []
+}

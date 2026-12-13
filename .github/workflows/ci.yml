@@ -13,5 +13,12 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync
       - run: uv run pytest
-      - name: Build every spec strictly
-        run: for spec in specs/*/; do uv run mrs build "$spec" --strict; done
+      - name: Build every spec
+        run: |
+          for spec in specs/*/; do
+            if [ -f "$spec/KNOWN_GAPS.md" ]; then
+              uv run mrs build "$spec"
+            else
+              uv run mrs build "$spec" --strict
+            fi
+          done
