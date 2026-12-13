@@ -1,0 +1,214 @@
+{
+  "section": "url-rendering-i18n",
+  "concepts": [
+    {
+      "id": "url-rendering-i18n",
+      "name": "URL rendering internationalization",
+      "kind": "behavior",
+      "anchor": "url-rendering-i18n",
+      "description": "Handling IDNs, special characters and bidirectional text when rendering URLs."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-rendering.i18n.care",
+      "subject": "url-rendering-i18n",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Handle IDNs, special characters and bidirectional text with care to prevent spoofing."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Internationalized domain names (IDNs), special characters, and bidirectional text should be handled with care to prevent spoofing",
+          "anchor": "url-rendering-i18n"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.i18n.domain-to-unicode",
+      "subject": "url-rendering-i18n",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "URL's host is a domain",
+        "expression": {
+          "kind": "call",
+          "function": "isDomain",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "url.host"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Render the host by running domain to Unicode on it.",
+          "value": {
+            "kind": "call",
+            "function": "domainToUnicode",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "url.host"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If URL's host is a domain, browsers should render it by running domain to Unicode with the URL's host",
+          "anchor": "url-rendering-i18n"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.i18n.domain-to-unicode.rule",
+      "subject": "url-rendering-i18n",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "URL's host is a domain",
+        "expression": {
+          "kind": "call",
+          "function": "isDomain",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "url.host"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Domain hosts are shown in Unicode form, not Punycode."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If URL's host is a domain, browsers should render it by running domain to Unicode with the URL's host",
+          "anchor": "url-rendering-i18n"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.i18n.bidi-host-only",
+      "subject": "url-rendering-i18n",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The URL contains bidirectional text."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "For URLs containing bidirectional text, render only the host."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "URLs are particularly prone to confusion between host and path when they contain bidirectional text, so in this case it is particularly advisable to only render a URL's host. For readability, other parts of the URL, if rendered, should have their sequences of percent-encoded bytes replaced with code points resulting from running UTF-8 decode without BOM on the percent-decoding of those sequences, unless that renders those sequences invisible. Browsers may choose to not decode certain sequences that present spoofing risks (e.g., U+1F512 (🔒))",
+          "anchor": "url-rendering-i18n"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.i18n.percent-decode",
+      "subject": "url-rendering-i18n",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Parts other than the host are rendered."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Other rendered parts have percent-encoded byte sequences replaced by code points from UTF-8 decode without BOM of their percent-decoding, unless that renders them invisible."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "URLs are particularly prone to confusion between host and path when they contain bidirectional text, so in this case it is particularly advisable to only render a URL's host. For readability, other parts of the URL, if rendered, should have their sequences of percent-encoded bytes replaced with code points resulting from running UTF-8 decode without BOM on the percent-decoding of those sequences, unless that renders those sequences invisible. Browsers may choose to not decode certain sequences that present spoofing risks (e.g., U+1F512 (🔒))",
+          "anchor": "url-rendering-i18n"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.i18n.skip-risky-decode",
+      "subject": "url-rendering-i18n",
+      "conformanceClass": "user-agent-ui",
+      "level": "MAY",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Optionally leave undecoded sequences that present spoofing risks, such as U+1F512."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "URLs are particularly prone to confusion between host and path when they contain bidirectional text, so in this case it is particularly advisable to only render a URL's host. For readability, other parts of the URL, if rendered, should have their sequences of percent-encoded bytes replaced with code points resulting from running UTF-8 decode without BOM on the percent-decoding of those sequences, unless that renders those sequences invisible. Browsers may choose to not decode certain sequences that present spoofing risks (e.g., U+1F512 (🔒))",
+          "anchor": "url-rendering-i18n"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.i18n.ltr-embedding",
+      "subject": "url-rendering-i18n",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The URL contains bidirectional text."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Render bidirectional text as if in a left-to-right embedding."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers should render bidirectional text as if it were in a left-to-right embedding. [BIDI]",
+          "anchor": "url-rendering-i18n"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.i18n.ltr-embedding.rule",
+      "subject": "url-rendering-i18n",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The URL contains bidirectional text."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Follow the Unicode Bidirectional Algorithm's left-to-right embedding for rendered URLs."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers should render bidirectional text as if it were in a left-to-right embedding. [BIDI]",
+          "anchor": "url-rendering-i18n"
+        }
+      ]
+    }
+  ]
+}

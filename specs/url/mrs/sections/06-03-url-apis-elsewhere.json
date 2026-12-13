@@ -1,0 +1,124 @@
+{
+  "section": "url-apis-elsewhere",
+  "concepts": [
+    {
+      "id": "url-apis-elsewhere",
+      "name": "URL APIs elsewhere",
+      "kind": "behavior",
+      "anchor": "url-apis-elsewhere",
+      "description": "Guidance for other standards on how to expose URLs and name URL-related features."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-apis-elsewhere.expose-as-string",
+      "section": "url-apis-elsewhere",
+      "subject": "url-apis-elsewhere",
+      "conformanceClass": "specification",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A standard exposes a URL"
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Expose the URL as a string produced by serializing an internal URL; in IDL use USVString"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A standard that exposes URLs, should expose the URL as a string (by serializing an internal URL). A standard should not expose a URL using a URL object. URL objects are meant for URL manipulation. In IDL the USVString type should be used"
+        }
+      ]
+    },
+    {
+      "id": "url-apis-elsewhere.no-url-object",
+      "section": "url-apis-elsewhere",
+      "subject": "url-apis-elsewhere",
+      "conformanceClass": "specification",
+      "level": "SHOULD NOT",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A standard exposes a URL"
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Do not expose a URL using a URL object; URL objects are for manipulation"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A standard should not expose a URL using a URL object. URL objects are meant for URL manipulation"
+        }
+      ]
+    },
+    {
+      "id": "url-apis-elsewhere.name-url",
+      "section": "url-apis-elsewhere",
+      "subject": "url-apis-elsewhere",
+      "conformanceClass": "specification",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A standard uses a variant of the name URL for a feature"
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Name the feature \"url\" (lowercase)"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If a standard decides to use a variant of the name \"URL\" for a feature it defines, it should name such a feature \"url\" (i.e., lowercase and with an \"l\" at the end). Names such as \"URL\", \"URI\", and \"IRI\" should not be used. However, if the name is a compound, \"URL\" (i.e., uppercase) is preferred, e.g., \"newURL\" and \"oldURL\""
+        }
+      ]
+    },
+    {
+      "id": "url-apis-elsewhere.avoid-names",
+      "section": "url-apis-elsewhere",
+      "subject": "url-apis-elsewhere",
+      "conformanceClass": "specification",
+      "level": "SHOULD NOT",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A standard names a feature after URL"
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Do not use the names \"URL\", \"URI\", or \"IRI\" alone"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Names such as \"URL\", \"URI\", and \"IRI\" should not be used"
+        }
+      ]
+    },
+    {
+      "id": "url-apis-elsewhere.compound-name",
+      "section": "url-apis-elsewhere",
+      "subject": "url-apis-elsewhere",
+      "conformanceClass": "specification",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The feature name is a compound containing URL"
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Prefer uppercase \"URL\" in the compound, as in newURL and oldURL"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "However, if the name is a compound, \"URL\" (i.e., uppercase) is preferred"
+        }
+      ]
+    }
+  ]
+}

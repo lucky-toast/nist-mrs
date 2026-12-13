@@ -2,17 +2,19 @@
 
 Independent implementation of the NIST Machine-Readable Specification (MRS) framework described in NIST IR 8616. https://doi.org/10.6028/NIST.IR.8616
 
-NIST turned the ANSI/NIST-ITL 1-2025 standard into structured JSON so that software can use
-what the standard requires: its data elements, conditions, and constraints. They validated
-the JSON against a JSON Schema and generated a human-readable view from it to review the
-result. This project applies the same process to WHATWG standards. It captures each spec's
-definitions, algorithms, conformance statements, and Web IDL as data, and it measures how
-much of that data is real structure rather than copied prose.
+NIST turned the requirements of the ANSI/NIST-ITL 1-2025 standard into structured JSON,
+validated it against a JSON Schema, and generated a readable view from that JSON for people
+to check against the original. This project does the same for WHATWG standards.
+
+The MRS keeps a spec's **requirements**, not its wording. Each requirement record says what
+it applies to, who must conform, the obligation level, when it applies, and what must
+happen, and it quotes the spec passage it captures. Writing the records is an authoring
+step done by a person or an LLM; the tooling validates them, traces them back to the spec,
+measures how complete they are, and renders them for review.
 
 ```
-spec HTML ─extract─▶ MRS partials ─combine─▶ document ─derive─▶ requirements model ─render─▶ review view
-                                                                        │
-                                       original spec ─────────────── coverage check
+original spec ──(authoring: a person or an LLM)──▶ MRS partials ──combine──▶ MRS
+MRS ──validate──▶ trace quotes to the spec ──▶ completeness report ──render──▶ review page
 ```
 
 ## Quick start
@@ -22,87 +24,87 @@ uv sync
 uv run mrs build specs/url
 ```
 
-`build` combines the partial JSON files in `specs/url/mrs/`, validates them, derives the
-requirements model, validates it against
-[`requirements.schema.json`](src/mrs/schema/requirements.schema.json), renders a review page
-from the model alone, and checks it against the original in `specs/url/source/`.
-
 | Output | What it is |
 |---|---|
-| `specs/url/requirements.json` | The requirements model (committed, so it can be browsed and diffed) |
-| `build/url/requirements.html` | Review page generated only from the model |
-| `build/url/coverage-report.md` | Coverage and formalization scores, and anything missing |
-| `build/url/extraction-check.md` | Confirms the extractor lost nothing (see below) |
+| `build/url/url.mrs.json` | The combined MRS |
+| `build/url/review.html` | Each requirement rendered from the MRS, beside the spec text it cites |
+| `build/url/completeness.md` | What share of the spec's normative units are captured, and what is missing |
 
-## What the model holds
+## A requirement record
 
-| Part | Holds |
-|---|---|
-| Definitions | Every term the spec defines: id, linking texts, kind, owner, section, defining sentence |
-| Algorithms | Name, owner, parameters, and an ordered tree of steps, including state-machine cases |
-| Steps | Kind (`let`, `set`, `if`, `append`, `return`, `validationError`, …) with variables, values, and conditions as expression trees |
-| Conformance | RFC 2119 statements with their level and, where derivable, an `appliesWhen` predicate |
-| Web IDL | Each IDL block |
+```json
+{
+  "id": "basic-url-parser.scheme-start.ascii-alpha",
+  "subject": "concept-basic-url-parser",
+  "conformanceClass": "implementation",
+  "level": "MUST",
+  "levelBasis": "algorithm",
+  "condition": {
+    "summary": "c is an ASCII alpha.",
+    "expression": { "kind": "logical", "op": "and", "args": [
+      { "kind": "comparison", "op": "eq", "left": { "kind": "ref", "path": "state" }, "right": { "kind": "literal", "value": "scheme start state", "valueType": "state" } },
+      { "kind": "call", "function": "isASCIIAlpha", "args": [{ "kind": "ref", "path": "c" }] }
+    ] }
+  },
+  "effects": [
+    { "kind": "appends", "summary": "Append the lowercased c to buffer.", "target": "buffer" },
+    { "kind": "transitions", "summary": "Set the state to the scheme state.", "target": "state" }
+  ],
+  "sources": [{ "anchor": "scheme-start-state", "quote": "If c is an ASCII alpha, append c, lowercased, to buffer, and set state to scheme state." }]
+}
+```
 
-Expressions and conditions use the abstract syntax tree from NIST IR 8616 Appendix A.2,
-extended with the shapes WHATWG prose needs (member access, algorithm calls, predicates such
-as "url includes credentials"). Wording the grammar cannot parse is kept as a `prose` node,
-so it is never lost and never counted as formal. See
-[docs/REQUIREMENTS-MODEL.md](docs/REQUIREMENTS-MODEL.md).
+Concepts (data structures and their fields, value sets, algorithms, state machines, and Web
+IDL interfaces) give requirements something to refer to. The schema is
+[`mrs.schema.json`](src/mrs/schema/mrs.schema.json); conditions use the expression tree from
+NIST IR 8616 Appendix A.2.
 
-## How it is checked
+## Checks
 
-- **Coverage.** Definitions, algorithm steps, and IDL blocks are enumerated independently in
-  the original and in the generated view. Every one must be present, or the build fails and
-  lists what is missing.
-- **Formalization.** A step counts as formal only when its structure has no prose left in it
-  and the sentence regenerated from that structure matches the original wording.
+- **Schema and references.** Every record satisfies the schema, ids are unique, and every
+  subject and conformance class is defined.
+- **Traceability.** Every quote appears in the section it claims, and every anchor exists in
+  the spec. An invented or misattributed requirement fails the build.
+- **Completeness.** Every RFC 2119 statement, algorithm step, and Web IDL definition in the
+  spec is found independently of the MRS, and each must be captured by a record.
 
-Current results:
+| Spec | Requirements | Concepts | Statements | Algorithm steps | Web IDL |
+|---|---|---|---|---|---|
+| [URL](https://url.spec.whatwg.org/) | 579 | 154 | 49 / 49 | 556 / 556 | 28 / 28 |
+| [Quirks Mode](https://quirks.spec.whatwg.org/) | 29 | 18 | 13 / 13 | 16 / 16 | none |
 
-| Spec | Definitions | Steps covered | Steps formalized | Conditions formalized |
-|---|---|---|---|---|
-| [URL](https://url.spec.whatwg.org/) | 215 / 215 | 556 / 556 | 47% | 50% |
-| [Quirks Mode](https://quirks.spec.whatwg.org/) | 1 / 1 | 16 / 16 | 6% | 0% |
-
-Coverage is complete for both specs. Formalization is the honest measure of progress: about
-half of URL's algorithm steps are fully machine-readable today, and the rest are captured as
-prose with their term references. Quirks Mode is mostly CSS layout prose ("the size of the
-initial containing block in the block flow direction"), which this grammar does not attempt
-yet.
-
-## The extraction check
-
-The first stage extracts each spec into a document-shaped MRS (sections, blocks, inline
-content). Re-rendering that layer reproduces the original page, which proves extraction is
-lossless. It says nothing about requirements, because prose passes through it as text, so it
-is reported only as a check on the extractor. See [docs/VERIFICATION.md](docs/VERIFICATION.md).
+Passing the checks means everything is accounted for and traceable. Whether each record says
+the right thing is for a person to judge on the review page, as in NIST's process.
 
 ## Commands
 
 | Command | Stage |
 |---|---|
-| `mrs extract <spec.html> <dir>` | Bootstrap partial files from a rendered spec |
-| `mrs combine <dir> -o <mrs.json>` | Merge partials into one document |
-| `mrs validate <mrs.json>` | Schema validation with friendly paths |
-| `mrs render <mrs.json> -o <out.html>` | Re-render the document layer (extraction check) |
-| `mrs verify <original.html> <regenerated.html>` | Canonical DOM comparison (extraction check) |
-| `mrs build <spec dir>` | The full workflow above |
+| `mrs index <spec dir> [--section id] [--text]` | Authoring worklist: a section's text and the units to capture |
+| `mrs combine <partials dir> -o <mrs.json>` | Merge partials into one MRS |
+| `mrs validate <spec dir>` | Schema, references, and traceability |
+| `mrs check <spec dir> [--missing]` | Completeness |
+| `mrs render <spec dir> -o <review.html>` | Review page |
+| `mrs build <spec dir>` | All of the above |
+
+See [docs/AUTHORING.md](docs/AUTHORING.md) for how records are written and
+[docs/PLAN.md](docs/PLAN.md) for how each stage maps to the NIST process.
 
 ## Test subjects
 
 Each source is rendered locally from the upstream Bikeshed file at a pinned commit; see the
-`SOURCE.md` beside it. To add a spec, render it the same way into
-`specs/<name>/source/<name>.html`, run `mrs extract`, then `mrs build`.
+`SOURCE.md` beside it. The URL records were authored by an LLM, section by section, and
+checked with the tools above.
 
 ## Known limitations
 
-- Extraction reads Bikeshed output. Specs built with other tools (Wattsi for HTML, ReSpec
-  for W3C) need their own extractor.
-- The step grammar covers the common WHATWG algorithm phrasings. Compound English
-  ("append X, followed by Y, to Z"), inline alternatives ("A if B; otherwise C"), and CSS
-  layout prose stay as `prose` nodes.
-- Conformance conditions are recognised only for the "In quirks mode …" pattern so far.
+- The source index reads Bikeshed output. Specs built with Wattsi or ReSpec need their own
+  indexer; the MRS and its checks stay the same.
+- Completeness counts statements, steps, and IDL definitions. Definitions and descriptive
+  prose that carry requirements without a keyword are captured where authors saw them, but
+  are not counted.
+- Expression trees use helper predicates (for example `isASCIIAlpha`) named after spec terms
+  that the MRS does not yet define as concepts.
 
 ## Development
 

@@ -18,49 +18,35 @@ NIST IR 8616 describes a machine-readable specification (MRS) for ANSI/NIST-ITL 
    the JSON, a faithful reconstruction proves the JSON captured the requirements.
    NIST compares the generated HTML with the original by eye.
 
-> **Update.** The goal is capturing requirements as data, not regenerating page markup.
-> The pipeline below now ends in a requirements model and a coverage check; the markup
-> round-trip survives only as a check on extraction. See
-> [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md).
-
 ## What this repository does
 
-The same pipeline, applied to WHATWG specifications instead of ANSI/NIST-ITL, with
-one addition: the comparison with the original is automated.
+The same process, applied to WHATWG standards.
 
 ```
-spec HTML ──extract──▶ MRS partials ──combine──▶ MRS document ──validate──▶
-          ──render──▶ HTML ──postprocess──▶ regenerated spec ──verify──▶ fidelity report
+original spec ──(authoring: a person or an LLM)──▶ MRS partials ──combine──▶ MRS
+MRS ──validate──▶ trace quotes to the spec ──▶ completeness report ──render──▶ review page
 ```
 
 | Stage | NIST IR 8616 | Here |
 |---|---|---|
-| Extract | Manual, by experts | `mrs extract` bootstraps partials from the rendered spec; the partials are then the source of truth |
-| Hierarchy | Records, fields, subfields, and information items | Spec, sections, blocks, and inline content |
-| Shared definitions | Pattern library, reusable `$defs` | Cross-reference table, bibliography, and reusable `$defs` |
-| Logic | Condition and constraint AST | The same AST shape, used for the applicability of normative requirements |
+| Author | Experts write the JSON from the standard | A person or an LLM writes requirement records per section, helped by `mrs index` |
+| Hierarchy | Records, fields, subfields, and information items | Concepts (structures and their fields, algorithms, interfaces) and requirement records |
+| Logic | Condition and constraint AST | The same AST shape for conditions and effect values |
 | Combine | Merge partial JSON files | `mrs combine` |
-| Validate | JSON Schema with friendly paths | `mrs validate` |
-| Transform | JSON to HTML, isolated from the prose | `mrs render`, which reads only the combined MRS |
-| Post-process | Hyperlinks, clean-up | `mrs postprocess`: back-reference ids, anchor checks |
-| Verify | Side-by-side human review | `mrs verify`: canonical DOM diff with text, link, and structure scores |
-| Workflow | Batch script | `mrs build`, which runs every stage and prints a report |
+| Validate | JSON Schema with friendly paths | `mrs validate`: schema, ids, and references |
+| Trace | Not described | Every quote must appear in its section of the spec, and every anchor must exist |
+| Completeness | Manual review | `mrs check`: every RFC 2119 statement, algorithm step, and Web IDL definition must be captured |
+| Transform | JSON to HTML, isolated from the prose | `mrs render`: requirements on the left, the cited spec text on the right |
+| Workflow | Batch script | `mrs build` |
 
 ## Design choices
 
-- Python, as NIST chose, with `jsonschema`, `beautifulsoup4`, and `lxml`.
-- Generated or derivable markup is not stored. Section numbers, the table of contents,
-  self-links, back-reference ids (`ref-for-…`), section-reference link text, and the
-  index are rebuilt from data, the way NIST's transform adds hyperlinks.
-- Normative requirements (RFC 2119 keywords outside notes and examples) are lifted into
-  a requirements table, each with an `appliesWhen` predicate in NIST's AST shape where
-  the prose states one (for example, "In quirks mode and limited-quirks mode").
-- Content the model does not understand yet is kept as a typed `html` fallback block
-  and counted in the report, so coverage is measured instead of assumed.
-
-## Milestones
-
-1. Quirks Mode Standard (smallest WHATWG spec) end to end, verified at full fidelity.
-2. A second, larger WHATWG spec to stress the model (IDL blocks, tables, algorithms).
-3. Requirements view: an HTML page per spec that lists every requirement with its
-   level and condition, the analogue of NIST's Fig. 5.
+- Spec to MRS is not automated. The prose is not parsed by a grammar; the author records
+  what each passage requires, in data, and quotes the passage it came from.
+- Records are about meaning: subject, conformance class, obligation level, condition, and
+  effects. The quote is the only place the spec's wording appears.
+- Algorithm steps are requirements too. WHATWG requires implementations to produce the
+  same results as its algorithms, so each step's outcome is a MUST with `levelBasis`
+  `algorithm`.
+- Completeness is measured against units found in the original spec independently of the
+  MRS, so a missing requirement shows up as a named gap.

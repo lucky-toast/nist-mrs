@@ -1,0 +1,137 @@
+{
+  "section": "url-rendering-simplification",
+  "concepts": [
+    {
+      "id": "url-rendering-simplification",
+      "name": "URL rendering simplification",
+      "kind": "behavior",
+      "anchor": "url-rendering-simplification",
+      "description": "Removing components that enable spoofing or distract from security-relevant information."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-rendering.simplify.host-only",
+      "subject": "url-rendering-simplification",
+      "conformanceClass": "user-agent-ui",
+      "level": "MAY",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Distinguishing the host from other parts such as the path is important."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Render only the host where distinguishing host from path matters."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers may render only a URL's host in places where it is important for end users to distinguish between the host and other parts of the URL such as the path. Browsers may consider simplifying the host further to draw attention to its registrable domain. For example, browsers may omit a leading www or m domain label to simplify the host, or display its registrable domain only to remove spoofing opportunities posted by subdomains (e.g., https://examplecorp.attacker.com/)",
+          "anchor": "url-rendering-simplification"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.simplify.registrable-domain",
+      "subject": "url-rendering-simplification",
+      "conformanceClass": "user-agent-ui",
+      "level": "MAY",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Simplify the host further, such as omitting a leading www or m label or showing only the registrable domain."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers may render only a URL's host in places where it is important for end users to distinguish between the host and other parts of the URL such as the path. Browsers may consider simplifying the host further to draw attention to its registrable domain. For example, browsers may omit a leading www or m domain label to simplify the host, or display its registrable domain only to remove spoofing opportunities posted by subdomains (e.g., https://examplecorp.attacker.com/)",
+          "anchor": "url-rendering-simplification"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.simplify.no-credentials",
+      "subject": "url-rendering-simplification",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Do not render the URL's username and password."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers should not render a URL's username and password, as they can be mistaken for a URL's host (e.g., https://examplecorp.com@attacker.example/)",
+          "anchor": "url-rendering-simplification"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.simplify.no-credentials.reason",
+      "subject": "url-rendering-simplification",
+      "conformanceClass": "user-agent-ui",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Credentials are omitted because they can be mistaken for the host."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers should not render a URL's username and password, as they can be mistaken for a URL's host (e.g., https://examplecorp.com@attacker.example/)",
+          "anchor": "url-rendering-simplification"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.simplify.omit-scheme",
+      "subject": "url-rendering-simplification",
+      "conformanceClass": "user-agent-ui",
+      "level": "MAY",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The display surface only ever permits a single scheme."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Omit the scheme when the display surface only permits a single scheme."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers may render a URL without its scheme if the display surface only ever permits a single scheme (such as a browser feature that omits https:// because it is only enabled for secure origins). Otherwise, the scheme may be replaced or supplemented with a human-readable string (e.g., \"Not secure\"), a security indicator icon, or both",
+          "anchor": "url-rendering-simplification"
+        }
+      ]
+    },
+    {
+      "id": "url-rendering.simplify.replace-scheme",
+      "subject": "url-rendering-simplification",
+      "conformanceClass": "user-agent-ui",
+      "level": "MAY",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "The scheme is not simply omitted."
+      },
+      "effects": [
+        {
+          "kind": "renders",
+          "summary": "Replace or supplement the scheme with a human-readable string, a security indicator icon, or both."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Browsers may render a URL without its scheme if the display surface only ever permits a single scheme (such as a browser feature that omits https:// because it is only enabled for secure origins). Otherwise, the scheme may be replaced or supplemented with a human-readable string (e.g., \"Not secure\"), a security indicator icon, or both",
+          "anchor": "url-rendering-simplification"
+        }
+      ]
+    }
+  ]
+}

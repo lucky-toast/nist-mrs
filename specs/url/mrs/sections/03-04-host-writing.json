@@ -1,0 +1,401 @@
+{
+  "section": "host-writing",
+  "concepts": [
+    {
+      "id": "valid-host-string",
+      "name": "valid host string",
+      "kind": "string-format",
+      "anchor": "valid-host-string",
+      "description": "A valid domain string, a valid IPv4-address string, or [ + valid IPv6-address string + ]."
+    },
+    {
+      "id": "valid-domain",
+      "name": "valid domain",
+      "kind": "string-format",
+      "anchor": "valid-domain",
+      "description": "A string for which the validity steps return true: domain parser with beStrict true succeeds and the result does not end in a number."
+    },
+    {
+      "id": "valid-domain-string",
+      "name": "valid domain string",
+      "kind": "string-format",
+      "anchor": "valid-domain-string",
+      "description": "A string that is a valid domain."
+    },
+    {
+      "id": "valid-ipv4-address-string",
+      "name": "valid IPv4-address string",
+      "kind": "string-format",
+      "anchor": "valid-ipv4-address-string",
+      "description": "Four shortest-possible decimal strings in 0 to 255, separated by U+002E (.)."
+    },
+    {
+      "id": "valid-ipv6-address-string",
+      "name": "valid IPv6-address string",
+      "kind": "string-format",
+      "anchor": "valid-ipv6-address-string",
+      "description": "A valid IPv6-pieces string of effective length 8, a valid IPv6-pieces-and-IPv4 string of effective length 8, or a :: compressed form with total effective length at most 7."
+    },
+    {
+      "id": "valid-ipv6-pieces-and-ipv4-string",
+      "name": "valid IPv6-pieces-and-IPv4 string",
+      "kind": "string-format",
+      "anchor": "valid-ipv6-pieces-and-ipv4-string",
+      "description": "A valid IPv6-pieces string followed by : and a valid IPv4-address string, or a valid IPv4-address string alone."
+    },
+    {
+      "id": "valid-ipv6-pieces-string",
+      "name": "valid IPv6-pieces string",
+      "kind": "string-format",
+      "anchor": "valid-ipv6-pieces-string",
+      "description": "One or more valid IPv6-piece strings separated by U+003A (:)."
+    },
+    {
+      "id": "valid-ipv6-piece-string",
+      "name": "valid IPv6-piece string",
+      "kind": "string-format",
+      "anchor": "valid-ipv6-piece-string",
+      "description": "A shortest-possible ASCII hex digit string for a value in 0 to 0xFFFF."
+    },
+    {
+      "id": "valid-opaque-host-string",
+      "name": "valid opaque-host string",
+      "kind": "string-format",
+      "anchor": "valid-opaque-host-string",
+      "description": "One or more URL units excluding forbidden host code points, or [ + valid IPv6-address string + ]."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "host.writing.valid-host-string",
+      "subject": "valid-host-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A host string is to be valid content."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "It must be a valid domain string, a valid IPv4-address string, or an IPv6 address in square brackets."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid host string must be a valid domain string, a valid IPv4-address string, or: U+005B ([), followed by a valid IPv6-address string, followed by U+005D (])",
+          "anchor": "valid-host-string"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-domain.parse",
+      "subject": "valid-domain",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "domain is the domain parser result for input with beStrict true.",
+          "target": "domain",
+          "value": {
+            "kind": "call",
+            "function": "domain parser",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "input"
+              },
+              {
+                "kind": "literal",
+                "value": true,
+                "valueType": "boolean"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let domain be the result of running domain parser with input and true",
+          "anchor": "valid-domain"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-domain.failure",
+      "subject": "valid-domain",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "domain is failure.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "domain"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "failure",
+            "valueType": "failure"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return false.",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If domain is failure, then return false",
+          "anchor": "valid-domain"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-domain.ends-in-number",
+      "subject": "valid-domain",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "The ends in a number checker returns true for domain.",
+        "expression": {
+          "kind": "call",
+          "function": "ends in a number checker",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "domain"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return false.",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If running the ends in a number checker on domain returns true, then return false",
+          "anchor": "valid-domain"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-domain.true",
+      "subject": "valid-domain",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return true.",
+          "value": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return true",
+          "anchor": "valid-domain"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-domain-string",
+      "subject": "valid-domain-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A domain string is to be valid content."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "It must be a string that is a valid domain."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid domain string must be a string that is a valid domain",
+          "anchor": "valid-domain-string"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-ipv4",
+      "subject": "valid-ipv4-address-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "An IPv4-address string is to be valid content."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "It must be four shortest-possible ASCII digit strings, each a decimal number from 0 to 255, separated by U+002E (.)."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid IPv4-address string must be four shortest possible strings of ASCII digits, representing a decimal number in the range 0 to 255, inclusive, separated from each other by U+002E (.)",
+          "anchor": "valid-ipv4-address-string"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-ipv6",
+      "subject": "valid-ipv6-address-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "An IPv6-address string is to be valid content."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "It must be a pieces string with effective length 8, a pieces-and-IPv4 string with effective length 8, or :: optionally preceded by a pieces string and optionally followed by a pieces or pieces-and-IPv4 string, with total effective length at most 7."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid IPv6-address string must be one of the following",
+          "anchor": "valid-ipv6-address-string"
+        },
+        {
+          "quote": "a valid IPv6-pieces string with effective piece length 8",
+          "anchor": "valid-ipv6-address-string"
+        },
+        {
+          "quote": "a valid IPv6-pieces-and-IPv4 string with effective piece length 8",
+          "anchor": "valid-ipv6-address-string"
+        },
+        {
+          "quote": "U+003A U+003A (::), optionally preceded by a valid IPv6-pieces string, and optionally followed by either a valid IPv6-pieces string or a valid IPv6-pieces-and-IPv4 string, such that the sum of the effective piece lengths of the preceding and following strings is at most 7",
+          "anchor": "valid-ipv6-address-string"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-ipv6-pieces-and-ipv4",
+      "subject": "valid-ipv6-pieces-and-ipv4-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Either a valid IPv6-pieces string, U+003A (:), and a valid IPv4-address string; or a valid IPv4-address string alone. Its effective piece length is its piece count plus 2."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid IPv6-pieces-and-IPv4 string is either a valid IPv6-pieces string, followed by U+003A (:), followed by a valid IPv4-address string; or a valid IPv4-address string alone",
+          "anchor": "valid-ipv6-pieces-and-ipv4-string"
+        },
+        {
+          "quote": "The effective piece length of a valid IPv6-pieces-and-IPv4 string is the number of valid IPv6-piece strings it contains, plus 2",
+          "anchor": "valid-ipv6-pieces-and-ipv4-string"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-ipv6-pieces",
+      "subject": "valid-ipv6-pieces-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "One or more valid IPv6-piece strings separated by U+003A (:). Its effective piece length is the number of pieces."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid IPv6-pieces string is one or more valid IPv6-piece strings, separated from each other by U+003A (:)",
+          "anchor": "valid-ipv6-pieces-string"
+        },
+        {
+          "quote": "The effective piece length of a valid IPv6-pieces string is the number of valid IPv6-piece strings it contains",
+          "anchor": "valid-ipv6-pieces-string"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-ipv6-piece",
+      "subject": "valid-ipv6-piece-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A shortest-possible ASCII hex digit string for a value from 0 to 0xFFFF; leading zeros are not allowed."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid IPv6-piece string is a shortest possible string of ASCII hex digits, representing a hexadecimal number in the range 0 to 0xFFFF, inclusive",
+          "anchor": "valid-ipv6-piece-string"
+        }
+      ]
+    },
+    {
+      "id": "host.writing.valid-opaque-host",
+      "subject": "valid-opaque-host-string",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "An opaque-host string is to be valid content."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "It must be one or more URL units excluding forbidden host code points, or [ followed by a valid IPv6-address string and ]."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A valid opaque-host string must be one of the following",
+          "anchor": "valid-opaque-host-string"
+        },
+        {
+          "quote": "one or more URL units excluding forbidden host code points",
+          "anchor": "valid-opaque-host-string"
+        },
+        {
+          "quote": "U+005B ([), followed by a valid IPv6-address string, followed by U+005D (])",
+          "anchor": "valid-opaque-host-string"
+        }
+      ]
+    }
+  ]
+}

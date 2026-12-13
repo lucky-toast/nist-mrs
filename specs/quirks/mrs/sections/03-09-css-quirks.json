@@ -1,0 +1,49 @@
+{
+  "section": "the-text-decoration-doesnt-propagate-into-tables-quirk",
+  "concepts": [
+    {
+      "id": "the-text-decoration-doesnt-propagate-into-tables-quirk",
+      "name": "text decoration doesn't propagate into tables quirk",
+      "kind": "behavior",
+      "anchor": "the-text-decoration-doesnt-propagate-into-tables-quirk",
+      "description": "Text decorations from ancestors stop at table elements."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "text-decoration-doesnt-propagate-into-tables.no-propagation",
+      "subject": "the-text-decoration-doesnt-propagate-into-tables-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST NOT",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode.",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "document.mode"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "quirks",
+            "valueType": "state"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Text decoration does not propagate into table elements."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode, text decoration must not propagate into table elements",
+          "anchor": "the-text-decoration-doesnt-propagate-into-tables-quirk"
+        }
+      ]
+    }
+  ]
+}

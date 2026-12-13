@@ -1,0 +1,1076 @@
+{
+  "section": "interface-urlsearchparams",
+  "concepts": [
+    {
+      "id": "urlsearchparams",
+      "name": "URLSearchParams",
+      "kind": "interface",
+      "anchor": "urlsearchparams",
+      "description": "Web interface for reading and manipulating a list of name-value tuples, usually the query of a URL, in application/x-www-form-urlencoded form.",
+      "fields": [
+        {
+          "name": "list",
+          "anchor": "concept-urlsearchparams-list",
+          "type": "list of (name, value) tuples of USVString",
+          "nullable": false,
+          "default": [],
+          "description": "Name-value tuples; initially empty."
+        },
+        {
+          "name": "URL object",
+          "anchor": "concept-urlsearchparams-url-object",
+          "type": "URL object",
+          "nullable": true,
+          "default": null,
+          "description": "The URL object this object is associated with, or null; initially null."
+        }
+      ],
+      "members": [
+        {
+          "name": "constructor(init)",
+          "kind": "constructor",
+          "anchor": "dom-urlsearchparams-urlsearchparams",
+          "type": "(sequence<sequence<USVString>> or record<USVString, USVString> or USVString) init = \"\""
+        },
+        {
+          "name": "size",
+          "kind": "attribute",
+          "anchor": "dom-urlsearchparams-size",
+          "type": "unsigned long",
+          "readonly": true
+        },
+        {
+          "name": "append",
+          "kind": "method",
+          "anchor": "dom-urlsearchparams-append",
+          "type": "undefined"
+        },
+        {
+          "name": "delete",
+          "kind": "method",
+          "anchor": "dom-urlsearchparams-delete",
+          "type": "undefined"
+        },
+        {
+          "name": "get",
+          "kind": "method",
+          "anchor": "dom-urlsearchparams-get",
+          "type": "USVString?"
+        },
+        {
+          "name": "getAll",
+          "kind": "method",
+          "anchor": "dom-urlsearchparams-getall",
+          "type": "sequence<USVString>"
+        },
+        {
+          "name": "has",
+          "kind": "method",
+          "anchor": "dom-urlsearchparams-has",
+          "type": "boolean"
+        },
+        {
+          "name": "set",
+          "kind": "method",
+          "anchor": "dom-urlsearchparams-set",
+          "type": "undefined"
+        },
+        {
+          "name": "sort",
+          "kind": "method",
+          "anchor": "dom-urlsearchparams-sort",
+          "type": "undefined"
+        },
+        {
+          "name": "iterable<USVString, USVString>",
+          "kind": "iterable",
+          "anchor": "interface-urlsearchparams"
+        },
+        {
+          "name": "stringifier",
+          "kind": "stringifier",
+          "anchor": "urlsearchparams-stringification-behavior",
+          "type": "USVString"
+        }
+      ]
+    },
+    {
+      "id": "urlsearchparams-initialize",
+      "name": "initialize a URLSearchParams object",
+      "kind": "algorithm",
+      "anchor": "urlsearchparams-initialize",
+      "description": "Fills a URLSearchParams object's list from a sequence of pairs, a record, or a string.",
+      "inputs": [
+        {
+          "name": "query",
+          "type": "URLSearchParams"
+        },
+        {
+          "name": "init",
+          "type": "sequence<sequence<USVString>> or record<USVString, USVString> or USVString"
+        }
+      ],
+      "output": "none; query's list is set"
+    },
+    {
+      "id": "concept-urlsearchparams-update",
+      "name": "update a URLSearchParams object",
+      "kind": "algorithm",
+      "anchor": "concept-urlsearchparams-update",
+      "description": "Writes the serialization of the list back into the associated URL object's URL's query, if any.",
+      "inputs": [
+        {
+          "name": "query",
+          "type": "URLSearchParams"
+        }
+      ],
+      "output": "none"
+    },
+    {
+      "id": "urlsearchparams-stringification-behavior",
+      "name": "URLSearchParams stringification behavior",
+      "kind": "algorithm",
+      "anchor": "urlsearchparams-stringification-behavior",
+      "description": "Stringifying a URLSearchParams object yields the application/x-www-form-urlencoded serialization of its list.",
+      "inputs": [
+        {
+          "name": "this",
+          "type": "URLSearchParams"
+        }
+      ],
+      "output": "USVString"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-search-params.initialize.sequence",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "init is a sequence",
+        "expression": {
+          "kind": "comparison",
+          "op": "isA",
+          "left": {
+            "kind": "ref",
+            "path": "init"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "sequence",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "For each innerSequence of init, process it per the next two rules"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "urlsearchparams-initialize",
+          "quote": "If init is a sequence, then for each innerSequence of init",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.initialize.sequence.size-not-2",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "innerSequence's size is not 2",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "call",
+            "function": "size",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "innerSequence"
+              }
+            ]
+          },
+          "right": {
+            "kind": "literal",
+            "value": 2,
+            "valueType": "integer"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "throws",
+          "summary": "Throw a TypeError",
+          "error": "TypeError"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "urlsearchparams-initialize",
+          "quote": "If innerSequence's size is not 2, then throw a TypeError",
+          "step": "1.1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.initialize.sequence.append",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "each innerSequence of init (of size 2)"
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append (innerSequence[0], innerSequence[1]) to query's list",
+          "target": "query.list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "urlsearchparams-initialize",
+          "quote": "Append (innerSequence[0], innerSequence[1]) to query's list",
+          "step": "1.2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.initialize.record",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "init is a record",
+        "expression": {
+          "kind": "comparison",
+          "op": "isA",
+          "left": {
+            "kind": "ref",
+            "path": "init"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "record",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "For each name-value pair of init, append (name, value) to query's list",
+          "target": "query.list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "urlsearchparams-initialize",
+          "quote": "Otherwise, if init is a record, then for each name → value of init, append (name, value) to query's list",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.initialize.string.otherwise",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "init is neither a sequence nor a record"
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Fall through to the string case"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "urlsearchparams-initialize",
+          "quote": "Otherwise",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.initialize.string.assert",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "init is neither a sequence nor a record",
+        "expression": {
+          "kind": "comparison",
+          "op": "isA",
+          "left": {
+            "kind": "ref",
+            "path": "init"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "string",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "init is necessarily a string",
+          "target": "init"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "urlsearchparams-initialize",
+          "quote": "Assert: init is a string",
+          "step": "3.1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.initialize.string.parse",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams-initialize",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "init is a string"
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "query's list becomes the result of parsing init as application/x-www-form-urlencoded",
+          "target": "query.list",
+          "value": {
+            "kind": "call",
+            "function": "application/x-www-form-urlencoded parser",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "init"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "urlsearchparams-initialize",
+          "quote": "Set query's list to the result of parsing init",
+          "step": "3.2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.update.no-url-object",
+      "section": "interface-urlsearchparams",
+      "subject": "concept-urlsearchparams-update",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "query's URL object is null",
+        "expression": {
+          "kind": "comparison",
+          "op": "isNull",
+          "left": {
+            "kind": "ref",
+            "path": "query.urlObject"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return without doing anything"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-urlsearchparams-update",
+          "quote": "If query's URL object is null, then return",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.update.serialize",
+      "section": "interface-urlsearchparams",
+      "subject": "concept-urlsearchparams-update",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "query's URL object is not null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "query.urlObject"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "serializedQuery is the serialization of query's list",
+          "target": "serializedQuery",
+          "value": {
+            "kind": "call",
+            "function": "application/x-www-form-urlencoded serializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "query.list"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-urlsearchparams-update",
+          "quote": "Let serializedQuery be the serialization of query's list",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.update.empty-to-null",
+      "section": "interface-urlsearchparams",
+      "subject": "concept-urlsearchparams-update",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "serializedQuery is the empty string",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "serializedQuery"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "serializedQuery becomes null",
+          "target": "serializedQuery",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-urlsearchparams-update",
+          "quote": "If serializedQuery is the empty string, then set serializedQuery to null",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.update.set-query",
+      "section": "interface-urlsearchparams",
+      "subject": "concept-urlsearchparams-update",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "query's URL object is not null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "query.urlObject"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "The associated URL's query is set to serializedQuery",
+          "target": "query.urlObject.url.query",
+          "value": {
+            "kind": "ref",
+            "path": "serializedQuery"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "concept-urlsearchparams-update",
+          "quote": "Set query's URL object's URL's query to serializedQuery",
+          "step": "4"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.constructor.strip-question-mark",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "init is a string starting with U+003F (?)",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isA",
+              "left": {
+                "kind": "ref",
+                "path": "init"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "string",
+                "valueType": "string"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "startsWith",
+              "left": {
+                "kind": "ref",
+                "path": "init"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "?",
+                "valueType": "codePoint"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Remove the first code point from init",
+          "target": "init"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-urlsearchparams",
+          "quote": "If init is a string and starts with U+003F (?), then remove the first code point from init",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.constructor.initialize",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Initialize this with init"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-urlsearchparams",
+          "quote": "Initialize this with init",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.size.getter",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The size of this's list",
+          "value": {
+            "kind": "call",
+            "function": "size",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "this.list"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-size",
+          "quote": "The size getter steps are to return this's list's size"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.append.add",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append (name, value) to this's list",
+          "target": "this.list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-append",
+          "quote": "Append (name, value) to this's list",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.append.update",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Update this"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-append",
+          "quote": "Update this",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.delete.name-value",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "value is given"
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Remove all tuples with the given name and value from this's list",
+          "target": "this.list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-delete",
+          "quote": "If value is given, then remove all tuples whose name is name and value is value from this's list",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.delete.name",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "value is not given"
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Remove all tuples with the given name from this's list",
+          "target": "this.list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-delete",
+          "quote": "Otherwise, remove all tuples whose name is name from this's list",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.delete.update",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Update this"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-delete",
+          "quote": "Update this",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.get.first",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's list has a tuple whose name is name"
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The value of the first such tuple"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-get",
+          "quote": "The get(name) method steps are to return the value of the first tuple whose name is name in this's list, if there is such a tuple; otherwise null"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.get.none",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's list has no tuple whose name is name"
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "null",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-get",
+          "quote": "otherwise null"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.getall.values",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The values of all tuples with that name, in list order; the empty sequence if none"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-getall",
+          "quote": "The getAll(name) method steps are to return the values of all tuples whose name is name in this's list, in list order; otherwise the empty sequence"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.has.name-value",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "value is given and a tuple with that name and value exists in this's list"
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "true",
+          "value": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-has",
+          "quote": "If value is given and there is a tuple whose name is name and value is value in this's list, then return true",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.has.name",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "value is not given and a tuple with that name exists in this's list"
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "true",
+          "value": {
+            "kind": "literal",
+            "value": true,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-has",
+          "quote": "If value is not given and there is a tuple whose name is name in this's list, then return true",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.has.false",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "neither earlier condition matched"
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "false",
+          "value": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-has",
+          "quote": "Return false",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.set.replace",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's list contains a tuple whose name is name"
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Set the first such tuple's value to value and remove the other tuples with that name",
+          "target": "this.list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-set",
+          "quote": "If this's list contains any tuples whose name is name, then set the value of the first such tuple to value and remove the others",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.set.append",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "this's list contains no tuple whose name is name"
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Append (name, value) to this's list",
+          "target": "this.list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-set",
+          "quote": "Otherwise, append (name, value) to this's list",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.set.update",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Update this"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-set",
+          "quote": "Update this",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.sort.sort",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "this's list is sorted ascending by name using code unit order, keeping the relative order of equal names",
+          "target": "this.list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-sort",
+          "quote": "Set this's list to the result of sorting in ascending order this's list, with a being less than b if a's name is code unit less than b's name",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.sort.update",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Update this"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "dom-urlsearchparams-sort",
+          "quote": "Update this",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.iterable.pairs",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Iteration yields this's list's tuples, key being the name and value being the value"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "interface-urlsearchparams",
+          "quote": "The value pairs to iterate over are this's list's tuples with the key being the name and the value being the value"
+        }
+      ]
+    },
+    {
+      "id": "url-search-params.stringifier.serialize",
+      "section": "interface-urlsearchparams",
+      "subject": "urlsearchparams-stringification-behavior",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The serialization of this's list"
+        }
+      ],
+      "sources": [
+        {
+          "anchor": "urlsearchparams-stringification-behavior",
+          "quote": "The stringification behavior steps are to return the serialization of this's list"
+        }
+      ]
+    }
+  ]
+}

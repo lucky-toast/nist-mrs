@@ -1,0 +1,126 @@
+{
+  "section": "the-table-cell-nowrap-minimum-width-calculation-quirk",
+  "concepts": [
+    {
+      "id": "the-table-cell-nowrap-minimum-width-calculation-quirk",
+      "name": "table cell nowrap minimum width calculation quirk",
+      "kind": "behavior",
+      "anchor": "the-table-cell-nowrap-minimum-width-calculation-quirk",
+      "description": "A nowrap td or th with a fixed width cannot shrink below that width."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "table-cell-nowrap-minimum-width-calculation.min-content-width",
+      "subject": "the-table-cell-nowrap-minimum-width-calculation-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode; cell is a td or th element with a nowrap attribute; and its computed width is a non-zero length.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "quirks",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "in",
+              "left": {
+                "kind": "ref",
+                "path": "cell.localName"
+              },
+              "right": {
+                "kind": "literal",
+                "value": [
+                  "td",
+                  "th"
+                ],
+                "valueType": "list"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "hasAttribute",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "cell"
+                },
+                {
+                  "kind": "literal",
+                  "value": "nowrap",
+                  "valueType": "string"
+                }
+              ]
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "cell.width.type"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "length",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "ref",
+                "path": "cell.width"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 0,
+                "valueType": "integer"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "In automatic table layout, the cell's outer min-content width is the larger of its computed width and its normal outer min-content width.",
+          "value": {
+            "kind": "call",
+            "function": "max",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "cell.width"
+              },
+              {
+                "kind": "ref",
+                "path": "cell.outerMinContentWidth"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode, an element cell that matches all of the following conditions must act as if it had an outer min-content width of a table cell in the automatic table layout algorithm that is the bigger value of cell's computed value of the width property and the outer min-content width of a table cell",
+          "anchor": "the-table-cell-nowrap-minimum-width-calculation-quirk"
+        }
+      ]
+    }
+  ]
+}

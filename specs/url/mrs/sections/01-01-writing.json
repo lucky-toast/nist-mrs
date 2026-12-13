@@ -1,0 +1,294 @@
+{
+  "section": "writing",
+  "concepts": [
+    {
+      "id": "validation-error",
+      "name": "validation error",
+      "kind": "term",
+      "anchor": "validation-error",
+      "description": "A mismatch between input and valid input, reported by a parser without necessarily terminating it. Each kind has a name, a description and a flag saying whether it also causes failure."
+    },
+    {
+      "id": "validation-error-domain-to-ascii",
+      "name": "domain-to-ASCII",
+      "kind": "term",
+      "anchor": "validation-error-domain-to-ascii",
+      "description": "IDNA domain-to-ASCII: Unicode ToASCII records an error when CheckHyphens, UseSTD3ASCIIRules, and VerifyDnsLength are all set to true. This error does not cause failure."
+    },
+    {
+      "id": "domain-percent-encoded",
+      "name": "domain-percent-encoded",
+      "kind": "term",
+      "anchor": "domain-percent-encoded",
+      "description": "The input's host to be processed as a domain contains a percent-encoded byte. This error does not cause failure."
+    },
+    {
+      "id": "host-invalid-code-point",
+      "name": "host-invalid-code-point",
+      "kind": "term",
+      "anchor": "host-invalid-code-point",
+      "description": "An opaque host (in a URL that is not special) contains a forbidden host code point. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv4-empty-part",
+      "name": "IPv4-empty-part",
+      "kind": "term",
+      "anchor": "ipv4-empty-part",
+      "description": "An IPv4 address ends with a U+002E (.). This error does not cause failure."
+    },
+    {
+      "id": "ipv4-too-few-parts",
+      "name": "IPv4-too-few-parts",
+      "kind": "term",
+      "anchor": "ipv4-too-few-parts",
+      "description": "An IPv4 address has fewer than 4 parts. This error does not cause failure."
+    },
+    {
+      "id": "ipv4-too-many-parts",
+      "name": "IPv4-too-many-parts",
+      "kind": "term",
+      "anchor": "ipv4-too-many-parts",
+      "description": "An IPv4 address has more than 4 parts. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv4-non-numeric-part",
+      "name": "IPv4-non-numeric-part",
+      "kind": "term",
+      "anchor": "ipv4-non-numeric-part",
+      "description": "An IPv4 address part is not numeric. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv4-non-decimal-part",
+      "name": "IPv4-non-decimal-part",
+      "kind": "term",
+      "anchor": "ipv4-non-decimal-part",
+      "description": "The IPv4 address contains numbers expressed using hexadecimal or octal digits. This error does not cause failure."
+    },
+    {
+      "id": "ipv4-out-of-range-part",
+      "name": "IPv4-out-of-range-part",
+      "kind": "term",
+      "anchor": "ipv4-out-of-range-part",
+      "description": "An IPv4 address part exceeds 255. Causes failure, except that the last IPv4 part may exceed 255 when there are fewer than 4 parts."
+    },
+    {
+      "id": "ipv4-non-ascii-input",
+      "name": "IPv4-non-ASCII-input",
+      "kind": "term",
+      "anchor": "ipv4-non-ascii-input",
+      "description": "An IPv4 address is derived from a non-ASCII string through IDNA processing. This error does not cause failure."
+    },
+    {
+      "id": "ipv6-unclosed",
+      "name": "IPv6-unclosed",
+      "kind": "term",
+      "anchor": "ipv6-unclosed",
+      "description": "An IPv6 address is missing the closing U+005D (]). Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv6-invalid-compression",
+      "name": "IPv6-invalid-compression",
+      "kind": "term",
+      "anchor": "ipv6-invalid-compression",
+      "description": "An IPv6 address begins with improper compression. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv6-too-many-pieces",
+      "name": "IPv6-too-many-pieces",
+      "kind": "term",
+      "anchor": "ipv6-too-many-pieces",
+      "description": "An IPv6 address contains more than 8 pieces. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv6-multiple-compression",
+      "name": "IPv6-multiple-compression",
+      "kind": "term",
+      "anchor": "ipv6-multiple-compression",
+      "description": "An IPv6 address is compressed in more than one spot. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv6-invalid-code-point",
+      "name": "IPv6-invalid-code-point",
+      "kind": "term",
+      "anchor": "ipv6-invalid-code-point",
+      "description": "An IPv6 address contains a code point that is neither an ASCII hex digit nor a U+003A (:), or it unexpectedly ends. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv6-too-few-pieces",
+      "name": "IPv6-too-few-pieces",
+      "kind": "term",
+      "anchor": "ipv6-too-few-pieces",
+      "description": "An uncompressed IPv6 address contains fewer than 8 pieces. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv6-piece-leading-zero",
+      "name": "IPv6-piece-leading-zero",
+      "kind": "term",
+      "anchor": "ipv6-piece-leading-zero",
+      "description": "An IPv6 address piece contains a leading U+0030 (0). This error does not cause failure."
+    },
+    {
+      "id": "ipv4-in-ipv6-too-many-pieces",
+      "name": "IPv4-in-IPv6-too-many-pieces",
+      "kind": "term",
+      "anchor": "ipv4-in-ipv6-too-many-pieces",
+      "description": "An IPv6 address with IPv4 address syntax has more than 6 pieces. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv4-in-ipv6-invalid-code-point",
+      "name": "IPv4-in-IPv6-invalid-code-point",
+      "kind": "term",
+      "anchor": "ipv4-in-ipv6-invalid-code-point",
+      "description": "An IPv6 address with IPv4 address syntax: an IPv4 part is empty or contains a non-ASCII digit, has a leading 0, or there are too many IPv4 parts. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv4-in-ipv6-out-of-range-part",
+      "name": "IPv4-in-IPv6-out-of-range-part",
+      "kind": "term",
+      "anchor": "ipv4-in-ipv6-out-of-range-part",
+      "description": "An IPv6 address with IPv4 address syntax: an IPv4 part exceeds 255. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "ipv4-in-ipv6-too-few-parts",
+      "name": "IPv4-in-IPv6-too-few-parts",
+      "kind": "term",
+      "anchor": "ipv4-in-ipv6-too-few-parts",
+      "description": "An IPv6 address with IPv4 address syntax: an IPv4 address contains too few parts. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "invalid-url-unit",
+      "name": "invalid-URL-unit",
+      "kind": "term",
+      "anchor": "invalid-url-unit",
+      "description": "A code point is found that is not a URL unit. This error does not cause failure."
+    },
+    {
+      "id": "special-scheme-missing-following-solidus",
+      "name": "special-scheme-missing-following-solidus",
+      "kind": "term",
+      "anchor": "special-scheme-missing-following-solidus",
+      "description": "The input's scheme is not followed by \"//\". This error does not cause failure."
+    },
+    {
+      "id": "missing-scheme-non-relative-url",
+      "name": "missing-scheme-non-relative-URL",
+      "kind": "term",
+      "anchor": "missing-scheme-non-relative-url",
+      "description": "The input has no scheme and either no base URL was provided or the base URL has an opaque path. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "invalid-reverse-solidus",
+      "name": "invalid-reverse-solidus",
+      "kind": "term",
+      "anchor": "invalid-reverse-solidus",
+      "description": "The URL has a special scheme and uses U+005C (\\) instead of U+002F (/). This error does not cause failure."
+    },
+    {
+      "id": "invalid-credentials",
+      "name": "invalid-credentials",
+      "kind": "term",
+      "anchor": "invalid-credentials",
+      "description": "The input includes credentials. This error does not cause failure."
+    },
+    {
+      "id": "host-missing",
+      "name": "host-missing",
+      "kind": "term",
+      "anchor": "host-missing",
+      "description": "The input has a special scheme but does not contain a host. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "port-out-of-range",
+      "name": "port-out-of-range",
+      "kind": "term",
+      "anchor": "port-out-of-range",
+      "description": "The input's port is too big. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "port-invalid",
+      "name": "port-invalid",
+      "kind": "term",
+      "anchor": "port-invalid",
+      "description": "The input's port is invalid. Parsing returns failure when this error occurs."
+    },
+    {
+      "id": "file-invalid-windows-drive-letter",
+      "name": "file-invalid-Windows-drive-letter",
+      "kind": "term",
+      "anchor": "file-invalid-windows-drive-letter",
+      "description": "In the file state, the input from c onward starts with a Windows drive letter and the base URL's scheme is \"file\". This error does not cause failure."
+    },
+    {
+      "id": "file-invalid-windows-drive-letter-host",
+      "name": "file-invalid-Windows-drive-letter-host",
+      "kind": "term",
+      "anchor": "file-invalid-windows-drive-letter-host",
+      "description": "A file: URL's host is a Windows drive letter. This error does not cause failure."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "infra.validation-error.report",
+      "subject": "validation-error",
+      "conformanceClass": "implementation",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A parser encounters a mismatch between input and valid input."
+      },
+      "effects": [
+        {
+          "kind": "reports-validation-error",
+          "summary": "Signal the validation error so conformance checkers can report it."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "User agents, especially conformance checkers, are encouraged to report them somewhere",
+          "anchor": "validation-error"
+        }
+      ]
+    },
+    {
+      "id": "infra.validation-error.no-termination",
+      "subject": "validation-error",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Reporting a validation error never terminates the parser by itself; termination happens only where stated, such as a return statement."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A validation error does not mean that the parser terminates. Termination of a parser is always stated explicitly, e.g., through a return statement",
+          "anchor": "validation-error"
+        }
+      ]
+    },
+    {
+      "id": "infra.validation-error.idna-details",
+      "subject": "validation-error-domain-to-ascii",
+      "conformanceClass": "implementation",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Details about Unicode ToASCII errors are recorded."
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Pass the recorded Unicode ToASCII error details along to the reporting channel."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If details about Unicode ToASCII errors are recorded, user agents are encouraged to pass those along",
+          "anchor": "validation-error-domain-to-ascii"
+        }
+      ]
+    }
+  ]
+}

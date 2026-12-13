@@ -1,0 +1,57 @@
+{
+  "section": "urlencoded-hooks",
+  "concepts": [
+    {
+      "id": "concept-urlencoded-string-parser",
+      "name": "application/x-www-form-urlencoded string parser",
+      "kind": "algorithm",
+      "anchor": "concept-urlencoded-string-parser",
+      "description": "Parses a scalar value string by UTF-8 encoding it and running the application/x-www-form-urlencoded parser.",
+      "inputs": [
+        {
+          "name": "input",
+          "type": "scalar value string"
+        }
+      ],
+      "output": "A list of name-value tuples of strings"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "urlencoded.string-parser.encode-and-parse",
+      "section": "urlencoded-hooks",
+      "subject": "concept-urlencoded-string-parser",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The result of the application/x-www-form-urlencoded parser run on the UTF-8 encoding of input.",
+          "value": {
+            "kind": "call",
+            "function": "application/x-www-form-urlencoded parser",
+            "args": [
+              {
+                "kind": "call",
+                "function": "UTF-8 encode",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "input"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "UTF-8 encodes it and then returns the result of application/x-www-form-urlencoded parsing it",
+          "anchor": "concept-urlencoded-string-parser"
+        }
+      ]
+    }
+  ]
+}

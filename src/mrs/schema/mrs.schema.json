@@ -1,1732 +1,224 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/lucky-toast/nist-mrs/schema/mrs.schema.json",
-  "title": "Machine-readable specification (MRS) for a WHATWG-style standard",
+  "title": "Machine-readable specification: requirement records for a WHATWG standard",
   "type": "object",
-  "required": [
-    "mrsVersion",
-    "spec",
-    "presentation",
-    "sections"
-  ],
+  "required": ["mrsVersion", "spec", "conformanceClasses", "concepts", "requirements"],
   "additionalProperties": false,
   "properties": {
-    "mrsVersion": {
-      "type": "string",
-      "pattern": "^\\d+\\.\\d+\\.\\d+$"
-    },
-    "spec": {
-      "$ref": "#/$defs/spec"
-    },
-    "presentation": {
-      "$ref": "#/$defs/presentation"
-    },
-    "sections": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/section"
-      }
-    },
-    "crossReferences": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/crossReference"
-      }
-    },
-    "bibliography": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/biblioEntry"
-      }
-    },
-    "requirements": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/requirement"
-      }
-    },
-    "annotations": {
-      "type": "array",
-      "description": "Implementation-status annotations, such as MDN browser compatibility panels.",
-      "items": {
-        "type": "object",
-        "required": [
-          "attrs",
-          "summary"
-        ],
-        "additionalProperties": false,
-        "properties": {
-          "attrs": {
-            "$ref": "#/$defs/attrs"
-          },
-          "summary": {
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/inlineNode"
-            }
-          }
-        }
-      }
-    }
+    "mrsVersion": { "const": "1.0.0" },
+    "spec": { "$ref": "#/$defs/spec" },
+    "conformanceClasses": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/conformanceClass" } },
+    "concepts": { "type": "array", "items": { "$ref": "#/$defs/concept" } },
+    "requirements": { "type": "array", "items": { "$ref": "#/$defs/requirement" } }
   },
   "$defs": {
-    "idType": {
-      "type": "string",
-      "pattern": "^[^\\s#]+$",
-      "description": "Fragment identifier, unique within the document."
-    },
-    "attrs": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string"
-      },
-      "description": "Unmodeled HTML attributes kept verbatim."
-    },
+    "text": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+    "anchor": { "type": "string", "minLength": 1, "description": "An element id in the source spec" },
     "spec": {
       "type": "object",
-      "required": [
-        "title",
-        "documentTitle",
-        "status",
-        "updated",
-        "metadata",
-        "abstract"
-      ],
+      "required": ["title", "url", "repository", "commit"],
       "additionalProperties": false,
       "properties": {
-        "title": {
-          "type": "string",
-          "minLength": 1
-        },
-        "documentTitle": {
-          "type": "string",
-          "minLength": 1
-        },
-        "status": {
-          "type": "string"
-        },
-        "updated": {
-          "type": "object",
-          "required": [
-            "date",
-            "display"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "date": {
-              "type": "string",
-              "format": "date"
-            },
-            "display": {
-              "type": "string"
-            }
-          }
-        },
-        "metadata": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "label",
-              "values"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "label": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/inlineNode"
-                }
-              },
-              "values": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": [
-                    "content"
-                  ],
-                  "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "$ref": "#/$defs/idType"
-                    },
-                    "content": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/$defs/inlineNode"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "abstract": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
-        },
-        "titleClass": {
-          "type": "string"
-        }
+        "title": { "$ref": "#/$defs/text" },
+        "url": { "type": "string", "format": "uri" },
+        "repository": { "type": "string", "format": "uri" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
       }
     },
-    "presentation": {
+    "conformanceClass": {
       "type": "object",
-      "required": [
-        "lang",
-        "bodyClass",
-        "meta",
-        "links",
-        "scripts",
-        "logo"
-      ],
+      "required": ["id", "name", "description"],
       "additionalProperties": false,
-      "description": "Publisher styling that is not part of the specification's content.",
       "properties": {
-        "lang": {
-          "type": "string"
-        },
-        "bodyClass": {
-          "type": "string"
-        },
-        "meta": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/attrs"
-          }
-        },
-        "links": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/attrs"
-          }
-        },
-        "scripts": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/attrs"
-          }
-        },
-        "logo": {
-          "type": "object",
-          "required": [
-            "href",
-            "image"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "href": {
-              "type": "string"
-            },
-            "image": {
-              "$ref": "#/$defs/attrs"
-            }
-          }
-        }
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" }
       }
     },
-    "section": {
+    "concept": {
       "type": "object",
-      "required": [
-        "id",
-        "title",
-        "content",
-        "sections"
-      ],
+      "required": ["id", "name", "kind", "anchor", "description"],
       "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "number": {
-          "type": "string",
-          "pattern": "^\\d+(\\.\\d+)*$"
-        },
-        "title": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        },
-        "algorithm": {
-          "type": "string",
-          "description": "Name of the algorithm this section defines."
-        },
-        "flags": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "enum": [
-              "no-num",
-              "no-ref",
-              "no-toc"
-            ]
-          }
-        },
-        "generated": {
-          "enum": [
-            "index",
-            "references",
-            "idl-index"
-          ],
-          "description": "Back matter rebuilt from data rather than stored."
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
-        },
-        "sections": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/section"
-          }
-        },
-        "class": {
-          "type": "string",
-          "description": "Extra heading classes, such as dfn-paneled for a heading that defines a term."
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs",
-          "description": "Extra heading attributes, such as data-dfn-type for a heading that defines a term."
-        },
-        "oldIds": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/idType"
-          },
-          "description": "Former ids kept so old links still resolve."
-        },
-        "placement": {
-          "const": "afterMain",
-          "description": "Authored back matter that sits after the main content, such as a property index."
-        }
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "kind": { "enum": ["struct", "type", "enumeration", "set", "algorithm", "state-machine", "interface", "string-format", "behavior", "term"] },
+        "anchor": { "$ref": "#/$defs/anchor" },
+        "description": { "$ref": "#/$defs/text" },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+        "values": { "type": "array", "items": { "$ref": "#/$defs/value" } },
+        "inputs": { "type": "array", "items": { "$ref": "#/$defs/parameter" } },
+        "output": { "$ref": "#/$defs/text" },
+        "members": { "type": "array", "items": { "$ref": "#/$defs/member" } }
       }
     },
-    "block": {
+    "field": {
       "type": "object",
-      "required": [
-        "kind"
-      ],
-      "properties": {
-        "kind": {
-          "enum": [
-            "paragraph",
-            "list",
-            "definitionList",
-            "container",
-            "preformatted",
-            "table",
-            "rule",
-            "element",
-            "inline",
-            "html"
-          ]
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "paragraph"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/paragraph"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "list"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/list"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "definitionList"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/definitionList"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "container"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/container"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "preformatted"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/preformatted"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "table"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/table"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "rule"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/rule"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "element"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/genericBlock"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "inline"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/inlineBlock"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "html"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/htmlFallback"
-          }
-        }
-      ]
-    },
-    "paragraph": {
-      "type": "object",
-      "required": [
-        "kind",
-        "content"
-      ],
+      "required": ["name", "type"],
       "additionalProperties": false,
-      "description": "Paragraph; class carries roles such as note, example, or issue.",
       "properties": {
-        "kind": {
-          "const": "paragraph"
-        },
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        }
+        "name": { "$ref": "#/$defs/text" },
+        "anchor": { "$ref": "#/$defs/anchor" },
+        "type": { "$ref": "#/$defs/text" },
+        "nullable": { "type": "boolean" },
+        "default": {},
+        "description": { "type": "string" }
       }
     },
-    "list": {
+    "value": {
       "type": "object",
-      "required": [
-        "kind",
-        "ordered",
-        "items"
-      ],
+      "required": ["name"],
       "additionalProperties": false,
       "properties": {
-        "kind": {
-          "const": "list"
-        },
-        "ordered": {
-          "type": "boolean"
-        },
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "items": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/listItem"
-          }
-        }
+        "name": { "$ref": "#/$defs/text" },
+        "anchor": { "$ref": "#/$defs/anchor" },
+        "description": { "type": "string" }
       }
     },
-    "definitionList": {
+    "parameter": {
       "type": "object",
-      "required": [
-        "kind",
-        "items"
-      ],
+      "required": ["name", "type"],
       "additionalProperties": false,
       "properties": {
-        "kind": {
-          "const": "definitionList"
-        },
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "items": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "role",
-              "content"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "role": {
-                "enum": [
-                  "term",
-                  "description"
-                ]
-              },
-              "class": {
-                "type": "string"
-              },
-              "id": {
-                "$ref": "#/$defs/idType"
-              },
-              "attrs": {
-                "$ref": "#/$defs/attrs"
-              },
-              "content": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/block"
-                }
-              }
-            }
-          }
-        }
+        "name": { "$ref": "#/$defs/text" },
+        "type": { "$ref": "#/$defs/text" },
+        "optional": { "type": "boolean" }
       }
     },
-    "container": {
+    "member": {
       "type": "object",
-      "required": [
-        "kind",
-        "content"
-      ],
+      "required": ["name", "kind", "anchor"],
       "additionalProperties": false,
       "properties": {
-        "kind": {
-          "const": "container"
-        },
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
-        }
-      }
-    },
-    "inlineBlock": {
-      "type": "object",
-      "required": [
-        "kind",
-        "content"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "const": "inline"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        }
-      }
-    },
-    "htmlFallback": {
-      "type": "object",
-      "required": [
-        "kind",
-        "html"
-      ],
-      "additionalProperties": false,
-      "description": "Markup the model does not understand yet; counted as unmodeled.",
-      "properties": {
-        "kind": {
-          "const": "html"
-        },
-        "html": {
-          "type": "string"
-        }
-      }
-    },
-    "inlineNode": {
-      "oneOf": [
-        {
-          "type": "string"
-        },
-        {
-          "$ref": "#/$defs/inlineElement"
-        }
-      ]
-    },
-    "inlineElement": {
-      "type": "object",
-      "required": [
-        "kind"
-      ],
-      "properties": {
-        "kind": {
-          "enum": [
-            "xref",
-            "link",
-            "sectionRef",
-            "biblioRef",
-            "dfn",
-            "img",
-            "br",
-            "html",
-            "var",
-            "code",
-            "em",
-            "strong",
-            "cite",
-            "small",
-            "u",
-            "span",
-            "b",
-            "i",
-            "sub",
-            "sup",
-            "kbd",
-            "samp",
-            "abbr",
-            "time",
-            "mark",
-            "q",
-            "bdi",
-            "element"
-          ]
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "element"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/genericInline"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "xref"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/xref"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "link"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/link"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "sectionRef"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/sectionRef"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "biblioRef"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/biblioRef"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "dfn"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/dfn"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "img"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/img"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "br"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/br"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "html"
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/htmlFallback"
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "enum": [
-                  "var",
-                  "code",
-                  "em",
-                  "strong",
-                  "cite",
-                  "small",
-                  "u",
-                  "span",
-                  "b",
-                  "i",
-                  "sub",
-                  "sup",
-                  "kbd",
-                  "samp",
-                  "abbr",
-                  "time",
-                  "mark",
-                  "q",
-                  "bdi"
-                ]
-              }
-            },
-            "required": [
-              "kind"
-            ]
-          },
-          "then": {
-            "$ref": "#/$defs/formatting"
-          }
-        }
-      ]
-    },
-    "formatting": {
-      "type": "object",
-      "required": [
-        "kind",
-        "content"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "enum": [
-            "var",
-            "code",
-            "em",
-            "strong",
-            "cite",
-            "small",
-            "u",
-            "span",
-            "b",
-            "i",
-            "sub",
-            "sup",
-            "kbd",
-            "samp",
-            "abbr",
-            "time",
-            "mark",
-            "q",
-            "bdi"
-          ]
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        }
-      }
-    },
-    "xref": {
-      "type": "object",
-      "required": [
-        "kind",
-        "href",
-        "linkType",
-        "content"
-      ],
-      "additionalProperties": false,
-      "description": "Autolink to a defined term; its back-reference id is generated.",
-      "properties": {
-        "kind": {
-          "const": "xref"
-        },
-        "href": {
-          "type": "string",
-          "minLength": 1
-        },
-        "linkType": {
-          "type": "string"
-        },
-        "class": {
-          "type": "string"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "id": {
-          "$ref": "#/$defs/idType",
-          "description": "Author-assigned id; generated back-reference ids are not stored."
-        }
-      }
-    },
-    "link": {
-      "type": "object",
-      "required": [
-        "kind",
-        "href",
-        "content"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "const": "link"
-        },
-        "href": {
-          "type": "string"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        }
-      }
-    },
-    "sectionRef": {
-      "type": "object",
-      "required": [
-        "kind",
-        "target"
-      ],
-      "additionalProperties": false,
-      "description": "Link whose text (section number and title) is generated from the target section.",
-      "properties": {
-        "kind": {
-          "const": "sectionRef"
-        },
-        "target": {
-          "$ref": "#/$defs/idType"
-        }
-      }
-    },
-    "biblioRef": {
-      "type": "object",
-      "required": [
-        "kind",
-        "key"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "const": "biblioRef"
-        },
-        "key": {
-          "type": "string"
-        }
-      }
-    },
-    "dfn": {
-      "type": "object",
-      "required": [
-        "kind",
-        "id",
-        "dfnType",
-        "content"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "const": "dfn"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "dfnType": {
-          "type": "string"
-        },
-        "export": {
-          "type": "boolean"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        }
-      }
-    },
-    "img": {
-      "type": "object",
-      "required": [
-        "kind",
-        "attrs"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "const": "img"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        }
-      }
-    },
-    "br": {
-      "type": "object",
-      "required": [
-        "kind"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "const": "br"
-        }
-      }
-    },
-    "crossReference": {
-      "type": "object",
-      "required": [
-        "href",
-        "term",
-        "linkText",
-        "type",
-        "spec",
-        "biblioKey"
-      ],
-      "additionalProperties": false,
-      "description": "A term defined in another specification and used here.",
-      "properties": {
-        "href": {
-          "type": "string",
-          "minLength": 1
-        },
-        "term": {
-          "type": "string",
-          "minLength": 1
-        },
-        "type": {
-          "type": "string"
-        },
-        "spec": {
-          "type": "string"
-        },
-        "biblioKey": {
-          "type": "string"
-        },
-        "linkText": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Canonical linking text; orders the index."
-        }
-      }
-    },
-    "biblioEntry": {
-      "type": "object",
-      "required": [
-        "key",
-        "status"
-      ],
-      "oneOf": [
-        {
-          "required": [
-            "authors",
-            "title",
-            "url"
-          ],
-          "not": {
-            "required": [
-              "content"
-            ]
-          }
-        },
-        {
-          "required": [
-            "content"
-          ]
-        }
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "key": {
-          "type": "string",
-          "minLength": 1
-        },
-        "status": {
-          "enum": [
-            "normative",
-            "informative"
-          ]
-        },
-        "authors": {
-          "type": "string"
-        },
-        "title": {
-          "type": "string"
-        },
-        "url": {
-          "type": "string"
-        },
-        "notes": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        }
+        "name": { "$ref": "#/$defs/text" },
+        "kind": { "enum": ["constructor", "method", "attribute", "static-method", "stringifier", "iterable"] },
+        "anchor": { "$ref": "#/$defs/anchor" },
+        "type": { "type": "string" },
+        "readonly": { "type": "boolean" }
       }
     },
     "requirement": {
       "type": "object",
-      "required": [
-        "id",
-        "section",
-        "level",
-        "keywords",
-        "statement"
-      ],
+      "required": ["id", "section", "subject", "conformanceClass", "level", "levelBasis", "effects", "sources"],
       "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "section": {
-          "$ref": "#/$defs/idType"
-        },
-        "level": {
-          "enum": [
-            "MUST",
-            "MUST NOT",
-            "SHOULD",
-            "SHOULD NOT",
-            "MAY"
-          ],
-          "description": "Strongest RFC 2119 keyword in the statement."
-        },
-        "keywords": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string"
-          }
-        },
-        "statement": {
-          "type": "string",
-          "minLength": 1
-        },
-        "appliesWhen": {
-          "$ref": "#/$defs/booleanExpression"
-        },
-        "description": {
-          "type": "string"
-        }
+        "id": { "$ref": "#/$defs/id" },
+        "section": { "$ref": "#/$defs/anchor" },
+        "subject": { "$ref": "#/$defs/id", "description": "The concept this requirement constrains" },
+        "conformanceClass": { "$ref": "#/$defs/id" },
+        "level": { "enum": ["MUST", "MUST NOT", "SHOULD", "SHOULD NOT", "MAY"] },
+        "levelBasis": { "enum": ["keyword", "algorithm"], "description": "keyword: an RFC 2119 term in the text; algorithm: steps are required to be followed, with the same result" },
+        "condition": { "$ref": "#/$defs/condition" },
+        "effects": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/effect" } },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
       }
     },
-    "dataType": {
-      "enum": [
-        "string",
-        "integer",
-        "decimal",
-        "number",
-        "boolean",
-        "date",
-        "binary",
-        "any"
-      ]
-    },
-    "cardinality": {
-      "enum": [
-        "one",
-        "many"
-      ]
-    },
-    "literal": {
-      "oneOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "number"
-        },
-        {
-          "type": "boolean"
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": [
-              "string",
-              "number",
-              "boolean"
-            ]
-          }
-        }
-      ]
-    },
-    "missingBehavior": {
-      "enum": [
-        "false",
-        "true",
-        "error",
-        "null"
-      ]
-    },
-    "literalExpression": {
+    "condition": {
       "type": "object",
-      "required": [
-        "kind",
-        "value"
-      ],
+      "required": ["summary"],
       "additionalProperties": false,
       "properties": {
-        "kind": {
-          "const": "literal"
-        },
-        "value": {
-          "$ref": "#/$defs/literal"
-        },
-        "valueType": {
-          "$ref": "#/$defs/dataType"
-        },
-        "cardinality": {
-          "$ref": "#/$defs/cardinality"
-        },
-        "description": {
-          "type": "string"
-        }
+        "summary": { "$ref": "#/$defs/text" },
+        "expression": { "$ref": "#/$defs/expression" }
       }
     },
-    "referenceExpression": {
+    "effect": {
       "type": "object",
-      "required": [
-        "kind",
-        "scope"
-      ],
+      "required": ["kind", "summary"],
       "additionalProperties": false,
-      "anyOf": [
-        {
-          "required": [
-            "name"
-          ]
-        },
-        {
-          "required": [
-            "path"
-          ]
-        }
-      ],
       "properties": {
-        "kind": {
-          "const": "ref"
-        },
-        "scope": {
-          "enum": [
-            "currentItem",
-            "currentOccurrence",
-            "sameSubfield",
-            "sameField",
-            "sameRecord",
-            "record",
-            "transaction",
-            "encoding",
-            "profile",
-            "global",
-            "context"
-          ]
-        },
-        "name": {
-          "type": "string",
-          "description": "Named context variable, such as DOCUMENT_MODE."
-        },
-        "path": {
-          "type": "string"
-        },
-        "href": {
-          "type": "string",
-          "description": "Where the referenced concept is defined."
-        },
-        "expectedType": {
-          "$ref": "#/$defs/dataType"
-        },
-        "cardinality": {
-          "$ref": "#/$defs/cardinality"
-        },
-        "description": {
-          "type": "string"
-        }
+        "kind": { "enum": ["returns", "fails", "throws", "sets", "appends", "reports-validation-error", "transitions", "constrains", "performs", "renders"] },
+        "summary": { "$ref": "#/$defs/text" },
+        "target": { "$ref": "#/$defs/text" },
+        "value": { "$ref": "#/$defs/expression" },
+        "error": { "$ref": "#/$defs/text" }
       }
     },
-    "comparisonExpression": {
+    "source": {
       "type": "object",
-      "required": [
-        "kind",
-        "op",
-        "left",
-        "returnType"
-      ],
+      "required": ["quote"],
       "additionalProperties": false,
       "properties": {
-        "kind": {
-          "const": "comparison"
-        },
-        "op": {
-          "enum": [
-            "eq",
-            "ne",
-            "gt",
-            "lt",
-            "gte",
-            "lte",
-            "contains",
-            "in",
-            "intersects",
-            "containsAny",
-            "matches",
-            "matchesAny",
-            "isSubsetOf",
-            "exists",
-            "isEmpty"
-          ]
-        },
-        "left": {
-          "$ref": "#/$defs/expression"
-        },
-        "right": {
-          "$ref": "#/$defs/expression"
-        },
-        "returnType": {
-          "const": "boolean"
-        },
-        "typeCoercion": {
-          "enum": [
-            "none",
-            "numeric",
-            "string",
-            "boolean",
-            "standardNumericString"
-          ]
-        },
-        "missingBehavior": {
-          "$ref": "#/$defs/missingBehavior"
-        },
-        "collectionSemantics": {
-          "enum": [
-            "scalar",
-            "leftCollection",
-            "rightCollection",
-            "bothCollections"
-          ]
-        },
-        "description": {
-          "type": "string"
-        }
-      }
-    },
-    "logicalExpression": {
-      "type": "object",
-      "required": [
-        "kind",
-        "op",
-        "args",
-        "returnType"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "const": "logical"
-        },
-        "op": {
-          "enum": [
-            "and",
-            "or",
-            "not"
-          ]
-        },
-        "args": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/booleanExpression"
-          }
-        },
-        "returnType": {
-          "const": "boolean"
-        },
-        "shortCircuit": {
-          "type": "boolean"
-        },
-        "description": {
-          "type": "string"
-        }
+        "anchor": { "$ref": "#/$defs/anchor" },
+        "step": { "type": "string", "pattern": "^\\d+(\\.\\d+)*$" },
+        "quote": { "$ref": "#/$defs/text", "description": "A verbatim excerpt of the spec text this requirement captures" }
       }
     },
     "expression": {
-      "oneOf": [
-        {
-          "$ref": "#/$defs/literalExpression"
-        },
-        {
-          "$ref": "#/$defs/referenceExpression"
-        },
-        {
-          "$ref": "#/$defs/comparisonExpression"
-        },
-        {
-          "$ref": "#/$defs/logicalExpression"
-        }
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["literal", "ref", "call", "comparison", "logical", "math"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "literal" } } }, "then": { "$ref": "#/$defs/literal" } },
+        { "if": { "properties": { "kind": { "const": "ref" } } }, "then": { "$ref": "#/$defs/ref" } },
+        { "if": { "properties": { "kind": { "const": "call" } } }, "then": { "$ref": "#/$defs/call" } },
+        { "if": { "properties": { "kind": { "const": "comparison" } } }, "then": { "$ref": "#/$defs/comparison" } },
+        { "if": { "properties": { "kind": { "const": "logical" } } }, "then": { "$ref": "#/$defs/logical" } },
+        { "if": { "properties": { "kind": { "const": "math" } } }, "then": { "$ref": "#/$defs/math" } }
       ]
     },
-    "booleanExpression": {
-      "oneOf": [
-        {
-          "$ref": "#/$defs/comparisonExpression"
-        },
-        {
-          "$ref": "#/$defs/logicalExpression"
-        }
-      ]
-    },
-    "listItem": {
+    "literal": {
       "type": "object",
-      "required": [
-        "content"
-      ],
+      "required": ["kind", "value"],
       "additionalProperties": false,
       "properties": {
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
-        }
+        "kind": { "const": "literal" },
+        "value": {},
+        "valueType": { "enum": ["string", "codePoint", "byte", "integer", "boolean", "null", "failure", "list", "state"] }
       }
     },
-    "preformatted": {
+    "ref": {
       "type": "object",
-      "required": [
-        "kind",
-        "content"
-      ],
+      "required": ["kind", "path"],
       "additionalProperties": false,
-      "description": "Preformatted text such as Web IDL or code samples; whitespace is significant.",
       "properties": {
-        "kind": {
-          "const": "preformatted"
-        },
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        }
+        "kind": { "const": "ref" },
+        "path": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$" }
       }
     },
-    "tableCell": {
+    "call": {
       "type": "object",
-      "required": [
-        "header",
-        "content"
-      ],
+      "required": ["kind", "function", "args"],
       "additionalProperties": false,
       "properties": {
-        "header": {
-          "type": "boolean"
-        },
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
-        }
+        "kind": { "const": "call" },
+        "function": { "$ref": "#/$defs/text" },
+        "args": { "type": "array", "items": { "$ref": "#/$defs/expression" } }
       }
     },
-    "tableRow": {
+    "comparison": {
       "type": "object",
-      "required": [
-        "cells"
-      ],
+      "required": ["kind", "op", "left"],
       "additionalProperties": false,
       "properties": {
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "cells": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/tableCell"
-          }
-        }
+        "kind": { "const": "comparison" },
+        "op": { "enum": ["eq", "ne", "lt", "lte", "gt", "gte", "in", "notIn", "isA", "startsWith", "contains", "isNull", "notNull", "isEmpty", "notEmpty"] },
+        "left": { "$ref": "#/$defs/expression" },
+        "right": { "$ref": "#/$defs/expression" }
       }
     },
-    "table": {
+    "logical": {
       "type": "object",
-      "required": [
-        "kind",
-        "groups"
-      ],
+      "required": ["kind", "op", "args"],
       "additionalProperties": false,
       "properties": {
-        "kind": {
-          "const": "table"
-        },
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "groups": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "group",
-              "rows"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "group": {
-                "enum": [
-                  "thead",
-                  "tbody",
-                  "tfoot"
-                ]
-              },
-              "class": {
-                "type": "string"
-              },
-              "id": {
-                "$ref": "#/$defs/idType"
-              },
-              "attrs": {
-                "$ref": "#/$defs/attrs"
-              },
-              "rows": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/tableRow"
-                }
-              }
-            }
-          }
-        }
+        "kind": { "const": "logical" },
+        "op": { "enum": ["and", "or", "not"] },
+        "args": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/expression" } }
       }
     },
-    "rule": {
+    "math": {
       "type": "object",
-      "required": [
-        "kind"
-      ],
+      "required": ["kind", "op", "args"],
       "additionalProperties": false,
       "properties": {
-        "kind": {
-          "const": "rule"
-        },
-        "class": {
-          "type": "string"
-        },
-        "id": {
-          "$ref": "#/$defs/idType"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        }
-      }
-    },
-    "genericBlock": {
-      "type": "object",
-      "required": [
-        "kind",
-        "tag",
-        "content"
-      ],
-      "additionalProperties": false,
-      "description": "An element the model has no specific kind for yet; counted as unmodeled.",
-      "properties": {
-        "kind": {
-          "const": "element"
-        },
-        "tag": {
-          "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/block"
-          }
-        }
-      }
-    },
-    "genericInline": {
-      "type": "object",
-      "required": [
-        "kind",
-        "tag",
-        "content"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "const": "element"
-        },
-        "tag": {
-          "type": "string"
-        },
-        "attrs": {
-          "$ref": "#/$defs/attrs"
-        },
-        "content": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/inlineNode"
-          }
-        }
+        "kind": { "const": "math" },
+        "op": { "enum": ["add", "subtract", "multiply", "divide", "modulo", "power", "length"] },
+        "args": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/expression" } }
       }
     }
   }

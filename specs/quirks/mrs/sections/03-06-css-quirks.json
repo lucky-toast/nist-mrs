@@ -1,0 +1,68 @@
+{
+  "section": "the-table-cell-width-calculation-quirk",
+  "concepts": [
+    {
+      "id": "the-table-cell-width-calculation-quirk",
+      "name": "table cell width calculation quirk",
+      "kind": "behavior",
+      "anchor": "the-table-cell-width-calculation-quirk",
+      "description": "Images in an auto-width table cell do not create soft wrap opportunities."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "table-cell-width-calculation.no-soft-wrap-around-images",
+      "subject": "the-table-cell-width-calculation-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST NOT",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode, calculating the min-content width of an inline formatting context whose containing block is a table cell with auto width.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "quirks",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "cell.width"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "auto",
+                "valueType": "state"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Inline-level replaced img elements in that inline formatting context have no soft wrap opportunity before or after them."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "In quirks mode, for the purpose of calculating the min-content width of an inline formatting context for which a table cell cell is the containing block, if cell has a computed value of the width property that is auto, img elements that are inline-level replaced elements in that inline formatting context must not have a soft wrap opportunity before or after them",
+          "anchor": "the-table-cell-width-calculation-quirk"
+        }
+      ]
+    }
+  ]
+}

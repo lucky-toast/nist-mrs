@@ -1,0 +1,847 @@
+{
+  "section": "url-serializing",
+  "concepts": [
+    {
+      "id": "concept-url-serializer",
+      "name": "URL serializer",
+      "kind": "algorithm",
+      "anchor": "concept-url-serializer",
+      "description": "Serializes a URL record to an ASCII string.",
+      "inputs": [
+        {
+          "name": "url",
+          "type": "URL"
+        },
+        {
+          "name": "exclude scheme",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "exclude fragment",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "output": "ASCII string"
+    },
+    {
+      "id": "url-serializer-exclude-scheme",
+      "name": "exclude scheme",
+      "kind": "term",
+      "anchor": "url-serializer-exclude-scheme",
+      "description": "Boolean parameter, default false: omit the scheme."
+    },
+    {
+      "id": "url-serializer-exclude-fragment",
+      "name": "exclude fragment",
+      "kind": "term",
+      "anchor": "url-serializer-exclude-fragment",
+      "description": "Boolean parameter, default false: omit the fragment."
+    },
+    {
+      "id": "url-path-serializer",
+      "name": "URL path serializer",
+      "kind": "algorithm",
+      "anchor": "url-path-serializer",
+      "description": "Serializes a URL path to an ASCII string.",
+      "inputs": [
+        {
+          "name": "urlOrPath",
+          "type": "URL or URL path"
+        }
+      ],
+      "output": "ASCII string"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url-serializer.output-init",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "output starts as the empty string.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let output be the empty string",
+          "anchor": "concept-url-serializer",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.scheme",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "exclude scheme is false",
+        "expression": {
+          "kind": "comparison",
+          "op": "eq",
+          "left": {
+            "kind": "ref",
+            "path": "excludeScheme"
+          },
+          "right": {
+            "kind": "literal",
+            "value": false,
+            "valueType": "boolean"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "scheme and : are appended.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "url.scheme"
+              },
+              {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If exclude scheme is false, then append url's scheme, followed by U+003A (:), to output",
+          "anchor": "concept-url-serializer",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.host-present",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url's host is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "url.host"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Perform the authority steps (//, credentials, host, port)."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's host is non-null",
+          "anchor": "concept-url-serializer",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.slashes",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url's host is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "url.host"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "// is appended.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": "//",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Append \"//\" to output",
+          "anchor": "concept-url-serializer",
+          "step": "3.1"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.credentials",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url includes credentials",
+        "expression": {
+          "kind": "call",
+          "function": "includesCredentials",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "url"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Perform the credential-appending steps."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url includes credentials, then",
+          "anchor": "concept-url-serializer",
+          "step": "3.2"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.username",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url includes credentials",
+        "expression": {
+          "kind": "call",
+          "function": "includesCredentials",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "url"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "username is appended.",
+          "target": "output",
+          "value": {
+            "kind": "ref",
+            "path": "url.username"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Append url's username to output",
+          "anchor": "concept-url-serializer",
+          "step": "3.2.1"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.password",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "password is non-empty",
+        "expression": {
+          "kind": "comparison",
+          "op": "ne",
+          "left": {
+            "kind": "ref",
+            "path": "url.password"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": ": and password are appended.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              },
+              {
+                "kind": "ref",
+                "path": "url.password"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's password is not the empty string, then append U+003A (:), followed by url's password, to output",
+          "anchor": "concept-url-serializer",
+          "step": "3.2.2"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.at-sign",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url includes credentials",
+        "expression": {
+          "kind": "call",
+          "function": "includesCredentials",
+          "args": [
+            {
+              "kind": "ref",
+              "path": "url"
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "@ is appended.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": "@",
+            "valueType": "codePoint"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Append U+0040 (@) to output",
+          "anchor": "concept-url-serializer",
+          "step": "3.2.3"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.host",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url's host is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "url.host"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "The serialized host is appended.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "serializeHost",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "url.host"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Append url's host, serialized, to output",
+          "anchor": "concept-url-serializer",
+          "step": "3.3"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.port",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url's port is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "url.port"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": ": and the serialized port are appended.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "literal",
+                "value": ":",
+                "valueType": "codePoint"
+              },
+              {
+                "kind": "call",
+                "function": "serializeInteger",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "url.port"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's port is non-null, append U+003A (:) followed by url's port, serialized, to output",
+          "anchor": "concept-url-serializer",
+          "step": "3.4"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.path-dot-guard",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "host is null, path is a list with size > 1, and first segment is empty",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isNull",
+              "left": {
+                "kind": "ref",
+                "path": "url.host"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "hasOpaquePath",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "url"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "comparison",
+              "op": "gt",
+              "left": {
+                "kind": "ref",
+                "path": "url.path.size"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "url.path.first"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "",
+                "valueType": "string"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "/. is appended so the path is not reparsed as an authority.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": "/.",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's host is null, url does not have an opaque path, url's path's size is greater than 1, and url's path[0] is the empty string, then append U+002F (/) followed by U+002E (.) to output",
+          "anchor": "concept-url-serializer",
+          "step": "4"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.path",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "The URL path serialization of url is appended.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "urlPathSerializer",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "url"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Append the result of URL path serializing url to output",
+          "anchor": "concept-url-serializer",
+          "step": "5"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.query",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "url's query is non-null",
+        "expression": {
+          "kind": "comparison",
+          "op": "notNull",
+          "left": {
+            "kind": "ref",
+            "path": "url.query"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "? and the query are appended.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "?",
+                "valueType": "codePoint"
+              },
+              {
+                "kind": "ref",
+                "path": "url.query"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's query is non-null, append U+003F (?), followed by url's query, to output",
+          "anchor": "concept-url-serializer",
+          "step": "6"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.fragment",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "exclude fragment is false and fragment is non-null",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "excludeFragment"
+              },
+              "right": {
+                "kind": "literal",
+                "value": false,
+                "valueType": "boolean"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "url.fragment"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "# and the fragment are appended.",
+          "target": "output",
+          "value": {
+            "kind": "call",
+            "function": "concat",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "#",
+                "valueType": "codePoint"
+              },
+              {
+                "kind": "ref",
+                "path": "url.fragment"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If exclude fragment is false and url's fragment is non-null, then append U+0023 (#), followed by url's fragment, to output",
+          "anchor": "concept-url-serializer",
+          "step": "7"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.return",
+      "subject": "concept-url-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "output is returned.",
+          "value": {
+            "kind": "ref",
+            "path": "output"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return output",
+          "anchor": "concept-url-serializer",
+          "step": "8"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.path.let",
+      "subject": "url-path-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "path is urlOrPath's path when urlOrPath is a URL, otherwise urlOrPath itself.",
+          "target": "path"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let path be urlOrPath's path if urlOrPath is a URL; otherwise urlOrPath",
+          "anchor": "url-path-serializer",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.path.opaque",
+      "subject": "url-path-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "path is a URL path segment",
+        "expression": {
+          "kind": "comparison",
+          "op": "isA",
+          "left": {
+            "kind": "ref",
+            "path": "path"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "URL path segment",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "An opaque path is returned as is.",
+          "value": {
+            "kind": "ref",
+            "path": "path"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If path is a URL path segment, then return path",
+          "anchor": "url-path-serializer",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.path.output",
+      "subject": "url-path-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "output starts empty.",
+          "target": "output",
+          "value": {
+            "kind": "literal",
+            "value": "",
+            "valueType": "string"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let output be the empty string",
+          "anchor": "url-path-serializer",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.path.segments",
+      "subject": "url-path-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "appends",
+          "summary": "Each segment is appended preceded by /.",
+          "target": "output"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "For each segment of path: append U+002F (/) followed by segment to output",
+          "anchor": "url-path-serializer",
+          "step": "4"
+        }
+      ]
+    },
+    {
+      "id": "url-serializer.path.return",
+      "subject": "url-path-serializer",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "output is returned.",
+          "value": {
+            "kind": "ref",
+            "path": "output"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return output",
+          "anchor": "url-path-serializer",
+          "step": "5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "section": "url-miscellaneous",
+  "concepts": [
+    {
+      "id": "special-scheme",
+      "name": "special scheme",
+      "kind": "set",
+      "anchor": "special-scheme",
+      "description": "ASCII strings listed in the table, each with a default port: ftp 21, file null, http 80, https 443, ws 80, wss 443.",
+      "values": [
+        {
+          "name": "ftp",
+          "description": "default port 21"
+        },
+        {
+          "name": "file",
+          "description": "default port null"
+        },
+        {
+          "name": "http",
+          "description": "default port 80"
+        },
+        {
+          "name": "https",
+          "description": "default port 443"
+        },
+        {
+          "name": "ws",
+          "description": "default port 80"
+        },
+        {
+          "name": "wss",
+          "description": "default port 443"
+        }
+      ]
+    },
+    {
+      "id": "default-port",
+      "name": "default port",
+      "kind": "term",
+      "anchor": "default-port",
+      "description": "The default port for a special scheme per the table; null for any other ASCII string."
+    },
+    {
+      "id": "is-special",
+      "name": "special URL",
+      "kind": "term",
+      "anchor": "is-special",
+      "description": "A URL whose scheme is a special scheme."
+    },
+    {
+      "id": "is-not-special",
+      "name": "not special URL",
+      "kind": "term",
+      "anchor": "is-not-special",
+      "description": "A URL whose scheme is not a special scheme."
+    },
+    {
+      "id": "url-opaque-path",
+      "name": "opaque path",
+      "kind": "term",
+      "anchor": "url-opaque-path",
+      "description": "A URL has an opaque path if its path is a URL path segment."
+    },
+    {
+      "id": "cannot-have-a-username-password-port",
+      "name": "cannot have a username/password/port",
+      "kind": "term",
+      "anchor": "cannot-have-a-username-password-port",
+      "description": "True if host is null or empty, or scheme is \"file\"."
+    },
+    {
+      "id": "concept-base-url",
+      "name": "base URL",
+      "kind": "term",
+      "anchor": "concept-base-url",
+      "description": "A URL designated for resolving relative-URL strings."
+    },
+    {
+      "id": "windows-drive-letter",
+      "name": "Windows drive letter",
+      "kind": "term",
+      "anchor": "windows-drive-letter",
+      "description": "Two code points: an ASCII alpha then U+003A (:) or U+007C (|)."
+    },
+    {
+      "id": "normalized-windows-drive-letter",
+      "name": "normalized Windows drive letter",
+      "kind": "term",
+      "anchor": "normalized-windows-drive-letter",
+      "description": "A Windows drive letter whose second code point is U+003A (:)."
+    },
+    {
+      "id": "start-with-a-windows-drive-letter",
+      "name": "starts with a Windows drive letter",
+      "kind": "term",
+      "anchor": "start-with-a-windows-drive-letter",
+      "description": "String has length >= 2, first two code points are a Windows drive letter, and length is 2 or third code point is /, \\, ? or #."
+    },
+    {
+      "id": "shorten-a-urls-path",
+      "name": "shorten a URL's path",
+      "kind": "algorithm",
+      "anchor": "shorten-a-urls-path",
+      "description": "Removes the last path segment unless the path is a single normalized Windows drive letter of a file URL.",
+      "inputs": [
+        {
+          "name": "url",
+          "type": "URL"
+        }
+      ],
+      "output": "none (mutates url's path)"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "url.special-scheme.default-ports",
+      "subject": "special-scheme",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "A scheme is looked up for its default port."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "The special schemes and default ports are ftp 21, file null, http 80, https 443, ws 80, wss 443; any other scheme has default port null.",
+          "target": "default-port"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "The default port for a special scheme is listed in the second column on the same row. The default port for any other ASCII string is null.",
+          "anchor": "special-scheme"
+        }
+      ]
+    },
+    {
+      "id": "url.special-is-special",
+      "subject": "is-special",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A URL is special exactly when its scheme is a special scheme.",
+          "target": "url"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL is special if its scheme is a special scheme.",
+          "anchor": "is-special"
+        }
+      ]
+    },
+    {
+      "id": "url.not-special",
+      "subject": "is-not-special",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A URL is not special exactly when its scheme is not a special scheme.",
+          "target": "url"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL is not special if its scheme is not a special scheme.",
+          "anchor": "is-not-special"
+        }
+      ]
+    },
+    {
+      "id": "url.includes-credentials",
+      "subject": "concept-url",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A URL includes credentials if its username or password is not the empty string.",
+          "target": "url",
+          "value": {
+            "kind": "logical",
+            "op": "or",
+            "args": [
+              {
+                "kind": "comparison",
+                "op": "ne",
+                "left": {
+                  "kind": "ref",
+                  "path": "url.username"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "",
+                  "valueType": "string"
+                }
+              },
+              {
+                "kind": "comparison",
+                "op": "ne",
+                "left": {
+                  "kind": "ref",
+                  "path": "url.password"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "",
+                  "valueType": "string"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL includes credentials if its username or password is not the empty string.",
+          "anchor": "url-miscellaneous"
+        }
+      ]
+    },
+    {
+      "id": "url.opaque-path-definition",
+      "subject": "url-opaque-path",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A URL has an opaque path exactly when its path is a URL path segment rather than a list.",
+          "target": "url.path",
+          "value": {
+            "kind": "comparison",
+            "op": "isA",
+            "left": {
+              "kind": "ref",
+              "path": "url.path"
+            },
+            "right": {
+              "kind": "literal",
+              "value": "URL path segment",
+              "valueType": "string"
+            }
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL has an opaque path if its path is a URL path segment.",
+          "anchor": "url-opaque-path"
+        }
+      ]
+    },
+    {
+      "id": "url.cannot-have-credentials-or-port",
+      "subject": "cannot-have-a-username-password-port",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A URL cannot have a username, password or port if its host is null or empty or its scheme is \"file\".",
+          "target": "url",
+          "value": {
+            "kind": "logical",
+            "op": "or",
+            "args": [
+              {
+                "kind": "comparison",
+                "op": "isNull",
+                "left": {
+                  "kind": "ref",
+                  "path": "url.host"
+                }
+              },
+              {
+                "kind": "comparison",
+                "op": "eq",
+                "left": {
+                  "kind": "ref",
+                  "path": "url.host"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "",
+                  "valueType": "string"
+                }
+              },
+              {
+                "kind": "comparison",
+                "op": "eq",
+                "left": {
+                  "kind": "ref",
+                  "path": "url.scheme"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "file",
+                  "valueType": "string"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL cannot have a username/password/port if its host is null or the empty string, or its scheme is \"file\".",
+          "anchor": "cannot-have-a-username-password-port"
+        }
+      ]
+    },
+    {
+      "id": "url.base-url-designation",
+      "subject": "concept-base-url",
+      "conformanceClass": "implementation",
+      "level": "MAY",
+      "levelBasis": "keyword",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Any URL can be designated as a base URL, used by the URL parser when the input might be relative.",
+          "target": "url"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A URL can be designated as base URL.",
+          "anchor": "concept-base-url"
+        }
+      ]
+    },
+    {
+      "id": "url.windows-drive-letter.definition",
+      "subject": "windows-drive-letter",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A Windows drive letter is exactly two code points: an ASCII alpha, then U+003A (:) or U+007C (|).",
+          "target": "windows-drive-letter"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A Windows drive letter is two code points, of which the first is an ASCII alpha and the second is either U+003A (:) or U+007C (|).",
+          "anchor": "windows-drive-letter"
+        }
+      ]
+    },
+    {
+      "id": "url.windows-drive-letter.normalized",
+      "subject": "normalized-windows-drive-letter",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A normalized Windows drive letter is a Windows drive letter with U+003A (:) as the second code point.",
+          "target": "normalized-windows-drive-letter"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A normalized Windows drive letter is a Windows drive letter of which the second code point is U+003A (:).",
+          "anchor": "normalized-windows-drive-letter"
+        }
+      ]
+    },
+    {
+      "id": "url.windows-drive-letter.starts-with",
+      "subject": "start-with-a-windows-drive-letter",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "A string starts with a Windows drive letter when length >= 2, its first two code points are a Windows drive letter, and it either has length 2 or its third code point is /, \\, ? or #.",
+          "target": "string",
+          "value": {
+            "kind": "logical",
+            "op": "and",
+            "args": [
+              {
+                "kind": "comparison",
+                "op": "gte",
+                "left": {
+                  "kind": "ref",
+                  "path": "string.length"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 2,
+                  "valueType": "integer"
+                }
+              },
+              {
+                "kind": "call",
+                "function": "isWindowsDriveLetter",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "string.first2"
+                  }
+                ]
+              },
+              {
+                "kind": "logical",
+                "op": "or",
+                "args": [
+                  {
+                    "kind": "comparison",
+                    "op": "eq",
+                    "left": {
+                      "kind": "ref",
+                      "path": "string.length"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 2,
+                      "valueType": "integer"
+                    }
+                  },
+                  {
+                    "kind": "comparison",
+                    "op": "in",
+                    "left": {
+                      "kind": "ref",
+                      "path": "string.third"
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": [
+                        "/",
+                        "\\",
+                        "?",
+                        "#"
+                      ],
+                      "valueType": "list"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "A string starts with a Windows drive letter if all of the following are true: its length is greater than or equal to 2 its first two code points are a Windows drive letter its length is 2 or its third code point is U+002F (/), U+005C (\\), U+003F (?), or U+0023 (#).",
+          "anchor": "start-with-a-windows-drive-letter"
+        }
+      ]
+    },
+    {
+      "id": "url.shorten-path.assert",
+      "subject": "shorten-a-urls-path",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "Precondition: url does not have an opaque path.",
+          "value": {
+            "kind": "logical",
+            "op": "not",
+            "args": [
+              {
+                "kind": "call",
+                "function": "hasOpaquePath",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "url"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Assert: url does not have an opaque path",
+          "anchor": "shorten-a-urls-path",
+          "step": "1"
+        }
+      ]
+    },
+    {
+      "id": "url.shorten-path.let-path",
+      "subject": "shorten-a-urls-path",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "path is url's path.",
+          "target": "path",
+          "value": {
+            "kind": "ref",
+            "path": "url.path"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let path be url's path",
+          "anchor": "shorten-a-urls-path",
+          "step": "2"
+        }
+      ]
+    },
+    {
+      "id": "url.shorten-path.file-drive-letter",
+      "subject": "shorten-a-urls-path",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "Scheme is file, path has one item, and that item is a normalized Windows drive letter.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "url.scheme"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "file",
+                "valueType": "string"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "path.size"
+              },
+              "right": {
+                "kind": "literal",
+                "value": 1,
+                "valueType": "integer"
+              }
+            },
+            {
+              "kind": "call",
+              "function": "isNormalizedWindowsDriveLetter",
+              "args": [
+                {
+                  "kind": "ref",
+                  "path": "path.first"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return without removing anything."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If url's scheme is \"file\", path's size is 1, and path[0] is a normalized Windows drive letter, then return",
+          "anchor": "shorten-a-urls-path",
+          "step": "3"
+        }
+      ]
+    },
+    {
+      "id": "url.shorten-path.remove-last",
+      "subject": "shorten-a-urls-path",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "Remove path's last item, if any.",
+          "target": "path"
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Remove path's last item, if any",
+          "anchor": "shorten-a-urls-path",
+          "step": "4"
+        }
+      ]
+    },
+    {
+      "id": "url.windows-drive-letter.only-normalized-conforms",
+      "subject": "normalized-windows-drive-letter",
+      "conformanceClass": "content",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "In valid URL strings only a normalized Windows drive letter is conforming."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "As per the URL writing section, only a normalized Windows drive letter is conforming.",
+          "anchor": "normalized-windows-drive-letter"
+        }
+      ]
+    }
+  ]
+}

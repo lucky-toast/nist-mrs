@@ -1,0 +1,311 @@
+{
+  "section": "the-body-element-fills-the-html-element-quirk",
+  "concepts": [
+    {
+      "id": "the-body-element-fills-the-html-element-quirk",
+      "name": "body element fills the html element quirk",
+      "kind": "behavior",
+      "anchor": "the-body-element-fills-the-html-element-quirk",
+      "description": "In quirks mode an auto-height body element stretches to fill the html element."
+    },
+    {
+      "id": "the-body-element-fills-the-html-element-quirk-size",
+      "name": "body border box size in the block flow direction",
+      "kind": "algorithm",
+      "anchor": "the-body-element-fills-the-html-element-quirk",
+      "description": "Computes the block-axis border box size of the body element so that it fills its container.",
+      "inputs": [
+        {
+          "name": "body",
+          "type": "element"
+        }
+      ],
+      "output": "A length"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "body-element-fills-the-html-element-quirk.use-algorithm",
+      "subject": "the-body-element-fills-the-html-element-quirk",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "Quirks mode; the document's body element is not null; its block-axis size is auto; it is not absolutely positioned, fixed, or floated; and it is neither inline-level nor a multi-column spanning element.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "document.mode"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "quirks",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "body"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "or",
+              "args": [
+                {
+                  "kind": "logical",
+                  "op": "and",
+                  "args": [
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "body.width"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "auto",
+                        "valueType": "state"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "body.writingMode"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "vertical",
+                        "valueType": "state"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "kind": "logical",
+                  "op": "and",
+                  "args": [
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "body.height"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "auto",
+                        "valueType": "state"
+                      }
+                    },
+                    {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "path": "body.writingMode"
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "horizontal",
+                        "valueType": "state"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "comparison",
+              "op": "notIn",
+              "left": {
+                "kind": "ref",
+                "path": "body.position"
+              },
+              "right": {
+                "kind": "literal",
+                "value": [
+                  "absolute",
+                  "fixed"
+                ],
+                "valueType": "list"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "body.float"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "none",
+                "valueType": "state"
+              }
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "isInlineLevel",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "body"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "logical",
+              "op": "not",
+              "args": [
+                {
+                  "kind": "call",
+                  "function": "isMultiColumnSpanning",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "path": "body"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "performs",
+          "summary": "The body element's border box size in the block flow direction is set by the algorithm below."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "...then body must have its border box size in the block flow direction set using the following algorithm",
+          "anchor": "the-body-element-fills-the-html-element-quirk"
+        }
+      ]
+    },
+    {
+      "id": "body-element-fills-the-html-element-quirk.step-1-margins",
+      "subject": "the-body-element-fills-the-html-element-quirk-size",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "margins is the sum of the used block-axis margins: left and right in a vertical writing mode, top and bottom otherwise.",
+          "target": "margins",
+          "value": {
+            "kind": "call",
+            "function": "sumOfUsedBlockAxisMargins",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "body"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let margins be the sum of the used values of the margin-left and margin-right properties of body if body has a vertical writing mode, otherwise let margins be the sum of the used values of the margin-top and margin-bottom properties of body",
+          "anchor": "the-body-element-fills-the-html-element-quirk"
+        }
+      ]
+    },
+    {
+      "id": "body-element-fills-the-html-element-quirk.step-2-size",
+      "subject": "the-body-element-fills-the-html-element-quirk-size",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "size is the size of the body's parent's content box in the block flow direction minus margins.",
+          "target": "size",
+          "value": {
+            "kind": "math",
+            "op": "subtract",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "body.parent.contentBox.blockSize"
+              },
+              {
+                "kind": "ref",
+                "path": "margins"
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let size be the size of body's parent element's content box in the block flow direction minus margins",
+          "anchor": "the-body-element-fills-the-html-element-quirk"
+        }
+      ]
+    },
+    {
+      "id": "body-element-fills-the-html-element-quirk.step-3-result",
+      "subject": "the-body-element-fills-the-html-element-quirk-size",
+      "conformanceClass": "user-agent",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "The larger of size and the element's normal border box size per CSS.",
+          "value": {
+            "kind": "call",
+            "function": "max",
+            "args": [
+              {
+                "kind": "ref",
+                "path": "size"
+              },
+              {
+                "kind": "call",
+                "function": "normalBorderBoxSize",
+                "args": [
+                  {
+                    "kind": "ref",
+                    "path": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return the bigger value of size and the normal border box size the element would have according to the CSS specification",
+          "anchor": "the-body-element-fills-the-html-element-quirk"
+        }
+      ]
+    }
+  ]
+}

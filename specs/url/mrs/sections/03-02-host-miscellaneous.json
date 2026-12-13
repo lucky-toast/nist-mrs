@@ -1,0 +1,424 @@
+{
+  "section": "host-miscellaneous",
+  "concepts": [
+    {
+      "id": "forbidden-host-code-point",
+      "name": "forbidden host code point",
+      "kind": "set",
+      "anchor": "forbidden-host-code-point",
+      "description": "Code points that may not appear in a host.",
+      "values": [
+        {
+          "name": "U+0000"
+        },
+        {
+          "name": "U+0009"
+        },
+        {
+          "name": "U+000A"
+        },
+        {
+          "name": "U+000D"
+        },
+        {
+          "name": "U+0020"
+        },
+        {
+          "name": "U+0023 (#)"
+        },
+        {
+          "name": "U+002F (/)"
+        },
+        {
+          "name": "U+003A (:)"
+        },
+        {
+          "name": "U+003C (<)"
+        },
+        {
+          "name": "U+003E (>)"
+        },
+        {
+          "name": "U+003F (?)"
+        },
+        {
+          "name": "U+0040 (@)"
+        },
+        {
+          "name": "U+005B ([)"
+        },
+        {
+          "name": "U+005C (\\)"
+        },
+        {
+          "name": "U+005D (])"
+        },
+        {
+          "name": "U+005E (^)"
+        },
+        {
+          "name": "U+007C (|)"
+        }
+      ]
+    },
+    {
+      "id": "forbidden-domain-code-point",
+      "name": "forbidden domain code point",
+      "kind": "set",
+      "anchor": "forbidden-domain-code-point",
+      "description": "A forbidden host code point, a C0 control, U+0025 (%), or U+007F DELETE.",
+      "values": [
+        {
+          "name": "forbidden host code point"
+        },
+        {
+          "name": "C0 control"
+        },
+        {
+          "name": "U+0025 (%)"
+        },
+        {
+          "name": "U+007F DELETE"
+        }
+      ]
+    },
+    {
+      "id": "host-public-suffix",
+      "name": "public suffix",
+      "kind": "algorithm",
+      "anchor": "host-public-suffix",
+      "description": "Returns null or the domain portion of a host that is on the Public Suffix List.",
+      "inputs": [
+        {
+          "name": "host",
+          "type": "host"
+        }
+      ],
+      "output": "null or domain"
+    },
+    {
+      "id": "host-registrable-domain",
+      "name": "registrable domain",
+      "kind": "algorithm",
+      "anchor": "host-registrable-domain",
+      "description": "Returns null or a domain formed by the host's public suffix and the label preceding it.",
+      "inputs": [
+        {
+          "name": "host",
+          "type": "host"
+        }
+      ],
+      "output": "null or domain"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "host.public-suffix.not-domain",
+      "subject": "host-public-suffix",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "host is not a domain.",
+        "expression": {
+          "kind": "logical",
+          "op": "not",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isA",
+              "left": {
+                "kind": "ref",
+                "path": "host"
+              },
+              "right": {
+                "kind": "literal",
+                "value": "domain",
+                "valueType": "string"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return null.",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If host is not a domain, then return null",
+          "anchor": "host-public-suffix"
+        }
+      ]
+    },
+    {
+      "id": "host.public-suffix.compute",
+      "subject": "host-public-suffix",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "host is a domain.",
+        "expression": {
+          "kind": "comparison",
+          "op": "isA",
+          "left": {
+            "kind": "ref",
+            "path": "host"
+          },
+          "right": {
+            "kind": "literal",
+            "value": "domain",
+            "valueType": "string"
+          }
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "trailingDot is \".\" if host ends with \".\", otherwise the empty string.",
+          "target": "trailingDot"
+        },
+        {
+          "kind": "sets",
+          "summary": "publicSuffix is determined by the Public Suffix List algorithm with host as domain.",
+          "target": "publicSuffix"
+        },
+        {
+          "kind": "constrains",
+          "summary": "publicSuffix is an ASCII string that ends with trailingDot."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let trailingDot be \".\" if host ends with \".\"; otherwise the empty string",
+          "anchor": "host-public-suffix"
+        },
+        {
+          "quote": "Let publicSuffix be the public suffix determined by running the Public Suffix List algorithm with host as domain. [PSL]",
+          "anchor": "host-public-suffix"
+        },
+        {
+          "quote": "Assert: publicSuffix is an ASCII string that ends with trailingDot",
+          "anchor": "host-public-suffix"
+        }
+      ]
+    },
+    {
+      "id": "host.public-suffix.return",
+      "subject": "host-public-suffix",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return publicSuffix.",
+          "value": {
+            "kind": "ref",
+            "path": "publicSuffix"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return publicSuffix",
+          "anchor": "host-public-suffix"
+        }
+      ]
+    },
+    {
+      "id": "host.registrable-domain.none",
+      "subject": "host-registrable-domain",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "host's public suffix is null or equals host.",
+        "expression": {
+          "kind": "logical",
+          "op": "or",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "isNull",
+              "left": {
+                "kind": "ref",
+                "path": "host.publicSuffix"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "path": "host.publicSuffix"
+              },
+              "right": {
+                "kind": "ref",
+                "path": "host"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return null.",
+          "value": {
+            "kind": "literal",
+            "value": null,
+            "valueType": "null"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "If host's public suffix is null or host's public suffix equals host, then return null",
+          "anchor": "host-registrable-domain"
+        }
+      ]
+    },
+    {
+      "id": "host.registrable-domain.compute",
+      "subject": "host-registrable-domain",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "condition": {
+        "summary": "host has a public suffix that differs from host.",
+        "expression": {
+          "kind": "logical",
+          "op": "and",
+          "args": [
+            {
+              "kind": "comparison",
+              "op": "notNull",
+              "left": {
+                "kind": "ref",
+                "path": "host.publicSuffix"
+              }
+            },
+            {
+              "kind": "comparison",
+              "op": "ne",
+              "left": {
+                "kind": "ref",
+                "path": "host.publicSuffix"
+              },
+              "right": {
+                "kind": "ref",
+                "path": "host"
+              }
+            }
+          ]
+        }
+      },
+      "effects": [
+        {
+          "kind": "sets",
+          "summary": "trailingDot is \".\" if host ends with \".\", otherwise the empty string.",
+          "target": "trailingDot"
+        },
+        {
+          "kind": "sets",
+          "summary": "registrableDomain is determined by the Public Suffix List algorithm with host as domain.",
+          "target": "registrableDomain"
+        },
+        {
+          "kind": "constrains",
+          "summary": "registrableDomain is an ASCII string that ends with trailingDot."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Let trailingDot be \".\" if host ends with \".\"; otherwise the empty string",
+          "anchor": "host-registrable-domain"
+        },
+        {
+          "quote": "Let registrableDomain be the registrable domain determined by running the Public Suffix List algorithm with host as domain. [PSL]",
+          "anchor": "host-registrable-domain"
+        },
+        {
+          "quote": "Assert: registrableDomain is an ASCII string that ends with trailingDot",
+          "anchor": "host-registrable-domain"
+        }
+      ]
+    },
+    {
+      "id": "host.registrable-domain.return",
+      "subject": "host-registrable-domain",
+      "conformanceClass": "implementation",
+      "level": "MUST",
+      "levelBasis": "algorithm",
+      "effects": [
+        {
+          "kind": "returns",
+          "summary": "Return registrableDomain.",
+          "value": {
+            "kind": "ref",
+            "path": "registrableDomain"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Return registrableDomain",
+          "anchor": "host-registrable-domain"
+        }
+      ]
+    },
+    {
+      "id": "host.psl.prefer-origin",
+      "subject": "host-public-suffix",
+      "conformanceClass": "specification",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A specification makes a security decision based on hosts."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Prefer the origin concept; public suffix and registrable domain are not a hard security boundary because the list diverges between clients."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Specifications should prefer the origin concept for security decisions. The notion of \"public suffix\" and \"registrable domain\" cannot be relied-upon to provide a hard security boundary, as the public suffix list will diverge from client to client. Specifications which ignore this advice are encouraged to carefully consider whether URLs' schemes ought to be incorporated into any decisions made, i.e. whether to use the same site or schemelessly same site concepts",
+          "anchor": "warning-avoid-psl"
+        }
+      ]
+    },
+    {
+      "id": "host.psl.consider-scheme",
+      "subject": "host-public-suffix",
+      "conformanceClass": "specification",
+      "level": "SHOULD",
+      "levelBasis": "keyword",
+      "condition": {
+        "summary": "A specification ignores the advice to prefer the origin concept."
+      },
+      "effects": [
+        {
+          "kind": "constrains",
+          "summary": "Carefully consider whether URLs' schemes ought to be part of the decision, i.e. same site or schemelessly same site."
+        }
+      ],
+      "sources": [
+        {
+          "quote": "Specifications which ignore this advice are encouraged to carefully consider whether URLs' schemes ought to be incorporated into any decisions made, i.e. whether to use the same site or schemelessly same site concepts",
+          "anchor": "warning-avoid-psl"
+        }
+      ]
+    }
+  ]
+}
