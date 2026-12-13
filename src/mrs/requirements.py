@@ -1,5 +1,4 @@
 import re
-from html import escape
 
 from mrs.document import MrsDocument, Section, plain_text
 
@@ -128,51 +127,3 @@ def describe_expression(expression: dict) -> str:
             return f"not ({describe_expression(expression['args'][0])})"
         return f" {expression['op']} ".join(f"({describe_expression(arg)})" for arg in expression["args"])
     raise ValueError(f"Unknown expression kind {kind!r}")
-
-
-def render_requirements(document: MrsDocument, spec_href: str) -> str:
-    rows = []
-    for requirement in document.requirements:
-        section = document.section(requirement["section"])
-        label = f"§ {section.number} " if section.number else "§ "
-        condition = requirement.get("appliesWhen")
-        condition_html = (
-            f"<code>{escape(describe_expression(condition))}</code><br><small>{escape(condition.get('description', ''))}</small>"
-            if condition
-            else "Always"
-        )
-        rows.append(
-            f"""<tr id="{escape(requirement['id'])}">
-<td><a href="{escape(spec_href)}#{escape(section.id)}">{escape(label + plain_text(section.title))}</a></td>
-<td class="level">{escape(requirement['level'])}</td>
-<td>{condition_html}</td>
-<td>{escape(requirement['statement'])}</td>
-</tr>"""
-        )
-    title = f"{document.spec['title']}: normative requirements"
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)}</title>
-<style>
-body {{ font: 16px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 70rem; padding: 0 1rem; }}
-table {{ border-collapse: collapse; width: 100%; }}
-th, td {{ border: 1px solid #ccc; padding: .5rem; text-align: start; vertical-align: top; }}
-th {{ background: #f3f3f3; }}
-td.level {{ font-weight: 600; white-space: nowrap; }}
-</style>
-</head>
-<body>
-<h1>{escape(title)}</h1>
-<p>{len(document.requirements)} requirements generated from the machine-readable specification.</p>
-<table>
-<thead><tr><th>Section</th><th>Level</th><th>Applies when</th><th>Statement</th></tr></thead>
-<tbody>
-{chr(10).join(rows)}
-</tbody>
-</table>
-</body>
-</html>
-"""

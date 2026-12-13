@@ -1,7 +1,10 @@
-# Verification
+# Extraction check
 
-NIST IR 8616 verifies its MRS by rendering HTML from the JSON alone and reviewing it beside
-the original. `mrs verify` makes that comparison mechanical.
+This check covers the extractor only. It re-renders the document layer of the MRS and
+compares it with the original to confirm that extraction lost nothing. Because prose,
+classes, and attributes pass through that layer as data, an exact match here says nothing
+about how well requirements are captured. That is measured by the coverage and
+formalization checks in [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md).
 
 ## What is compared
 
@@ -16,7 +19,7 @@ non-empty text node. Four scores come out of that:
 | Links | Every `(href, link text)` pair, as a multiset |
 | Anchors | Every element `id`, as a multiset |
 
-"Exact match" means the canonical diff is empty.
+"Nothing lost" means the canonical diff is empty.
 
 ## What is normalized away
 

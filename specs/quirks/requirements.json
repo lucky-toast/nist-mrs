@@ -1,0 +1,1659 @@
+{
+  "mrsVersion": "0.2.0",
+  "spec": {
+    "title": "Quirks Mode",
+    "status": "Living Standard",
+    "updated": "2026-12-13"
+  },
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "number": "1"
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "number": "1.1",
+      "parent": "introduction"
+    },
+    {
+      "id": "goals",
+      "title": "Goals",
+      "number": "1.2",
+      "parent": "introduction"
+    },
+    {
+      "id": "common-infrastructure",
+      "title": "Common infrastructure",
+      "number": "2"
+    },
+    {
+      "id": "conformance",
+      "title": "Conformance",
+      "number": "2.1",
+      "parent": "common-infrastructure"
+    },
+    {
+      "id": "terminology",
+      "title": "Terminology",
+      "number": "2.2",
+      "parent": "common-infrastructure"
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "number": "3"
+    },
+    {
+      "id": "the-hashless-hex-color-quirk",
+      "title": "The hashless hex color quirk",
+      "number": "3.1",
+      "parent": "css"
+    },
+    {
+      "id": "the-unitless-length-quirk",
+      "title": "The unitless length quirk",
+      "number": "3.2",
+      "parent": "css"
+    },
+    {
+      "id": "the-line-height-calculation-quirk",
+      "title": "The line height calculation quirk",
+      "number": "3.3",
+      "parent": "css"
+    },
+    {
+      "id": "the-blocks-ignore-line-height-quirk",
+      "title": "The blocks ignore line-height quirk",
+      "number": "3.4",
+      "parent": "css"
+    },
+    {
+      "id": "the-percentage-height-calculation-quirk",
+      "title": "The percentage height calculation quirk",
+      "number": "3.5",
+      "parent": "css"
+    },
+    {
+      "id": "the-html-element-fills-the-viewport-quirk",
+      "title": "The html element fills the viewport quirk",
+      "number": "3.6",
+      "parent": "css"
+    },
+    {
+      "id": "the-body-element-fills-the-html-element-quirk",
+      "title": "The body element fills the html element quirk",
+      "number": "3.7",
+      "parent": "css"
+    },
+    {
+      "id": "the-table-cell-width-calculation-quirk",
+      "title": "The table cell width calculation quirk",
+      "number": "3.8",
+      "parent": "css"
+    },
+    {
+      "id": "the-table-cell-nowrap-minimum-width-calculation-quirk",
+      "title": "The table cell nowrap minimum width calculation quirk",
+      "number": "3.9",
+      "parent": "css"
+    },
+    {
+      "id": "the-collapsing-table-quirk",
+      "title": "The collapsing table quirk",
+      "number": "3.10",
+      "parent": "css"
+    },
+    {
+      "id": "the-text-decoration-doesnt-propagate-into-tables-quirk",
+      "title": "The text decoration doesn’t propagate into tables quirk",
+      "number": "3.11",
+      "parent": "css"
+    },
+    {
+      "id": "the-tables-inherit-color-from-body-quirk",
+      "title": "The tables inherit color from body quirk",
+      "number": "3.12",
+      "parent": "css"
+    },
+    {
+      "id": "the-table-cell-height-box-sizing-quirk",
+      "title": "The table cell height box sizing quirk",
+      "number": "3.13",
+      "parent": "css"
+    },
+    {
+      "id": "selectors",
+      "title": "Selectors",
+      "number": "4"
+    },
+    {
+      "id": "the-active-and-hover-quirk",
+      "title": "The :active and :hover quirk",
+      "number": "4.1",
+      "parent": "selectors"
+    },
+    {
+      "id": "security-privacy",
+      "title": "Security and Privacy Considerations"
+    },
+    {
+      "id": "acknowledgments",
+      "title": "Acknowledgments"
+    },
+    {
+      "id": "ipr",
+      "title": "Intellectual property rights"
+    }
+  ],
+  "definitions": [
+    {
+      "id": "documents-body-element",
+      "term": "document’s body element",
+      "type": "dfn",
+      "section": "terminology",
+      "definedIn": "The document’s body element is the first child of the document element that is a body element, if there is one, and the document element is an html element. Otherwise it is null"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "the-percentage-height-calculation-quirk--the-percentage-height-calculation-quirk-1",
+      "name": "The percentage height calculation quirk",
+      "section": "the-percentage-height-calculation-quirk",
+      "description": "In quirks mode, for the purpose of calculating the height of an element element, if the computed value of the position property of element is relative, static, or sticky, the specified value for the height property of element is a <percentage>, and element does not have a computed value of the display property that is table-row, table-row-group, table-header-group, table-footer-group, table-cell or table-caption, the containing block of element must be calculated using the following algorithm, aborting on the first step that returns a value:",
+      "steps": [
+        {
+          "kind": "let",
+          "variable": "element",
+          "value": {
+            "kind": "prose",
+            "text": "the nearest ancestor containing block of element, if there is one. Otherwise, return the initial containing block",
+            "references": [
+              {
+                "text": "containing block",
+                "href": "https://drafts.csswg.org/css-display-4/#containing-block"
+              },
+              {
+                "text": "initial containing block",
+                "href": "https://drafts.csswg.org/css-display-4/#initial-containing-block"
+              }
+            ]
+          },
+          "id": "the-percentage-height-calculation-quirk--the-percentage-height-calculation-quirk-1-step-1",
+          "source": "Let element be the nearest ancestor containing block of element, if there is one. Otherwise, return the initial containing block",
+          "formal": false
+        },
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "prose",
+            "text": "element has a computed value of the display property that is table-cell",
+            "references": [
+              {
+                "text": "computed value",
+                "href": "https://drafts.csswg.org/css-cascade-5/#computed-value"
+              },
+              {
+                "text": "display",
+                "href": "https://drafts.csswg.org/css-display-4/#propdef-display"
+              },
+              {
+                "text": "table-cell",
+                "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-cell"
+              }
+            ]
+          },
+          "thenKeyword": true,
+          "then": {
+            "kind": "return",
+            "value": {
+              "kind": "prose",
+              "text": "a UA-defined value"
+            }
+          },
+          "id": "the-percentage-height-calculation-quirk--the-percentage-height-calculation-quirk-1-step-2",
+          "source": "If element has a computed value of the display property that is table-cell, then return a UA-defined value",
+          "formal": false
+        },
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "prose",
+            "text": "element has a computed value of the height property that is not auto",
+            "references": [
+              {
+                "text": "computed value",
+                "href": "https://drafts.csswg.org/css-cascade-5/#computed-value"
+              },
+              {
+                "text": "height",
+                "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height"
+              },
+              {
+                "text": "auto",
+                "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto"
+              }
+            ]
+          },
+          "thenKeyword": true,
+          "then": {
+            "kind": "return",
+            "value": {
+              "kind": "ref",
+              "scope": "context",
+              "name": "element"
+            }
+          },
+          "id": "the-percentage-height-calculation-quirk--the-percentage-height-calculation-quirk-1-step-3",
+          "source": "If element has a computed value of the height property that is not auto, then return element",
+          "formal": false
+        },
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "prose",
+            "text": "element has a computed value of the position property that is absolute, or if element is a not a block container or a table wrapper box",
+            "references": [
+              {
+                "text": "computed value",
+                "href": "https://drafts.csswg.org/css-cascade-5/#computed-value"
+              },
+              {
+                "text": "position",
+                "href": "https://drafts.csswg.org/css-position-3/#propdef-position"
+              },
+              {
+                "text": "absolute",
+                "href": "https://drafts.csswg.org/css-position-3/#valdef-position-absolute"
+              },
+              {
+                "text": "block container",
+                "href": "https://drafts.csswg.org/css-display-4/#block-container"
+              },
+              {
+                "text": "table wrapper box",
+                "href": "https://drafts.csswg.org/css-tables-3/#table-wrapper-box"
+              }
+            ]
+          },
+          "thenKeyword": true,
+          "then": {
+            "kind": "return",
+            "value": {
+              "kind": "ref",
+              "scope": "context",
+              "name": "element"
+            }
+          },
+          "id": "the-percentage-height-calculation-quirk--the-percentage-height-calculation-quirk-1-step-4",
+          "source": "If element has a computed value of the position property that is absolute, or if element is a not a block container or a table wrapper box, then return element",
+          "formal": false
+        },
+        {
+          "kind": "goto",
+          "target": "first",
+          "id": "the-percentage-height-calculation-quirk--the-percentage-height-calculation-quirk-1-step-5",
+          "source": "Jump to the first step",
+          "formal": true
+        }
+      ]
+    },
+    {
+      "id": "the-html-element-fills-the-viewport-quirk--the-html-element-fills-the-viewport-quirk-2",
+      "name": "The html element fills the viewport quirk",
+      "section": "the-html-element-fills-the-viewport-quirk",
+      "description": "...then element must have its border box size in the block flow direction set using the following algorithm:",
+      "steps": [
+        {
+          "kind": "let",
+          "variable": "margins",
+          "value": {
+            "kind": "prose",
+            "text": "sum of the used values of the margin-left and margin-right properties of element if element has a vertical writing mode, otherwise let margins be the sum of the used values of the margin-top and margin-bottom properties of element",
+            "references": [
+              {
+                "text": "used values",
+                "href": "https://drafts.csswg.org/css-cascade-5/#used-value"
+              },
+              {
+                "text": "margin-left",
+                "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-left"
+              },
+              {
+                "text": "margin-right",
+                "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-right"
+              },
+              {
+                "text": "vertical writing mode",
+                "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode"
+              },
+              {
+                "text": "used values",
+                "href": "https://drafts.csswg.org/css-cascade-5/#used-value"
+              },
+              {
+                "text": "margin-top",
+                "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-top"
+              },
+              {
+                "text": "margin-bottom",
+                "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-bottom"
+              }
+            ]
+          },
+          "id": "the-html-element-fills-the-viewport-quirk--the-html-element-fills-the-viewport-quirk-2-step-1",
+          "source": "Let margins be sum of the used values of the margin-left and margin-right properties of element if element has a vertical writing mode, otherwise let margins be the sum of the used values of the margin-top and margin-bottom properties of element",
+          "formal": false
+        },
+        {
+          "kind": "let",
+          "variable": "size",
+          "value": {
+            "kind": "prose",
+            "text": "the size of the initial containing block in the block flow direction minus margins",
+            "references": [
+              {
+                "text": "initial containing block",
+                "href": "https://drafts.csswg.org/css-display-4/#initial-containing-block"
+              },
+              {
+                "text": "block flow direction",
+                "href": "https://drafts.csswg.org/css-writing-modes-4/#block-flow-direction"
+              }
+            ]
+          },
+          "id": "the-html-element-fills-the-viewport-quirk--the-html-element-fills-the-viewport-quirk-2-step-2",
+          "source": "Let size be the size of the initial containing block in the block flow direction minus margins",
+          "formal": false
+        },
+        {
+          "kind": "return",
+          "value": {
+            "kind": "prose",
+            "text": "the bigger value of size and the normal border box size the element would have according to the CSS specification",
+            "references": [
+              {
+                "text": "border box",
+                "href": "https://drafts.csswg.org/css2/box.html#border-edge"
+              }
+            ]
+          },
+          "id": "the-html-element-fills-the-viewport-quirk--the-html-element-fills-the-viewport-quirk-2-step-3",
+          "source": "Return the bigger value of size and the normal border box size the element would have according to the CSS specification",
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "the-body-element-fills-the-html-element-quirk--the-body-element-fills-the-html-element-quirk-3",
+      "name": "The body element fills the html element quirk",
+      "section": "the-body-element-fills-the-html-element-quirk",
+      "description": "...then body must have its border box size in the block flow direction set using the following algorithm:",
+      "steps": [
+        {
+          "kind": "let",
+          "variable": "margins",
+          "value": {
+            "kind": "prose",
+            "text": "the sum of the used values of the margin-left and margin-right properties of body if body has a vertical writing mode, otherwise let margins be the sum of the used values of the margin-top and margin-bottom properties of body",
+            "references": [
+              {
+                "text": "used values",
+                "href": "https://drafts.csswg.org/css-cascade-5/#used-value"
+              },
+              {
+                "text": "margin-left",
+                "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-left"
+              },
+              {
+                "text": "margin-right",
+                "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-right"
+              },
+              {
+                "text": "vertical writing mode",
+                "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode"
+              },
+              {
+                "text": "used values",
+                "href": "https://drafts.csswg.org/css-cascade-5/#used-value"
+              },
+              {
+                "text": "margin-top",
+                "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-top"
+              },
+              {
+                "text": "margin-bottom",
+                "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-bottom"
+              }
+            ]
+          },
+          "id": "the-body-element-fills-the-html-element-quirk--the-body-element-fills-the-html-element-quirk-3-step-1",
+          "source": "Let margins be the sum of the used values of the margin-left and margin-right properties of body if body has a vertical writing mode, otherwise let margins be the sum of the used values of the margin-top and margin-bottom properties of body",
+          "formal": false
+        },
+        {
+          "kind": "let",
+          "variable": "size",
+          "value": {
+            "kind": "prose",
+            "text": "the size of body’s parent element’s content box in the block flow direction minus margins",
+            "references": [
+              {
+                "text": "content box",
+                "href": "https://drafts.csswg.org/css2/box.html#content-edge"
+              },
+              {
+                "text": "block flow direction",
+                "href": "https://drafts.csswg.org/css-writing-modes-4/#block-flow-direction"
+              }
+            ]
+          },
+          "id": "the-body-element-fills-the-html-element-quirk--the-body-element-fills-the-html-element-quirk-3-step-2",
+          "source": "Let size be the size of body’s parent element’s content box in the block flow direction minus margins",
+          "formal": false
+        },
+        {
+          "kind": "return",
+          "value": {
+            "kind": "prose",
+            "text": "the bigger value of size and the normal border box size the element would have according to the CSS specification",
+            "references": [
+              {
+                "text": "border box",
+                "href": "https://drafts.csswg.org/css2/box.html#border-edge"
+              }
+            ]
+          },
+          "id": "the-body-element-fills-the-html-element-quirk--the-body-element-fills-the-html-element-quirk-3-step-3",
+          "source": "Return the bigger value of size and the normal border box size the element would have according to the CSS specification",
+          "formal": false
+        }
+      ]
+    },
+    {
+      "id": "the-tables-inherit-color-from-body-quirk--the-tables-inherit-color-from-body-quirk-4",
+      "name": "The tables inherit color from body quirk",
+      "section": "the-tables-inherit-color-from-body-quirk",
+      "description": "The computed value of the color property of an element element must be calculated using the following algorithm:",
+      "steps": [
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "prose",
+            "text": "the specified value of the color property of element is not quirk-inherit, jump to the last step",
+            "references": [
+              {
+                "text": "color",
+                "href": "https://drafts.csswg.org/css-color-4/#propdef-color"
+              }
+            ]
+          },
+          "id": "the-tables-inherit-color-from-body-quirk--the-tables-inherit-color-from-body-quirk-4-step-1",
+          "source": "If the specified value of the color property of element is not quirk-inherit, jump to the last step",
+          "formal": false
+        },
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "prose",
+            "text": "element is not a table element, jump to the last step",
+            "references": [
+              {
+                "text": "table",
+                "href": "https://html.spec.whatwg.org/multipage/tables.html#the-table-element"
+              }
+            ]
+          },
+          "id": "the-tables-inherit-color-from-body-quirk--the-tables-inherit-color-from-body-quirk-4-step-2",
+          "source": "If element is not a table element, jump to the last step",
+          "formal": false
+        },
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "prose",
+            "text": "the document’s body element is null, jump to the last step",
+            "references": [
+              {
+                "text": "document’s body element",
+                "href": "#documents-body-element"
+              }
+            ]
+          },
+          "id": "the-tables-inherit-color-from-body-quirk--the-tables-inherit-color-from-body-quirk-4-step-3",
+          "source": "If the document’s body element is null, jump to the last step",
+          "formal": false
+        },
+        {
+          "kind": "return",
+          "value": {
+            "kind": "prose",
+            "text": "the used value of the color property of the document’s body element. Abort these steps",
+            "references": [
+              {
+                "text": "used value",
+                "href": "https://drafts.csswg.org/css-cascade-5/#used-value"
+              },
+              {
+                "text": "color",
+                "href": "https://drafts.csswg.org/css-color-4/#propdef-color"
+              },
+              {
+                "text": "document’s body element",
+                "href": "#documents-body-element"
+              }
+            ]
+          },
+          "id": "the-tables-inherit-color-from-body-quirk--the-tables-inherit-color-from-body-quirk-4-step-4",
+          "source": "Return the used value of the color property of the document’s body element. Abort these steps",
+          "formal": false
+        },
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "prose",
+            "text": "the specified value of the color property of element is quirk-inherit, let the specified value of the color property of element be the initial value of the color property according to the CSS specification. Return the computed value of the color property of element as specified in the CSS specification",
+            "references": [
+              {
+                "text": "color",
+                "href": "https://drafts.csswg.org/css-color-4/#propdef-color"
+              },
+              {
+                "text": "color",
+                "href": "https://drafts.csswg.org/css-color-4/#propdef-color"
+              },
+              {
+                "text": "color",
+                "href": "https://drafts.csswg.org/css-color-4/#propdef-color"
+              },
+              {
+                "text": "computed value",
+                "href": "https://drafts.csswg.org/css-cascade-5/#computed-value"
+              },
+              {
+                "text": "color",
+                "href": "https://drafts.csswg.org/css-color-4/#propdef-color"
+              }
+            ]
+          },
+          "id": "the-tables-inherit-color-from-body-quirk--the-tables-inherit-color-from-body-quirk-4-step-5",
+          "source": "If the specified value of the color property of element is quirk-inherit, let the specified value of the color property of element be the initial value of the color property according to the CSS specification. Return the computed value of the color property of element as specified in the CSS specification",
+          "formal": false
+        }
+      ]
+    }
+  ],
+  "conformance": [
+    {
+      "id": "req-the-line-height-calculation-quirk-1",
+      "section": "the-line-height-calculation-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "In quirks mode and limited-quirks mode, an inline box that matches all of the following conditions, must, for the purpose of line height calculation, act as if the box had a line-height of zero.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks",
+            "limited-quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks or limited-quirks mode."
+      }
+    },
+    {
+      "id": "req-the-blocks-ignore-line-height-quirk-1",
+      "section": "the-blocks-ignore-line-height-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "In quirks mode and limited-quirks mode, for a block container element whose content is composed of inline-level elements, the element’s line-height must be ignored for the purpose of calculating the minimal height of line boxes within the element.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks",
+            "limited-quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks or limited-quirks mode."
+      }
+    },
+    {
+      "id": "req-the-percentage-height-calculation-quirk-1",
+      "section": "the-percentage-height-calculation-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "In quirks mode, for the purpose of calculating the height of an element element, if the computed value of the position property of element is relative, static, or sticky, the specified value for the height property of element is a <percentage>, and element does not have a computed value of the display property that is table-row, table-row-group, table-header-group, table-footer-group, table-cell or table-caption, the containing block of element must be calculated using the following algorithm, aborting on the first step that returns a value:",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks mode."
+      }
+    },
+    {
+      "id": "req-the-html-element-fills-the-viewport-quirk-1",
+      "section": "the-html-element-fills-the-viewport-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "...then element must have its border box size in the block flow direction set using the following algorithm:"
+    },
+    {
+      "id": "req-the-body-element-fills-the-html-element-quirk-1",
+      "section": "the-body-element-fills-the-html-element-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "...then body must have its border box size in the block flow direction set using the following algorithm:"
+    },
+    {
+      "id": "req-the-table-cell-width-calculation-quirk-1",
+      "section": "the-table-cell-width-calculation-quirk",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "In quirks mode, for the purpose of calculating the min-content width of an inline formatting context for which a table cell cell is the containing block, if cell has a computed value of the width property that is auto, img elements that are inline-level replaced elements in that inline formatting context must not have a soft wrap opportunity before or after them.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks mode."
+      }
+    },
+    {
+      "id": "req-the-table-cell-nowrap-minimum-width-calculation-quirk-1",
+      "section": "the-table-cell-nowrap-minimum-width-calculation-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "In quirks mode, an element cell that matches all of the following conditions must act as if it had an outer min-content width of a table cell in the automatic table layout algorithm that is the bigger value of cell’s computed value of the width property and the outer min-content width of a table cell.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks mode."
+      }
+    },
+    {
+      "id": "req-the-collapsing-table-quirk-1",
+      "section": "the-collapsing-table-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "In quirks mode, an element table that matches all of the following conditions must have a used value of the height property of 0 and a used value of the border-style property of none.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks mode."
+      }
+    },
+    {
+      "id": "req-the-text-decoration-doesnt-propagate-into-tables-quirk-1",
+      "section": "the-text-decoration-doesnt-propagate-into-tables-quirk",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "In quirks mode, text decoration must not propagate into table elements.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks mode."
+      }
+    },
+    {
+      "id": "req-the-tables-inherit-color-from-body-quirk-1",
+      "section": "the-tables-inherit-color-from-body-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "In quirks mode, the initial value of the color property must be quirk-inherit, a special value that has no keyword mapping to it.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks mode."
+      }
+    },
+    {
+      "id": "req-the-tables-inherit-color-from-body-quirk-2",
+      "section": "the-tables-inherit-color-from-body-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "The computed value of the color property of an element element must be calculated using the following algorithm:"
+    },
+    {
+      "id": "req-the-table-cell-height-box-sizing-quirk-1",
+      "section": "the-table-cell-height-box-sizing-quirk",
+      "level": "MUST",
+      "keywords": [
+        "must"
+      ],
+      "statement": "In quirks mode, elements that have a computed value of the display property of table-cell must act as they have used value of the box-sizing property of border-box, but only for the purpose of the height, min-height and max-height properties.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks mode."
+      }
+    },
+    {
+      "id": "req-the-active-and-hover-quirk-1",
+      "section": "the-active-and-hover-quirk",
+      "level": "MUST NOT",
+      "keywords": [
+        "must not"
+      ],
+      "statement": "In quirks mode, a compound selector selector that matches all of the following conditions must not match elements that would not also match the :any-link selector.",
+      "appliesWhen": {
+        "kind": "comparison",
+        "op": "in",
+        "left": {
+          "kind": "ref",
+          "scope": "context",
+          "name": "DOCUMENT_MODE",
+          "href": "https://dom.spec.whatwg.org/#concept-document-mode",
+          "expectedType": "string",
+          "cardinality": "one",
+          "description": "The mode of the document being rendered."
+        },
+        "right": {
+          "kind": "literal",
+          "value": [
+            "quirks"
+          ],
+          "valueType": "string",
+          "cardinality": "many"
+        },
+        "returnType": "boolean",
+        "typeCoercion": "none",
+        "missingBehavior": "false",
+        "collectionSemantics": "rightCollection",
+        "description": "Applies when the document is in quirks mode."
+      }
+    }
+  ],
+  "idl": [],
+  "crossReferences": [
+    {
+      "href": "https://dbaron.org/css/intrinsic/#autotable",
+      "term": "outer min-content width of a table cell",
+      "linkText": "outer min-content width of a table cell",
+      "type": "dfn",
+      "spec": "",
+      "biblioKey": ""
+    },
+    {
+      "href": "https://dbaron.org/css/intrinsic/#inline-intrinsic-min",
+      "term": "min-content width of an inline formatting context",
+      "linkText": "min-content width of an inline formatting context",
+      "type": "dfn",
+      "spec": "",
+      "biblioKey": ""
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-document-limited-quirks",
+      "term": "limited-quirks mode",
+      "linkText": "limited-quirks mode",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-document-no-quirks",
+      "term": "no-quirks mode",
+      "linkText": "no-quirks mode",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-document-quirks",
+      "term": "quirks mode",
+      "linkText": "quirks mode",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#concept-tree-child",
+      "term": "child",
+      "linkText": "child",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://dom.spec.whatwg.org/#document-element",
+      "term": "document element",
+      "linkText": "document element",
+      "type": "dfn",
+      "spec": "dom",
+      "biblioKey": "DOM"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-bottom-width",
+      "term": "border-bottom-width",
+      "linkText": "border-bottom-width",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-left-width",
+      "term": "border-left-width",
+      "linkText": "border-left-width",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-right-width",
+      "term": "border-right-width",
+      "linkText": "border-right-width",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-style",
+      "term": "border-style",
+      "linkText": "border-style",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-backgrounds-3/#propdef-border-top-width",
+      "term": "border-top-width",
+      "linkText": "border-top-width",
+      "type": "property",
+      "spec": "css-backgrounds-3",
+      "biblioKey": "CSS-BACKGROUNDS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-bottom",
+      "term": "margin-bottom",
+      "linkText": "margin-bottom",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-left",
+      "term": "margin-left",
+      "linkText": "margin-left",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-right",
+      "term": "margin-right",
+      "linkText": "margin-right",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-margin-top",
+      "term": "margin-top",
+      "linkText": "margin-top",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-bottom",
+      "term": "padding-bottom",
+      "linkText": "padding-bottom",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-left",
+      "term": "padding-left",
+      "linkText": "padding-left",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-right",
+      "term": "padding-right",
+      "linkText": "padding-right",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-box-4/#propdef-padding-top",
+      "term": "padding-top",
+      "linkText": "padding-top",
+      "type": "property",
+      "spec": "css-box-4",
+      "biblioKey": "CSS-BOX-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-cascade-5/#computed-value",
+      "term": "computed value",
+      "linkText": "computed value",
+      "type": "dfn",
+      "spec": "css-cascade-5",
+      "biblioKey": "CSS-CASCADE-5"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-cascade-5/#used-value",
+      "term": "used value",
+      "linkText": "used value",
+      "type": "dfn",
+      "spec": "css-cascade-5",
+      "biblioKey": "CSS-CASCADE-5"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-color-4/#propdef-color",
+      "term": "color",
+      "linkText": "color",
+      "type": "property",
+      "spec": "css-color-4",
+      "biblioKey": "CSS-COLOR-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#block-container",
+      "term": "block container",
+      "linkText": "block container",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#containing-block",
+      "term": "containing block",
+      "linkText": "containing block",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#initial-containing-block",
+      "term": "initial containing block",
+      "linkText": "initial containing block",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#inline-formatting-context",
+      "term": "inline formatting context",
+      "linkText": "inline formatting context",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#inline-level",
+      "term": "inline-level",
+      "linkText": "inline-level",
+      "type": "dfn",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#propdef-display",
+      "term": "display",
+      "linkText": "display",
+      "type": "property",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table",
+      "term": "table",
+      "linkText": "table",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-caption",
+      "term": "table-caption",
+      "linkText": "table-caption",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-cell",
+      "term": "table-cell",
+      "linkText": "table-cell",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-column",
+      "term": "table-column",
+      "linkText": "table-column",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-column-group",
+      "term": "table-column-group",
+      "linkText": "table-column-group",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-footer-group",
+      "term": "table-footer-group",
+      "linkText": "table-footer-group",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-header-group",
+      "term": "table-header-group",
+      "linkText": "table-header-group",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-row",
+      "term": "table-row",
+      "linkText": "table-row",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-display-4/#valdef-display-table-row-group",
+      "term": "table-row-group",
+      "linkText": "table-row-group",
+      "type": "value",
+      "spec": "css-display-4",
+      "biblioKey": "CSS-DISPLAY-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-multicol-2/#multi-column-spanning-element",
+      "term": "multi-column spanning element",
+      "linkText": "multi-column spanning element",
+      "type": "dfn",
+      "spec": "css-multicol-2",
+      "biblioKey": "CSS-MULTICOL-2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-page-floats-3/#valdef-float-none",
+      "term": "none",
+      "linkText": "none",
+      "type": "value",
+      "spec": "css-page-floats-3",
+      "biblioKey": "CSS-PAGE-FLOATS-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#propdef-position",
+      "term": "position",
+      "linkText": "position",
+      "type": "property",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-absolute",
+      "term": "absolute",
+      "linkText": "absolute",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-fixed",
+      "term": "fixed",
+      "linkText": "fixed",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-relative",
+      "term": "relative",
+      "linkText": "relative",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-static",
+      "term": "static",
+      "linkText": "static",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-position-3/#valdef-position-sticky",
+      "term": "sticky",
+      "linkText": "sticky",
+      "type": "value",
+      "spec": "css-position-3",
+      "biblioKey": "CSS-POSITION-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-box-sizing",
+      "term": "box-sizing",
+      "linkText": "box-sizing",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-height",
+      "term": "height",
+      "linkText": "height",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-max-height",
+      "term": "max-height",
+      "linkText": "max-height",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-min-height",
+      "term": "min-height",
+      "linkText": "min-height",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#propdef-width",
+      "term": "width",
+      "linkText": "width",
+      "type": "property",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-box-sizing-border-box",
+      "term": "border-box",
+      "linkText": "border-box",
+      "type": "value",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-sizing-3/#valdef-width-auto",
+      "term": "auto",
+      "linkText": "auto",
+      "type": "value",
+      "spec": "css-sizing-3",
+      "biblioKey": "CSS-SIZING-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-tables-3/#table-wrapper-box",
+      "term": "table wrapper box",
+      "linkText": "table wrapper box",
+      "type": "dfn",
+      "spec": "css-tables-3",
+      "biblioKey": "CSS-TABLES-3"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-text-4/#soft-wrap-opportunity",
+      "term": "soft wrap opportunity",
+      "linkText": "soft wrap opportunity",
+      "type": "dfn",
+      "spec": "css-text-4",
+      "biblioKey": "CSS-TEXT-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-values-4/#length-value",
+      "term": "<length>",
+      "linkText": "<length>",
+      "type": "type",
+      "spec": "css-values-4",
+      "biblioKey": "CSS-VALUES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-values-4/#percentage-value",
+      "term": "<percentage>",
+      "linkText": "<percentage>",
+      "type": "type",
+      "spec": "css-values-4",
+      "biblioKey": "CSS-VALUES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-writing-modes-4/#block-flow-direction",
+      "term": "block flow direction",
+      "linkText": "block flow direction",
+      "type": "dfn",
+      "spec": "css-writing-modes-4",
+      "biblioKey": "CSS-WRITING-MODES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-writing-modes-4/#horizontal-writing-mode",
+      "term": "horizontal writing mode",
+      "linkText": "horizontal writing mode",
+      "type": "dfn",
+      "spec": "css-writing-modes-4",
+      "biblioKey": "CSS-WRITING-MODES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css-writing-modes-4/#vertical-writing-mode",
+      "term": "vertical writing mode",
+      "linkText": "vertical writing mode",
+      "type": "dfn",
+      "spec": "css-writing-modes-4",
+      "biblioKey": "CSS-WRITING-MODES-4"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/#propdef-float",
+      "term": "float",
+      "linkText": "float",
+      "type": "property",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/#propdef-line-height",
+      "term": "line-height",
+      "linkText": "line-height",
+      "type": "property",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/box.html#border-edge",
+      "term": "border box",
+      "linkText": "border box",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/box.html#content-edge",
+      "term": "content box",
+      "linkText": "content box",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/conform.html#replaced-element",
+      "term": "replaced element",
+      "linkText": "replaced element",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/css2/visuren.html#block-container-element",
+      "term": "block container element",
+      "linkText": "block container element",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#active-pseudo",
+      "term": ":active",
+      "linkText": ":active",
+      "type": "selector",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#any-link-pseudo",
+      "term": ":any-link",
+      "linkText": ":any-link",
+      "type": "selector",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#attribute-selector",
+      "term": "attribute selector",
+      "linkText": "attribute selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#class-selector",
+      "term": "class selector",
+      "linkText": "class selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#compound",
+      "term": "compound selector",
+      "linkText": "compound selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#functional-pseudo-class",
+      "term": "functional pseudo-class",
+      "linkText": "functional pseudo-class",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#hover-pseudo",
+      "term": ":hover",
+      "linkText": ":hover",
+      "type": "selector",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#id-selector",
+      "term": "ID selector",
+      "linkText": "id selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#pseudo-class",
+      "term": "pseudo-class",
+      "linkText": "pseudo-class",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#pseudo-element",
+      "term": "pseudo-elements",
+      "linkText": "pseudo-elements",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://drafts.csswg.org/selectors-4/#type-selector",
+      "term": "type selector",
+      "linkText": "type selector",
+      "type": "dfn",
+      "spec": "selectors-4",
+      "biblioKey": "SELECTORS4"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/dom.html#the-body-element-2",
+      "term": "the body element",
+      "linkText": "the body element",
+      "type": "dfn",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element",
+      "term": "img",
+      "linkText": "img",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/obsolete.html#frameset",
+      "term": "frameset",
+      "linkText": "frameset",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/sections.html#the-body-element",
+      "term": "body",
+      "linkText": "body",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/semantics.html#the-html-element",
+      "term": "html",
+      "linkText": "html",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/tables.html#the-table-element",
+      "term": "table",
+      "linkText": "table",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/tables.html#the-td-element",
+      "term": "td",
+      "linkText": "td",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://html.spec.whatwg.org/multipage/tables.html#the-th-element",
+      "term": "th",
+      "linkText": "th",
+      "type": "element",
+      "spec": "html",
+      "biblioKey": "HTML"
+    },
+    {
+      "href": "https://www.w3.org/TR/CSS2/selector.html#x23",
+      "term": "pseudo-classes",
+      "linkText": "pseudo-classes",
+      "type": "dfn",
+      "spec": "css2",
+      "biblioKey": "CSS2"
+    }
+  ]
+}
