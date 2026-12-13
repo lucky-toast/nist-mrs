@@ -83,7 +83,7 @@ class ReviewPage:
 <body>
 <main>
 <h1>{escape(spec['title'])}: requirements review</h1>
-<p class="muted">Each requirement record on the left is rendered from the MRS alone. The spec text it cites is on the right, with a link to the original. Spec text that no record captures is flagged in its section.</p>
+<p class="muted">Each requirement record on the left is rendered from the MRS alone. The spec text it cites is on the right, with a link to the original. Spec text that no record captures is flagged in its section. Review it with the <a href="https://github.com/lucky-toast/nist-mrs/blob/main/docs/REVIEW-CHECKLIST.md">review checklist</a>.</p>
 <table><tbody>{summary}<tr><td>Requirement records</td><td>{self.report.requirements}</td></tr><tr><td>Concepts</td><td>{self.report.concepts}</td></tr></tbody></table>
 {self._concepts()}
 {''.join(sections)}

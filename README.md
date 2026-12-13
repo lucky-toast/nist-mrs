@@ -74,7 +74,9 @@ NIST IR 8616 Appendix A.2.
 | [Quirks Mode](https://quirks.spec.whatwg.org/) | 29 | 18 | 13 / 13 | 16 / 16 | none |
 
 Passing the checks means everything is accounted for and traceable. Whether each record says
-the right thing is for a person to judge on the review page, as in NIST's process.
+the right thing is judged on the review page, as in NIST's process: models from a different
+family than the author review first, and a person signs off, using
+[docs/REVIEW-CHECKLIST.md](docs/REVIEW-CHECKLIST.md).
 
 ## Commands
 
