@@ -6,4 +6,4 @@
 - License: Creative Commons Attribution 4.0 International, Copyright © WHATWG (Apple, Google, Mozilla, Microsoft)
 
 The published copy lives at https://url.spec.whatwg.org/. This rendering is the
-"original" that the regenerated HTML is verified against.
+text that the MRS records quote and are checked against.
