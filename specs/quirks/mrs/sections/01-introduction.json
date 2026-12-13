@@ -43,7 +43,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "variant": "note",
+                  "class": "note",
                   "content": [
                     "The HTML specification ",
                     {
@@ -99,7 +99,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "variant": "example",
+                  "class": "example",
                   "id": "example-removed-quirks",
                   "content": [
                     "For example, ",
@@ -147,7 +147,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "variant": "example",
+                  "class": "example",
                   "id": "example-interop-quirks",
                   "content": [
                     "For example, ",
@@ -173,7 +173,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "variant": "example",
+                  "class": "example",
                   "id": "example-limit-quirks",
                   "content": [
                     "For example, ",
@@ -198,7 +198,7 @@
         },
         {
           "kind": "paragraph",
-          "variant": "note",
+          "class": "note",
           "content": [
             "This specification does not enumerate all quirks that currently exist in browsers. A number of quirks are specified in HTML, DOM, CSSOM and CSSOM View. ",
             {

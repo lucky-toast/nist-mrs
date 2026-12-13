@@ -8,6 +8,7 @@ SINGLE_PARTS = {
     "cross-references.json": ("crossReferences",),
     "bibliography.json": ("bibliography",),
     "requirements.json": ("requirements",),
+    "annotations.json": ("annotations",),
 }
 SECTIONS_DIRECTORY = "sections"
 

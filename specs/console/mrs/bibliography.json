@@ -1,0 +1,51 @@
+{
+  "bibliography": [
+    {
+      "key": "ECMASCRIPT",
+      "status": "normative",
+      "title": "ECMAScript Language Specification",
+      "content": [
+        {
+          "kind": "link",
+          "href": "https://tc39.es/ecma262/multipage/",
+          "content": [
+            {
+              "kind": "cite",
+              "content": [
+                "ECMAScript Language Specification"
+              ]
+            }
+          ]
+        },
+        ". URL: ",
+        {
+          "kind": "link",
+          "href": "https://tc39.es/ecma262/multipage/",
+          "content": [
+            "https://tc39.es/ecma262/multipage/"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "INFRA",
+      "status": "normative",
+      "authors": "Anne van Kesteren; Domenic Denicola",
+      "title": "Infra Standard",
+      "url": "https://infra.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "WEBIDL",
+      "status": "normative",
+      "authors": "Edgar Chen; Timothy Gu",
+      "title": "Web IDL Standard",
+      "url": "https://webidl.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    }
+  ]
+}

@@ -7,7 +7,8 @@ from mrs.inline import merge_text, trim_edges
 
 HEADING_TAGS = ("h2", "h3", "h4", "h5", "h6")
 SECTION_FLAGS = ("no-num", "no-ref", "no-toc")
-GENERATED_BACK_MATTER = ("index", "references")
+GENERATED_HEADING_CLASSES = ("heading", "settled", "algorithm")
+GENERATED_BACK_MATTER = ("index", "references", "idl-index")
 SECTION_REF = re.compile(r"^§\s")
 REFS_DATA = re.compile(r"let refsData = (\{.*?\n\});", re.DOTALL)
 DFN_PANEL_DATA = re.compile(r"let dfnPanelData = (\{.*?\n\});", re.DOTALL)
@@ -15,7 +16,7 @@ TRAILING_COMMA = re.compile(r",\s*\}$")
 INLINE_TAGS = frozenset(
     {"var", "code", "em", "strong", "cite", "small", "u", "span", "b", "i", "sub", "sup", "kbd", "samp", "abbr", "time", "mark", "q", "bdi"}
 )
-LINK_ATTRIBUTES = ("rel", "hreflang", "lang", "title")
+BLOCK_TAGS = frozenset({"p", "ul", "ol", "dl", "div", "pre", "table", "blockquote", "hr", "figure", "details", "section", "aside"})
 
 
 class Extractor:
@@ -32,6 +33,7 @@ class Extractor:
             "sections": self._sections(list(main.children)) + self._back_matter_titles(),
             "crossReferences": self._cross_references(),
             "bibliography": self._bibliography(),
+            "annotations": self._annotations(),
         }
 
     def _spec(self) -> dict:
@@ -107,17 +109,34 @@ class Extractor:
         }
         if heading.get("data-level"):
             section["number"] = heading["data-level"]
+        old_ids = [span["id"] for span in heading.select("span.bs-old-id[id]")]
+        if old_ids:
+            section["oldIds"] = old_ids
         if heading.get("data-algorithm") is not None:
             section["algorithm"] = collapse_text(heading["data-algorithm"])
         flags = [flag for flag in SECTION_FLAGS if flag in classes]
         if flags:
             section["flags"] = flags
+        extra_classes = [name for name in classes if name not in (*SECTION_FLAGS, *GENERATED_HEADING_CLASSES)]
+        if extra_classes:
+            section["class"] = " ".join(extra_classes)
+        leftovers = {
+            key: value
+            for key, value in flat_attrs(heading).items()
+            if key not in ("class", "id", "data-level", "data-algorithm")
+        }
+        if leftovers:
+            section["attrs"] = leftovers
         section["content"] = []
         section["sections"] = []
         return section
 
     def _back_matter_titles(self) -> list[dict]:
-        return [self._generated_section(section_id, section_id) for section_id in GENERATED_BACK_MATTER]
+        return [
+            self._generated_section(section_id, section_id)
+            for section_id in GENERATED_BACK_MATTER
+            if self.document.find(id=section_id) is not None
+        ]
 
     def _generated_section(self, section_id: str, generator: str) -> dict:
         heading = self.document.find(id=section_id)
@@ -145,135 +164,174 @@ class Extractor:
         if isinstance(node, NavigableString):
             text = collapse_text(node)
             return {"kind": "inline", "content": [text]} if text else None
-        if node.name == "p":
-            return self._paragraph(node)
-        if node.name in ("ul", "ol"):
-            return self._list(node)
-        if node.name == "dl":
-            return self._definition_list(node)
-        if node.name == "div" and not node.get("data-fill-with"):
-            return self._container(node)
+        handler = {
+            "p": self._paragraph,
+            "ul": self._list,
+            "ol": self._list,
+            "dl": self._definition_list,
+            "div": self._container,
+            "pre": self._preformatted,
+            "table": self._table,
+            "hr": lambda _: {"kind": "rule"},
+        }.get(node.name)
+        if handler is not None:
+            return handler(node)
         self.unmodeled.append(node.name)
-        return {"kind": "html", "html": str(node)}
+        return self._generic_element(node)
 
-    def _paragraph(self, node: Tag) -> dict:
-        block = {"kind": "paragraph"}
-        classes = node.get("class", [])
+    def _generic_element(self, node: Tag) -> dict:
+        block = {"kind": "element", "tag": node.name}
+        attrs = flat_attrs(node)
+        if attrs:
+            block["attrs"] = attrs
+        block["content"] = self._mixed_content(node)
+        return block
+
+    def _common(self, node: Tag, block: dict, modeled: tuple[str, ...] = ()) -> dict:
+        classes = " ".join(node.get("class", []))
         if classes:
-            block["variant"] = " ".join(classes)
+            block["class"] = classes
         if node.get("id"):
             block["id"] = node["id"]
+        leftovers = {
+            key: value
+            for key, value in flat_attrs(node).items()
+            if key not in ("class", "id", *modeled) and not (key == "role" and value == "note" and "note" in classes.split())
+        }
+        if leftovers:
+            block["attrs"] = leftovers
+        return block
+
+    def _paragraph(self, node: Tag) -> dict:
+        block = self._common(node, {"kind": "paragraph"})
         block["content"] = self._inline_content(node)
         return block
 
     def _list(self, node: Tag) -> dict:
-        block = {"kind": "list", "ordered": node.name == "ol"}
-        if node.get("class"):
-            block["class"] = " ".join(node["class"])
-        block["items"] = [{"content": self._mixed_content(item)} for item in node.find_all("li", recursive=False)]
+        block = self._common(node, {"kind": "list", "ordered": node.name == "ol"})
+        block["items"] = [
+            self._common(item, {}) | {"content": self._mixed_content(item)} for item in node.find_all("li", recursive=False)
+        ]
         return block
 
     def _definition_list(self, node: Tag) -> dict:
-        return {
-            "kind": "definitionList",
-            "items": [
-                {"role": "term" if child.name == "dt" else "description", "content": self._mixed_content(child)}
-                for child in node.find_all(["dt", "dd"], recursive=False)
-            ],
-        }
+        block = self._common(node, {"kind": "definitionList"})
+        block["items"] = [
+            self._common(child, {"role": "term" if child.name == "dt" else "description"}) | {"content": self._mixed_content(child)}
+            for child in node.find_all(["dt", "dd"], recursive=False)
+        ]
+        return block
 
     def _container(self, node: Tag) -> dict:
-        block = {"kind": "container"}
-        if node.get("class"):
-            block["class"] = " ".join(node["class"])
-        if node.get("id"):
-            block["id"] = node["id"]
+        block = self._common(node, {"kind": "container"})
         block["content"] = self._mixed_content(node)
+        return block
+
+    def _preformatted(self, node: Tag) -> dict:
+        block = self._common(node, {"kind": "preformatted"})
+        block["content"] = merge_text(self._inline_nodes(node.children, preserve=True))
+        return block
+
+    def _table(self, node: Tag) -> dict:
+        block = self._common(node, {"kind": "table"})
+        groups = []
+        for group in node.find_all(["thead", "tbody", "tfoot"], recursive=False):
+            rows = []
+            for row in group.find_all("tr", recursive=False):
+                cells = [
+                    self._common(cell, {"header": cell.name == "th"}) | {"content": self._mixed_content(cell)}
+                    for cell in row.find_all(["th", "td"], recursive=False)
+                ]
+                rows.append(self._common(row, {}) | {"cells": cells})
+            groups.append(self._common(group, {"group": group.name}) | {"rows": rows})
+        block["groups"] = groups
         return block
 
     def _mixed_content(self, node: Tag) -> list[dict]:
         blocks: list[dict] = []
         pending: list = []
+
+        def flush():
+            run = trim_edges(merge_text(self._inline_nodes(pending)))
+            if run:
+                blocks.append({"kind": "inline", "content": run})
+            pending.clear()
+
         for child in node.children:
-            if isinstance(child, Tag) and child.name in ("p", "ul", "ol", "dl", "div", "pre", "table", "blockquote"):
-                if pending:
-                    run = trim_edges(merge_text(self._inline_nodes(pending)))
-                    if run:
-                        blocks.append({"kind": "inline", "content": run})
-                    pending = []
+            if isinstance(child, Tag) and child.name in BLOCK_TAGS:
+                flush()
                 block = self._block(child)
                 if block is not None:
                     blocks.append(block)
             else:
                 pending.append(child)
-        if pending:
-            run = trim_edges(merge_text(self._inline_nodes(pending)))
-            if run:
-                blocks.append({"kind": "inline", "content": run})
+        flush()
         return blocks
 
     def _inline_content(self, node: Tag) -> list:
         return trim_edges(merge_text(self._inline_nodes(node.children)))
 
-    def _inline_nodes(self, nodes) -> list:
+    def _inline_nodes(self, nodes, preserve: bool = False) -> list:
         result = []
         for node in nodes:
-            converted = self._inline(node)
+            converted = self._inline(node, preserve)
             if converted is not None:
                 result.append(converted)
         return result
 
-    def _inline(self, node):
+    def _inline(self, node, preserve: bool = False):
         if isinstance(node, Comment):
             return None
         if isinstance(node, NavigableString):
-            return re.sub(r"\s+", " ", str(node))
+            return str(node) if preserve else re.sub(r"\s+", " ", str(node))
         if node.name == "a":
-            return self._anchor(node)
+            return self._anchor(node, preserve)
         if node.name == "dfn":
-            return self._dfn(node)
-        if node.name in INLINE_TAGS:
-            return self._element(node, node.name)
+            return self._dfn(node, preserve)
         if node.name == "img":
             return {"kind": "img", "attrs": flat_attrs(node)}
         if node.name == "br":
             return {"kind": "br"}
-        self.unmodeled.append(node.name)
-        return {"kind": "html", "html": str(node)}
+        if node.name not in INLINE_TAGS:
+            self.unmodeled.append(node.name)
+            return self._element(node, "element", preserve) | {"tag": node.name}
+        return self._element(node, node.name, preserve)
 
-    def _element(self, node: Tag, kind: str) -> dict:
+    def _element(self, node: Tag, kind: str, preserve: bool = False) -> dict:
         element = {"kind": kind}
         attrs = flat_attrs(node)
         if attrs:
             element["attrs"] = attrs
-        element["content"] = merge_text(self._inline_nodes(node.children))
+        element["content"] = merge_text(self._inline_nodes(node.children, preserve))
         return element
 
-    def _anchor(self, node: Tag):
+    def _anchor(self, node: Tag, preserve: bool = False):
         classes = node.get("class", [])
         href = node.get("href")
         if "self-link" in classes:
             return None
         if node.get("data-link-type") == "biblio":
             return {"kind": "biblioRef", "key": node.get_text().strip("[]")}
+        content = merge_text(self._inline_nodes(node.children, preserve))
         if node.get("data-link-type"):
             reference = {"kind": "xref", "href": href, "linkType": node["data-link-type"]}
             if classes:
                 reference["class"] = " ".join(classes)
-            reference["content"] = merge_text(self._inline_nodes(node.children))
+            leftovers = {key: value for key, value in flat_attrs(node).items() if key not in ("class", "href", "data-link-type", "id")}
+            if leftovers:
+                reference["attrs"] = leftovers
+            reference["content"] = content
             return reference
-        if href and href.startswith("#") and SECTION_REF.match(node.get_text()):
+        if href and href.startswith("#") and SECTION_REF.match(node.get_text()) and node.get_text().strip() != "§":
             return {"kind": "sectionRef", "target": href[1:]}
         link = {"kind": "link", "href": href}
-        for attribute in LINK_ATTRIBUTES:
-            if node.get(attribute) is not None:
-                link[attribute] = " ".join(node[attribute]) if isinstance(node[attribute], list) else node[attribute]
-        if node.get("id"):
-            link["id"] = node["id"]
-        link["content"] = merge_text(self._inline_nodes(node.children))
+        leftovers = {key: value for key, value in flat_attrs(node).items() if key != "href"}
+        if leftovers:
+            link["attrs"] = leftovers
+        link["content"] = content
         return link
 
-    def _dfn(self, node: Tag) -> dict:
+    def _dfn(self, node: Tag, preserve: bool = False) -> dict:
         definition = {"kind": "dfn", "id": node["id"], "dfnType": node.get("data-dfn-type", "dfn")}
         if node.get("data-export") is not None:
             definition["export"] = True
@@ -284,10 +342,25 @@ class Extractor:
             for key, value in flat_attrs(node).items()
             if key not in ("id", "class", "data-dfn-type", "data-export", "data-noexport")
         }
+        extra_classes = [name for name in node.get("class", []) if name != "dfn-paneled"]
+        if extra_classes:
+            extra["class"] = " ".join(extra_classes)
         if extra:
             definition["attrs"] = extra
-        definition["content"] = merge_text(self._inline_nodes(node.children))
+        definition["content"] = merge_text(self._inline_nodes(node.children, preserve))
         return definition
+
+    def _annotations(self) -> list[dict]:
+        annotations = []
+        for details in self.document.body.find_all("details", recursive=False):
+            summary = details.find("summary")
+            annotations.append(
+                {
+                    "attrs": flat_attrs(details),
+                    "summary": merge_text(self._inline_nodes(summary.children)),
+                }
+            )
+        return annotations
 
     def _cross_references(self) -> list[dict]:
         refs_data = self._script_json(REFS_DATA)
@@ -303,6 +376,7 @@ class Extractor:
                 {
                     "href": url,
                     "term": panel["dfnText"],
+                    "linkText": data["text"] if data.get("displayText") == panel["dfnText"] else panel["dfnText"],
                     "type": data.get("type", "dfn"),
                     "spec": data.get("spec", ""),
                     "biblioKey": index_groups.get(panel_id, ""),
@@ -352,7 +426,9 @@ class Extractor:
         middle = collapse_text(parts[2]) if structured else ""
         authors = collapse_text(parts[0]) if structured else ""
         if not structured or not authors.endswith(".") or not middle.startswith(".") or not middle.endswith("URL:"):
-            return {"content": self._inline_content(description)}
+            cite = description.find("cite")
+            fallback = {"title": cite.get_text()} if cite else {}
+            return fallback | {"content": self._inline_content(description)}
         entry = {"authors": authors[:-1], "title": parts[1].get_text(), "url": parts[1]["href"]}
         notes = middle.removeprefix(".").removesuffix("URL:").strip()
         if notes:

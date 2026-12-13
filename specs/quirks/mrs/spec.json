@@ -76,7 +76,9 @@
               {
                 "kind": "link",
                 "href": "/commit-snapshots/5a06deb58ae2644d62c3c2026bbef86e6137b779/",
-                "id": "commit-snapshot-link",
+                "attrs": {
+                  "id": "commit-snapshot-link"
+                },
                 "content": [
                   "Snapshot as of this commit"
                 ]
@@ -146,9 +148,11 @@
                   {
                     "kind": "link",
                     "href": "https://htmlspecs.com/quirks/",
-                    "rel": "alternate",
-                    "hreflang": "zh-hans",
-                    "lang": "zh-hans",
+                    "attrs": {
+                      "hreflang": "zh-hans",
+                      "lang": "zh-hans",
+                      "rel": "alternate"
+                    },
                     "content": [
                       "简体中文"
                     ]
@@ -168,9 +172,11 @@
                   {
                     "kind": "link",
                     "href": "https://jp.htmlspecs.com/quirks/",
-                    "rel": "alternate",
-                    "hreflang": "ja",
-                    "lang": "ja",
+                    "attrs": {
+                      "hreflang": "ja",
+                      "lang": "ja",
+                      "rel": "alternate"
+                    },
                     "content": [
                       "日本語"
                     ]
@@ -190,9 +196,11 @@
                   {
                     "kind": "link",
                     "href": "https://ko.htmlspecs.com/quirks/",
-                    "rel": "alternate",
-                    "hreflang": "ko",
-                    "lang": "ko",
+                    "attrs": {
+                      "hreflang": "ko",
+                      "lang": "ko",
+                      "rel": "alternate"
+                    },
                     "content": [
                       "한국어"
                     ]

@@ -14,7 +14,9 @@
         {
           "kind": "link",
           "href": "https://creativecommons.org/licenses/by/4.0/",
-          "rel": "license",
+          "attrs": {
+            "rel": "license"
+          },
           "content": [
             "Creative Commons Attribution 4.0 International License"
           ]
@@ -23,7 +25,9 @@
         {
           "kind": "link",
           "href": "https://opensource.org/licenses/BSD-3-Clause",
-          "rel": "license",
+          "attrs": {
+            "rel": "license"
+          },
           "content": [
             "BSD 3-Clause License"
           ]

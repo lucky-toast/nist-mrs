@@ -1,0 +1,40 @@
+{
+  "id": "terminology",
+  "title": [
+    "Terminology"
+  ],
+  "number": "2",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "This specification depends on the Infra Standard. ",
+        {
+          "kind": "biblioRef",
+          "key": "INFRA"
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This specification uses terminology from the HTML, IDL, and Permissions Standards. ",
+        {
+          "kind": "biblioRef",
+          "key": "HTML"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "WEBIDL"
+        },
+        " ",
+        {
+          "kind": "biblioRef",
+          "key": "PERMISSIONS"
+        }
+      ]
+    }
+  ],
+  "sections": []
+}

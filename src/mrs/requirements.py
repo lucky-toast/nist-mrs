@@ -3,7 +3,7 @@ from html import escape
 
 from mrs.document import MrsDocument, Section, plain_text
 
-NON_NORMATIVE_VARIANTS = ("note", "example", "big-issue", "issue")
+NON_NORMATIVE_VARIANTS = ("note", "example", "big-issue", "issue", "XXX")
 NON_NORMATIVE_SECTIONS = ("introduction", "acknowledgments", "ipr", "conformance")
 KEYWORD = re.compile(r"\b(must not|must|should not|should|may|required|optional)\b", re.IGNORECASE)
 LEVEL_ORDER = ("MUST NOT", "MUST", "SHOULD NOT", "SHOULD", "MAY")
@@ -66,14 +66,14 @@ def level_of(keywords: list[str]) -> str:
 def _normative_paragraphs(blocks: list[dict], inherited_condition: dict | None = None):
     for block in blocks:
         kind = block["kind"]
-        if kind == "paragraph" and block.get("variant") not in NON_NORMATIVE_VARIANTS:
+        if kind == "paragraph" and not set(block.get("class", "").split()) & set(NON_NORMATIVE_VARIANTS):
             yield block["content"], inherited_condition
         elif kind == "inline":
             yield block["content"], inherited_condition
         elif kind == "list":
             for item in block["items"]:
                 yield from _normative_paragraphs(item["content"], inherited_condition)
-        elif kind == "container" and block.get("class") not in NON_NORMATIVE_VARIANTS:
+        elif kind == "container" and not set(block.get("class", "").split()) & set(NON_NORMATIVE_VARIANTS):
             yield from _normative_paragraphs(block["content"], inherited_condition)
 
 

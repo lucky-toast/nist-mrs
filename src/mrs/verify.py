@@ -53,7 +53,7 @@ def _kept_attributes(element: Tag) -> list[tuple[str, str]]:
     for name, value in element.attrs.items():
         if name == "id" and BIKESHED_HASH_ID.match(value or ""):
             continue
-        rendered = " ".join(value) if isinstance(value, list) else value
+        rendered = " ".join(sorted(value)) if isinstance(value, list) else value
         attributes.append((name, collapse(rendered or "")))
     return sorted(attributes)
 

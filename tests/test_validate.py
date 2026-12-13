@@ -1,11 +1,16 @@
 import copy
 
+import pytest
+
+from conftest import SPEC_NAMES, partials
+
 from mrs.partials import combine
 from mrs.validate import check_references, validate
 
 
-def test_committed_mrs_is_valid(quirks_partials):
-    document = combine(quirks_partials)
+@pytest.mark.parametrize("name", SPEC_NAMES)
+def test_committed_mrs_is_valid(name):
+    document = combine(partials(name))
 
     assert validate(document) == []
     assert check_references(document) == []

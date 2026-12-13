@@ -1,0 +1,158 @@
+{
+  "id": "usage-and-quota",
+  "title": [
+    "Usage and quota"
+  ],
+  "number": "6",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "The ",
+        {
+          "kind": "dfn",
+          "id": "storage-usage",
+          "dfnType": "dfn",
+          "export": true,
+          "content": [
+            "storage usage"
+          ]
+        },
+        " of a ",
+        {
+          "kind": "xref",
+          "href": "#storage-shelf",
+          "linkType": "dfn",
+          "content": [
+            "storage shelf"
+          ]
+        },
+        " is an ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#implementation-defined",
+          "linkType": "dfn",
+          "content": [
+            "implementation-defined"
+          ]
+        },
+        " rough estimate of the amount of bytes used by it."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "class": "note",
+      "content": [
+        "This cannot be an exact amount as user agents might, and are encouraged to, use deduplication, compression, and other techniques that obscure exactly how much bytes a ",
+        {
+          "kind": "xref",
+          "href": "#storage-shelf",
+          "linkType": "dfn",
+          "content": [
+            "storage shelf"
+          ]
+        },
+        " uses."
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        {
+          "kind": "link",
+          "href": "https://infra.spec.whatwg.org/#tracking-vector",
+          "attrs": {
+            "class": "tracking-vector",
+            "style": "color: currentcolor"
+          },
+          "content": [
+            {
+              "kind": "img",
+              "attrs": {
+                "alt": "(This is a tracking vector.)",
+                "class": "darkmode-aware",
+                "crossorigin": "",
+                "height": "64",
+                "src": "https://resources.whatwg.org/tracking-vector.svg",
+                "title": "There is a tracking vector here.",
+                "width": "46"
+              }
+            }
+          ]
+        },
+        " The ",
+        {
+          "kind": "dfn",
+          "id": "storage-quota",
+          "dfnType": "dfn",
+          "export": true,
+          "content": [
+            "storage quota"
+          ]
+        },
+        " of a ",
+        {
+          "kind": "xref",
+          "href": "#storage-shelf",
+          "linkType": "dfn",
+          "content": [
+            "storage shelf"
+          ]
+        },
+        " is an ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#implementation-defined",
+          "linkType": "dfn",
+          "content": [
+            "implementation-defined"
+          ]
+        },
+        " conservative estimate of the total amount of bytes it can hold. This amount should be less than the total storage space on the device. It must not be a function of the available storage space on the device."
+      ]
+    },
+    {
+      "kind": "container",
+      "class": "note",
+      "content": [
+        {
+          "kind": "paragraph",
+          "content": [
+            "User agents are strongly encouraged to consider navigation frequency, recency of visits, bookmarking, and ",
+            {
+              "kind": "link",
+              "href": "#persistence",
+              "content": [
+                "permission"
+              ]
+            },
+            " for \"",
+            {
+              "kind": "code",
+              "content": [
+                "persistent-storage"
+              ]
+            },
+            "\" when determining quotas."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "content": [
+            "Directly or indirectly revealing available storage space can lead to fingerprinting and leaking information outside the scope of the ",
+            {
+              "kind": "xref",
+              "href": "https://html.spec.whatwg.org/multipage/browsers.html#concept-origin",
+              "linkType": "dfn",
+              "content": [
+                "origin"
+              ]
+            },
+            " involved."
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": []
+}

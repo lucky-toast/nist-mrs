@@ -1,0 +1,78 @@
+{
+  "bibliography": [
+    {
+      "key": "ECMASCRIPT",
+      "status": "normative",
+      "title": "ECMAScript Language Specification",
+      "content": [
+        {
+          "kind": "link",
+          "href": "https://tc39.es/ecma262/multipage/",
+          "content": [
+            {
+              "kind": "cite",
+              "content": [
+                "ECMAScript Language Specification"
+              ]
+            }
+          ]
+        },
+        ". URL: ",
+        {
+          "kind": "link",
+          "href": "https://tc39.es/ecma262/multipage/",
+          "content": [
+            "https://tc39.es/ecma262/multipage/"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "HTML",
+      "status": "normative",
+      "authors": "Anne van Kesteren; et al",
+      "title": "HTML Standard",
+      "url": "https://html.spec.whatwg.org/multipage/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "INFRA",
+      "status": "normative",
+      "authors": "Anne van Kesteren; Domenic Denicola",
+      "title": "Infra Standard",
+      "url": "https://infra.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "PERMISSIONS",
+      "status": "normative",
+      "authors": "Marcos Caceres; Mike Taylor",
+      "title": "Permissions",
+      "url": "https://w3c.github.io/permissions/"
+    },
+    {
+      "key": "URL",
+      "status": "normative",
+      "authors": "Anne van Kesteren",
+      "title": "URL Standard",
+      "url": "https://url.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    },
+    {
+      "key": "WEBIDL",
+      "status": "normative",
+      "authors": "Edgar Chen; Timothy Gu",
+      "title": "Web IDL Standard",
+      "url": "https://webidl.spec.whatwg.org/",
+      "notes": [
+        "Living Standard"
+      ]
+    }
+  ]
+}

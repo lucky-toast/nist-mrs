@@ -1,0 +1,139 @@
+{
+  "id": "infrastructure",
+  "title": [
+    "Lay of the land"
+  ],
+  "number": "3",
+  "content": [
+    {
+      "kind": "paragraph",
+      "content": [
+        "A ",
+        {
+          "kind": "xref",
+          "href": "https://infra.spec.whatwg.org/#user-agent",
+          "linkType": "dfn",
+          "content": [
+            "user agent"
+          ]
+        },
+        " has various kinds of semi-persistent state:"
+      ]
+    },
+    {
+      "kind": "definitionList",
+      "items": [
+        {
+          "role": "term",
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "Credentials"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "description",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "End-user credentials, such as username and passwords submitted through HTML forms"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "term",
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "Permissions"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "description",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "Permissions for various features, such as geolocation"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "term",
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "Network"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "description",
+          "content": [
+            {
+              "kind": "paragraph",
+              "content": [
+                "HTTP cache, cookies, authentication entries, TLS client certificates"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "term",
+          "id": "site-storage",
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "Storage"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "description",
+          "content": [
+            {
+              "kind": "inline",
+              "content": [
+                "Indexed DB, Cache API, service worker registrations, ",
+                {
+                  "kind": "code",
+                  "content": [
+                    "localStorage"
+                  ]
+                },
+                ", ",
+                {
+                  "kind": "code",
+                  "content": [
+                    "sessionStorage"
+                  ]
+                },
+                ", application caches, notifications, etc."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "content": [
+        "This standard primarily concerns itself with storage."
+      ]
+    }
+  ],
+  "sections": []
+}
