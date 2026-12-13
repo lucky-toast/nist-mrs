@@ -37,6 +37,7 @@ MRS ──validate──▶ trace quotes to the spec ──▶ completeness repo
 | Trace | Not described | Every quote must appear in its section of the spec, and every anchor must exist |
 | Completeness | Manual review | `mrs check`: every RFC 2119 statement, algorithm step, and Web IDL definition must be captured |
 | Transform | JSON to HTML, isolated from the prose | `mrs render`: requirements on the left, the cited spec text on the right |
+| Review | People compare the generated HTML with the standard | [REVIEW-CHECKLIST.md](REVIEW-CHECKLIST.md): model reviewers from another family, then human sign-off, then a retrospective that updates the versioned checklist |
 | Workflow | Batch script | `mrs build` |
 
 ## Design choices

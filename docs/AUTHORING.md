@@ -24,6 +24,8 @@ appear in that section's own text (the text between its heading and the next hea
 3. `uv run mrs validate specs/<name>` checks the schema, ids, references, anchors, and quotes.
 4. `uv run mrs check specs/<name> --missing` lists units no record captures yet.
 5. `uv run mrs build specs/<name>` writes `build/<name>/review.html` for a side-by-side check.
+6. Review, fix, sign off, and hold a retrospective, as set out in
+   [REVIEW-CHECKLIST.md](REVIEW-CHECKLIST.md).
 
 ## Concepts
 
