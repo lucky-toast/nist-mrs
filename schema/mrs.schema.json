@@ -1,0 +1,2249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lucky-toast/nist-mrs/schema/mrs.schema.json",
+  "title": "Machine-Readable Specification",
+  "$comment": "Definitions from NIST IR 8616 Appendix A (Fig. 6 and Fig. 7) are reproduced verbatim. Definitions marked 'Not printed in NIST IR 8616' are the minimum this project adds; see docs/PAPER-COVERAGE.md.",
+  "type": "object",
+  "required": [
+    "metadata",
+    "recordTypes"
+  ],
+  "properties": {
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "encodings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/encoding"
+      }
+    },
+    "patterns": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/pattern"
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/table"
+      }
+    },
+    "evaluatorCatalog": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evaluatorFunction"
+      }
+    },
+    "recordTypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/recordType"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "recordType": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "fields"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the record type."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the record type's purpose."
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "description": "List of fields and feature sets contained within the record type.",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/field"
+              },
+              {
+                "$ref": "#/$defs/limitedDataField"
+              },
+              {
+                "$ref": "#/$defs/featureSet"
+              }
+            ]
+          }
+        },
+        "representations": {
+          "$ref": "#/$defs/encodingRepresentations",
+          "description": "Record-level representation bundles, typically root/container paths per encoding."
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataElement": {
+      "$comment": "Mixin: The base properties shared by fields and information items",
+      "properties": {
+        "mnemonic": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/conditionType"
+        },
+        "occurrence": {
+          "$ref": "#/$defs/occurrenceType"
+        },
+        "constraints": {
+          "$ref": "#/$defs/constraints"
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "figure"
+            ],
+            "properties": {
+              "figure": {
+                "$ref": "#/$defs/figure"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "representations": {
+          "$ref": "#/$defs/encodingRepresentations",
+          "description": "Encoding-specific representation bundles for this logical data element."
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "startId",
+            "endId"
+          ]
+        }
+      ],
+      "required": [
+        "mnemonic",
+        "name",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "startId": {
+          "$ref": "#/$defs/idType"
+        },
+        "endId": {
+          "$ref": "#/$defs/idType"
+        },
+        "mnemonic": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/conditionType"
+        },
+        "occurrence": {
+          "$ref": "#/$defs/occurrenceType"
+        },
+        "constraints": {
+          "$ref": "#/$defs/constraints"
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "figure"
+            ],
+            "properties": {
+              "figure": {
+                "$ref": "#/$defs/figure"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "representations": {
+          "$ref": "#/$defs/encodingRepresentations",
+          "description": "Encoding-specific representation bundles for this logical data element."
+        },
+        "subfields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/subfieldSet"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitedDataField": {
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "startId",
+            "endId"
+          ]
+        }
+      ],
+      "required": [
+        "mnemonic",
+        "name",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "startId": {
+          "$ref": "#/$defs/idType"
+        },
+        "endId": {
+          "$ref": "#/$defs/idType"
+        },
+        "mnemonic": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "representations": {
+          "$ref": "#/$defs/encodingRepresentations",
+          "description": "Encoding-specific representation bundles for this limited data field."
+        }
+      },
+      "additionalProperties": false
+    },
+    "subfieldSet": {
+      "type": "object",
+      "required": [
+        "occurrence",
+        "structure",
+        "informationItems"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/conditionType"
+        },
+        "occurrence": {
+          "$ref": "#/$defs/occurrenceType",
+          "description": "Number of times this subfield set/template occurs within the containing field when that field is present."
+        },
+        "structure": {
+          "$ref": "#/$defs/subfieldStructure",
+          "description": "Identifies whether this subfield set is fixed-position static content or a repeating subfield template."
+        },
+        "position": {
+          "$ref": "#/$defs/zeroBasedPosition",
+          "description": "Optional zero-based position metadata for this subfield set/template."
+        },
+        "informationItems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/informationItemEntry"
+          },
+          "description": "Ordered traditional information-item layout. Entries may be single information items or nested information-item sets."
+        },
+        "representations": {
+          "$ref": "#/$defs/encodingRepresentations",
+          "description": "Encoding-specific representation bundles for this subfield group."
+        },
+        "presenceAssertions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/subfieldPresenceAssertion"
+          },
+          "description": "Machine-readable subfield-level information-item presence assertions that cannot be expressed by individual item occurrence rules."
+        }
+      },
+      "additionalProperties": false
+    },
+    "subfieldStructure": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "static",
+            "repeating"
+          ],
+          "description": "Static subfields occupy a fixed position in the subfield array; repeating subfields describe a repeatable subfield template."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Machine-readable subfield classification."
+    },
+    "subfieldPresenceAssertion": {
+      "type": "object",
+      "required": [
+        "kind",
+        "minPresent"
+      ],
+      "properties": {
+        "kind": {
+          "const": "informationItemPresence",
+          "description": "Counts populated information items selected from the current subfield."
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "encodings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/encodingId"
+          },
+          "description": "Optional encoding IDs to which this assertion applies. Omit for all encodings."
+        },
+        "minPresent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxPresent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mnemonics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Explicit information-item mnemonics to count. If omitted, all items in the selected range are counted."
+        },
+        "excludeMnemonics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Information-item mnemonics to exclude from the count."
+        },
+        "afterMnemonic": {
+          "type": "string",
+          "description": "Count only information items positioned after the first item with this mnemonic."
+        },
+        "errorCode": {
+          "type": "string"
+        },
+        "passCode": {
+          "type": "string"
+        },
+        "failureMessage": {
+          "type": "string"
+        },
+        "passMessage": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Subfield-level presence rule for assertions such as “at least one information item other than SIL shall be present.”"
+    },
+    "informationItem": {
+      "type": "object",
+      "required": [
+        "name",
+        "description"
+      ],
+      "properties": {
+        "mnemonic": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/conditionType"
+        },
+        "occurrence": {
+          "$ref": "#/$defs/occurrenceType"
+        },
+        "constraints": {
+          "$ref": "#/$defs/constraints"
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "figure"
+            ],
+            "properties": {
+              "figure": {
+                "$ref": "#/$defs/figure"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "representations": {
+          "$ref": "#/$defs/encodingRepresentations",
+          "description": "Encoding-specific representation bundles for this logical data element."
+        }
+      },
+      "additionalProperties": false
+    },
+    "informationItemEntry": {
+      "$comment": "An entry in subfieldSet.informationItems can be either one information item or a nested information-item set.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/informationItem"
+        },
+        {
+          "$ref": "#/$defs/informationItemSet"
+        }
+      ]
+    },
+    "informationItemSet": {
+      "type": "object",
+      "required": [
+        "type",
+        "name",
+        "description",
+        "informationItems"
+      ],
+      "properties": {
+        "type": {
+          "const": "informationItemSet",
+          "description": "Discriminator identifying this entry as a nested set of information items rather than a single information item."
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$",
+          "description": "Stable identifier for this information-item set within the subfield."
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "condition": {
+          "$ref": "#/$defs/conditionType",
+          "description": "Condition for the set as a whole. If omitted, the set is applicable whenever the containing subfield is applicable."
+        },
+        "occurrence": {
+          "$ref": "#/$defs/occurrenceType",
+          "description": "Number of times this set occurs. For repeating traditional groups, use dynamicFixed with a structured reference expression or a min/max range."
+        },
+        "notes": {
+          "type": "string"
+        },
+        "informationItems": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/informationItem"
+          }
+        },
+        "representations": {
+          "$ref": "#/$defs/encodingRepresentations",
+          "description": "Encoding-specific representation bundles for this information-item set, including layout/separator rules."
+        }
+      },
+      "additionalProperties": false
+    },
+    "featureSet": {
+      "type": "object",
+      "required": [
+        "name",
+        "fields"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the feature set (e.g., 'INCITS_378', 'EFS')"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the feature set and its conditional requirements"
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/field"
+              },
+              {
+                "$ref": "#/$defs/limitedDataField"
+              }
+            ]
+          }
+        },
+        "representations": {
+          "$ref": "#/$defs/encodingRepresentations",
+          "description": "Optional feature-set-level representation bundles."
+        }
+      },
+      "additionalProperties": false
+    },
+    "identifiable": {
+      "$comment": "Mixin: Requires either an 'id' or a 'startId'/'endId' pair",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/idType"
+        },
+        "startId": {
+          "$ref": "#/$defs/idType"
+        },
+        "endId": {
+          "$ref": "#/$defs/idType"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "startId",
+            "endId"
+          ]
+        }
+      ]
+    },
+    "expression": {
+      "$comment": "All executable expression nodes are kind-discriminated. Primitive literals are represented by literalExpression nodes and references by referenceExpression nodes.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/literalExpression"
+        },
+        {
+          "$ref": "#/$defs/referenceExpression"
+        },
+        {
+          "$ref": "#/$defs/callExpression"
+        },
+        {
+          "$ref": "#/$defs/comparisonExpression"
+        },
+        {
+          "$ref": "#/$defs/logicalExpression"
+        },
+        {
+          "$ref": "#/$defs/mathExpression"
+        }
+      ]
+    },
+    "predicate": {
+      "$ref": "#/$defs/booleanExpression"
+    },
+    "literalExpression": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "const": "literal"
+        },
+        "value": {
+          "$ref": "#/$defs/literal"
+        },
+        "valueType": {
+          "$ref": "#/$defs/dataType",
+          "description": "Optional explicit type. If omitted, the evaluator infers the type from value."
+        },
+        "cardinality": {
+          "$ref": "#/$defs/cardinality",
+          "default": "one"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Literal expression node. Primitive literals are wrapped so every executable expression has a kind discriminator."
+    },
+    "referenceExpression": {
+      "type": "object",
+      "required": [
+        "kind",
+        "scope"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ref"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "currentItem",
+            "currentOccurrence",
+            "sameSubfield",
+            "sameField",
+            "sameRecord",
+            "record",
+            "transaction",
+            "encoding",
+            "profile",
+            "global",
+            "context"
+          ],
+          "description": "Evaluation scope used to resolve the reference."
+        },
+        "recordType": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Record type identifier when resolution is tied to a specific record type."
+        },
+        "fieldId": {
+          "$ref": "#/$defs/idType"
+        },
+        "mnemonic": {
+          "type": "string",
+          "description": "Field or information-item mnemonic."
+        },
+        "name": {
+          "type": "string",
+          "description": "Named context variable, such as RECORD_TYPES."
+        },
+        "path": {
+          "type": "string",
+          "description": "Encoding-neutral or evaluator-defined structured path."
+        },
+        "occurrence": {
+          "type": "string",
+          "enum": [
+            "current",
+            "any",
+            "all",
+            "first",
+            "last",
+            "indexed",
+            "matching"
+          ],
+          "default": "current",
+          "description": "Which occurrence(s) are selected when multiple values exist."
+        },
+        "index": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/$defs/numericExpression"
+            }
+          ],
+          "description": "Zero-based occurrence index when occurrence is indexed."
+        },
+        "value": {
+          "type": "string",
+          "enum": [
+            "logical",
+            "encoded",
+            "wire",
+            "computed",
+            "presence",
+            "count"
+          ],
+          "default": "logical",
+          "description": "Which value view is requested."
+        },
+        "encodingId": {
+          "$ref": "#/$defs/encodingId",
+          "description": "Required when value is encoded or wire and the encoding is not otherwise implied."
+        },
+        "expectedType": {
+          "$ref": "#/$defs/dataType",
+          "description": "Expected type after reference resolution."
+        },
+        "cardinality": {
+          "$ref": "#/$defs/cardinality",
+          "description": "Expected cardinality after reference resolution."
+        },
+        "defaultWhenMissing": {
+          "$ref": "#/$defs/literal"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Structured evaluator reference with explicit scope, occurrence, and value-view semantics.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "name"
+              ]
+            },
+            {
+              "required": [
+                "fieldId"
+              ]
+            },
+            {
+              "required": [
+                "mnemonic"
+              ]
+            },
+            {
+              "required": [
+                "path"
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "occurrence": {
+                "const": "indexed"
+              }
+            },
+            "required": [
+              "occurrence"
+            ]
+          },
+          "then": {
+            "required": [
+              "index"
+            ]
+          }
+        }
+      ]
+    },
+    "callExpression": {
+      "type": "object",
+      "required": [
+        "kind",
+        "name",
+        "args",
+        "returnType"
+      ],
+      "properties": {
+        "kind": {
+          "const": "call"
+        },
+        "name": {
+          "$ref": "#/$defs/functionName"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/expression"
+          }
+        },
+        "returnType": {
+          "$ref": "#/$defs/dataType"
+        },
+        "returnCardinality": {
+          "$ref": "#/$defs/cardinality",
+          "default": "one"
+        },
+        "onMissing": {
+          "$ref": "#/$defs/missingBehavior",
+          "default": "error"
+        },
+        "deterministic": {
+          "type": "boolean",
+          "const": true,
+          "description": "Evaluator functions used by the standard must be deterministic and side-effect-free."
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Function call expression. Function name, argument count/type, return type, and missing-value behavior must agree with evaluatorCatalog.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "presence.present"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "presence.notPresent"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "date.isPartialDate"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "media.isImage"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "media.isVideo"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "media.isAudio"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "image.isStitchedImage"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "image.hasMatchingType13Image"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 0,
+                "maxItems": 0
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "image.matchingType13ImageIsKnownLateralReversal"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 0,
+                "maxItems": 0
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "comparison.isComplex"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 0,
+                "maxItems": 0
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "conversion.isAnalogToDigital"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "returnType": {
+                "const": "boolean"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "comparisonExpression": {
+      "type": "object",
+      "required": [
+        "kind",
+        "op",
+        "left",
+        "returnType"
+      ],
+      "properties": {
+        "kind": {
+          "const": "comparison"
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "eq",
+            "ne",
+            "gt",
+            "lt",
+            "gte",
+            "lte",
+            "contains",
+            "in",
+            "intersects",
+            "containsAny",
+            "matches",
+            "matchesAny",
+            "isSubsetOf",
+            "exists",
+            "isEmpty"
+          ],
+          "description": "Typed comparison operator. Use eq/ne instead of ==/!= to avoid language-specific ambiguity."
+        },
+        "left": {
+          "$ref": "#/$defs/expression"
+        },
+        "right": {
+          "$ref": "#/$defs/expression"
+        },
+        "returnType": {
+          "const": "boolean"
+        },
+        "typeCoercion": {
+          "type": "string",
+          "enum": [
+            "none",
+            "numeric",
+            "string",
+            "boolean",
+            "standardNumericString"
+          ],
+          "default": "none",
+          "description": "Explicitly states whether operands may be coerced before comparison. Default is strict no coercion."
+        },
+        "missingBehavior": {
+          "$ref": "#/$defs/missingBehavior",
+          "default": "false"
+        },
+        "collectionSemantics": {
+          "type": "string",
+          "enum": [
+            "scalar",
+            "leftCollection",
+            "rightCollection",
+            "bothCollections"
+          ],
+          "description": "Documents operand cardinality expectations for collection operators."
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Boolean comparison node with fixed operand order and explicit coercion/missing-value semantics.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "exists",
+                  "isEmpty"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "right"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "not": {
+                  "enum": [
+                    "exists",
+                    "isEmpty"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "right"
+            ]
+          }
+        }
+      ]
+    },
+    "logicalExpression": {
+      "type": "object",
+      "required": [
+        "kind",
+        "op",
+        "args",
+        "returnType"
+      ],
+      "properties": {
+        "kind": {
+          "const": "logical"
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or",
+            "not"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/booleanExpression"
+          }
+        },
+        "returnType": {
+          "const": "boolean"
+        },
+        "shortCircuit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether evaluators may short-circuit left-to-right."
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Boolean logical expression with an explicit operator, typed arguments, and evaluator return type.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "not"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "and",
+                  "or"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mathExpression": {
+      "type": "object",
+      "required": [
+        "kind",
+        "op",
+        "args",
+        "returnType"
+      ],
+      "properties": {
+        "kind": {
+          "const": "math"
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "modulo",
+            "ceiling",
+            "floor",
+            "round",
+            "min",
+            "max",
+            "abs"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/numericExpression"
+          }
+        },
+        "returnType": {
+          "type": "string",
+          "enum": [
+            "integer",
+            "decimal",
+            "number"
+          ]
+        },
+        "divisionBehavior": {
+          "type": "string",
+          "enum": [
+            "errorOnDivideByZero",
+            "returnNullOnDivideByZero"
+          ],
+          "default": "errorOnDivideByZero"
+        },
+        "roundingMode": {
+          "type": "string",
+          "enum": [
+            "ceiling",
+            "floor",
+            "halfUp",
+            "halfEven",
+            "truncate",
+            "exact"
+          ],
+          "description": "Required when op is round; optional documentation for other numeric operations."
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Numeric math expression with one operator name, typed arguments, and evaluator return type.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "ceiling",
+                  "floor",
+                  "abs"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "round"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 1,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "roundingMode"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "subtract",
+                  "divide",
+                  "modulo"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "multiply",
+                  "min",
+                  "max"
+                ]
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "numericExpression": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/mathExpression"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/literalExpression"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "valueType": {
+                  "enum": [
+                    "integer",
+                    "decimal",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "value"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/referenceExpression"
+            },
+            {
+              "properties": {
+                "expectedType": {
+                  "enum": [
+                    "integer",
+                    "decimal",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "expectedType"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/callExpression"
+            },
+            {
+              "properties": {
+                "returnType": {
+                  "enum": [
+                    "integer",
+                    "decimal",
+                    "number"
+                  ]
+                }
+              },
+              "required": [
+                "returnType"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "booleanExpression": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/comparisonExpression"
+        },
+        {
+          "$ref": "#/$defs/logicalExpression"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/literalExpression"
+            },
+            {
+              "properties": {
+                "value": {
+                  "type": "boolean"
+                },
+                "valueType": {
+                  "const": "boolean"
+                }
+              },
+              "required": [
+                "value"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/referenceExpression"
+            },
+            {
+              "properties": {
+                "expectedType": {
+                  "const": "boolean"
+                }
+              },
+              "required": [
+                "expectedType"
+              ]
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/callExpression"
+            },
+            {
+              "properties": {
+                "returnType": {
+                  "const": "boolean"
+                }
+              },
+              "required": [
+                "returnType"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "$comment": "Not printed in NIST IR 8616. Fields shown in the generated HTML header in Fig. 4.",
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "encoding": {
+      "$comment": "Not printed in NIST IR 8616. Fields shown in the ENCODINGS row of Fig. 4 and the representation heading of Fig. 5.",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/encodingId"
+        },
+        "name": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "encodingId": {
+      "$comment": "Not printed in NIST IR 8616. Example values 'traditional' and 'niem-xml-4' from Fig. 4 and Fig. 8.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "pattern": {
+      "$comment": "Not printed in NIST IR 8616. Entry of the shared pattern library described in Section 2.",
+      "type": "object",
+      "required": [
+        "regex"
+      ],
+      "properties": {
+        "regex": {
+          "type": "string",
+          "format": "regex"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "table": {
+      "$comment": "Not printed in NIST IR 8616. External table referenced by value constraints (Section 2) and hyperlinked in the HTML (Section 3).",
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "columns",
+        "rows"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/literal"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evaluatorFunction": {
+      "$comment": "Not printed in NIST IR 8616. evaluatorCatalog entry. callExpression requires name, argument count and type, return type, and missing-value behavior to agree with it.",
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "args",
+        "returnType",
+        "deterministic"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/functionName"
+        },
+        "description": {
+          "type": "string",
+          "description": "The external contract the evaluator must implement."
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "$ref": "#/$defs/dataType"
+              },
+              "cardinality": {
+                "$ref": "#/$defs/cardinality"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "variadic": {
+          "type": "boolean",
+          "default": false,
+          "description": "The last argument may repeat."
+        },
+        "returnType": {
+          "$ref": "#/$defs/dataType"
+        },
+        "returnCardinality": {
+          "$ref": "#/$defs/cardinality",
+          "default": "one"
+        },
+        "onMissing": {
+          "$ref": "#/$defs/missingBehavior",
+          "default": "error"
+        },
+        "deterministic": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "idType": {
+      "$comment": "Not printed in NIST IR 8616. Example values '8.006' and '8.004' from Fig. 8.",
+      "type": "string",
+      "minLength": 1
+    },
+    "functionName": {
+      "$comment": "Not printed in NIST IR 8616. Example values such as 'presence.present' and 'date.isPartialDate' from Fig. 7.",
+      "type": "string",
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[A-Za-z][A-Za-z0-9]*)+$"
+    },
+    "literal": {
+      "$comment": "Not printed in NIST IR 8616. Values used by literalExpression and defaultWhenMissing.",
+      "oneOf": [
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      ]
+    },
+    "dataType": {
+      "$comment": "Not printed in NIST IR 8616. Values used by mathExpression, numericExpression, and booleanExpression in Fig. 7.",
+      "type": "string",
+      "enum": [
+        "string",
+        "integer",
+        "decimal",
+        "number",
+        "boolean"
+      ]
+    },
+    "cardinality": {
+      "$comment": "Not printed in NIST IR 8616. 'one' from Fig. 8; 'many' for collection operands of comparisonExpression.",
+      "type": "string",
+      "enum": [
+        "one",
+        "many"
+      ]
+    },
+    "missingBehavior": {
+      "$comment": "Not printed in NIST IR 8616. 'false' and 'error' from Fig. 7 and Fig. 8; 'true' as the complement of 'false'.",
+      "type": "string",
+      "enum": [
+        "false",
+        "true",
+        "error"
+      ]
+    },
+    "zeroBasedPosition": {
+      "$comment": "Not printed in NIST IR 8616. Named by subfieldSet.position in Fig. 6.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "figure": {
+      "$comment": "Not printed in NIST IR 8616. Named by the figures property in Fig. 6.",
+      "type": "object",
+      "required": [
+        "caption"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conditionValue": {
+      "$comment": "Not printed in NIST IR 8616. Value {\"type\": \"Mandatory\"} from Fig. 8; the three kinds are listed in Section 2.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "Mandatory",
+            "Optional",
+            "User-defined"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conditionType": {
+      "$comment": "Not printed in NIST IR 8616. A fixed condition or a conditional whose results are conditions (Section 2).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/conditionValue"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/conditional"
+            },
+            {
+              "properties": {
+                "resultType": {
+                  "const": "condition"
+                },
+                "cases": {
+                  "items": {
+                    "properties": {
+                      "result": {
+                        "$ref": "#/$defs/conditionValue"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "countRange": {
+      "$comment": "Not printed in NIST IR 8616. Shape taken from occurrence {\"fixed\": 1} and length {\"min\": 1, \"max\": 5} in Fig. 8.",
+      "type": "object",
+      "properties": {
+        "fixed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "fixed"
+          ]
+        },
+        {
+          "required": [
+            "min"
+          ]
+        }
+      ],
+      "not": {
+        "required": [
+          "fixed",
+          "min"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "dynamicOccurrence": {
+      "$comment": "Not printed in NIST IR 8616. Named by informationItemSet.occurrence in Fig. 6.",
+      "type": "object",
+      "required": [
+        "dynamicFixed"
+      ],
+      "properties": {
+        "dynamicFixed": {
+          "$ref": "#/$defs/numericExpression"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "occurrenceValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/countRange"
+        },
+        {
+          "$ref": "#/$defs/dynamicOccurrence"
+        }
+      ]
+    },
+    "occurrenceType": {
+      "$comment": "Not printed in NIST IR 8616. Fixed counts, ranges, dynamicFixed, or conditional logic (Section 2 and Fig. 6).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/occurrenceValue"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/conditional"
+            },
+            {
+              "properties": {
+                "resultType": {
+                  "const": "occurrence"
+                },
+                "cases": {
+                  "items": {
+                    "properties": {
+                      "result": {
+                        "$ref": "#/$defs/occurrenceValue"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "valueConstraint": {
+      "$comment": "Not printed in NIST IR 8616. Result properties from Fig. 8, plus allowed values, pattern-library references, and external-table references listed in Section 2.",
+      "type": "object",
+      "properties": {
+        "fixed": {
+          "$ref": "#/$defs/literal"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "allowedValues": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/literal"
+          }
+        },
+        "patternRef": {
+          "type": "string"
+        },
+        "tableRef": {
+          "type": "object",
+          "required": [
+            "table"
+          ],
+          "properties": {
+            "table": {
+              "type": "string"
+            },
+            "column": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "unit": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "multipleOf": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rounding": {
+          "type": "string",
+          "enum": [
+            "ceiling",
+            "floor",
+            "halfUp",
+            "halfEven",
+            "truncate",
+            "exact"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conditional": {
+      "$comment": "Not printed in NIST IR 8616. Shape from Fig. 2 and Fig. 8.",
+      "type": "object",
+      "required": [
+        "kind",
+        "resultType",
+        "evaluation",
+        "onNoMatch",
+        "cases"
+      ],
+      "properties": {
+        "kind": {
+          "const": "conditional"
+        },
+        "resultType": {
+          "type": "string",
+          "enum": [
+            "valueConstraint",
+            "condition",
+            "occurrence"
+          ]
+        },
+        "evaluation": {
+          "const": "firstMatch"
+        },
+        "onNoMatch": {
+          "const": "error"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "result"
+            ],
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/predicate"
+              },
+              "result": {}
+            },
+            "additionalProperties": false
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "constraints": {
+      "$comment": "Not printed in NIST IR 8616. conditionalValue from Fig. 2; value for an unconditional constraint.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/valueConstraint"
+        },
+        "conditionalValue": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/conditional"
+            },
+            {
+              "properties": {
+                "resultType": {
+                  "const": "valueConstraint"
+                },
+                "cases": {
+                  "items": {
+                    "properties": {
+                      "result": {
+                        "$ref": "#/$defs/valueConstraint"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "not": {
+        "required": [
+          "value",
+          "conditionalValue"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "encodingRepresentations": {
+      "$comment": "Not printed in NIST IR 8616. Object keyed by encoding ID, as in Fig. 8.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/encodingId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/representation"
+      }
+    },
+    "representation": {
+      "$comment": "Not printed in NIST IR 8616. Shape from Fig. 8.",
+      "type": "object",
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "minCount": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maxCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "syntax": {
+          "$ref": "#/$defs/syntax"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "syntax": {
+      "$comment": "Not printed in NIST IR 8616. Shape from Fig. 8.",
+      "type": "object",
+      "properties": {
+        "wireType": {
+          "type": "string"
+        },
+        "contentEncoding": {
+          "type": "string"
+        },
+        "characterType": {
+          "type": "string"
+        },
+        "format": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "length": {
+          "$ref": "#/$defs/countRange"
+        },
+        "lengthUnit": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

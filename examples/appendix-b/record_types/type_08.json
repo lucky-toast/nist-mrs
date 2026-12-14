@@ -1,0 +1,183 @@
+{
+  "id": 8,
+  "name": "Signature Image Record",
+  "description": "Record Type-8 as named in NIST IR 8616 Fig. 4. Only field 8.006 is printed in the paper, so it is the only field here.",
+  "fields": [
+    {
+      "id": "8.006",
+      "mnemonic": "HLL",
+      "name": "Horizontal line length",
+      "description": "This field shall be used to specify the number of pixels contained on a single horizontal line of the transmitted signature image. For vectored signature data, the value shall be zero. Traditional Type-8 encodes this value as an unsigned two-byte binary integer; NIEM XML represents the same logical value as decimal numeric text.",
+      "condition": {
+        "type": "Mandatory"
+      },
+      "occurrence": {
+        "fixed": 1
+      },
+      "constraints": {
+        "conditionalValue": {
+          "kind": "conditional",
+          "resultType": "valueConstraint",
+          "evaluation": "firstMatch",
+          "onNoMatch": "error",
+          "cases": [
+            {
+              "when": {
+                "kind": "comparison",
+                "op": "eq",
+                "left": {
+                  "kind": "ref",
+                  "scope": "sameRecord",
+                  "recordType": 8,
+                  "fieldId": "8.004",
+                  "occurrence": "current",
+                  "value": "logical",
+                  "expectedType": "integer",
+                  "cardinality": "one",
+                  "mnemonic": "SRT",
+                  "description": "Signature representation type from Field 8.004:SRT in the same Type-8 record."
+                },
+                "returnType": "boolean",
+                "missingBehavior": "false",
+                "collectionSemantics": "scalar",
+                "typeCoercion": "none",
+                "right": {
+                  "kind": "literal",
+                  "value": 2,
+                  "valueType": "integer",
+                  "cardinality": "one"
+                }
+              },
+              "result": {
+                "fixed": 0,
+                "description": "If SRT = 2 (vector data), HLL shall be 0."
+              }
+            },
+            {
+              "when": {
+                "kind": "logical",
+                "op": "or",
+                "args": [
+                  {
+                    "kind": "comparison",
+                    "op": "eq",
+                    "left": {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 8,
+                      "fieldId": "8.004",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "mnemonic": "SRT",
+                      "description": "Signature representation type from Field 8.004:SRT in the same Type-8 record."
+                    },
+                    "returnType": "boolean",
+                    "missingBehavior": "false",
+                    "collectionSemantics": "scalar",
+                    "typeCoercion": "none",
+                    "right": {
+                      "kind": "literal",
+                      "value": 0,
+                      "valueType": "integer",
+                      "cardinality": "one"
+                    }
+                  },
+                  {
+                    "kind": "comparison",
+                    "op": "eq",
+                    "left": {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 8,
+                      "fieldId": "8.004",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "mnemonic": "SRT",
+                      "description": "Signature representation type from Field 8.004:SRT in the same Type-8 record."
+                    },
+                    "returnType": "boolean",
+                    "missingBehavior": "false",
+                    "collectionSemantics": "scalar",
+                    "typeCoercion": "none",
+                    "right": {
+                      "kind": "literal",
+                      "value": 1,
+                      "valueType": "integer",
+                      "cardinality": "one"
+                    }
+                  }
+                ],
+                "returnType": "boolean",
+                "shortCircuit": true
+              },
+              "result": {
+                "min": 10,
+                "max": 65535,
+                "description": "If SRT = 0 or 1 (scanned image data), HLL shall be an integer from 10 through 65535.",
+                "unit": "pixels",
+                "scale": 0,
+                "multipleOf": 1,
+                "rounding": "exact"
+              }
+            }
+          ],
+          "description": "Logical horizontal line length constraint depends on the signature representation type in 8.004:SRT."
+        }
+      },
+      "representations": {
+        "traditional": {
+          "syntax": {
+            "wireType": "binary",
+            "contentEncoding": "raw-binary",
+            "characterType": "Binary (B)",
+            "format": "uint16",
+            "length": {
+              "fixed": 2,
+              "description": "Traditional HLL is a two-byte unsigned binary integer."
+            },
+            "lengthUnit": "bytes",
+            "notes": "Render the 2-byte binary value as hexadecimal. Display pattern: 0xHHHH.",
+            "description": "Traditional Type-8 HLL is serialized as one unsigned two-byte binary integer."
+          }
+        },
+        "niem-xml-4": {
+          "paths": [
+            {
+              "path": "itl:PackageSignatureImageRecord/itl:SignatureImage",
+              "minCount": 1,
+              "maxCount": 1
+            },
+            {
+              "path": "itl:PackageSignatureImageRecord/itl:SignatureImage/biom:ImageHorizontalLineLengthPixelQuantity",
+              "minCount": 1,
+              "maxCount": 1
+            }
+          ],
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "length": {
+              "min": 1,
+              "description": "Other HLL is represented as a one- to five-digit integer.",
+              "max": 5
+            },
+            "lengthUnit": "characters",
+            "format": [
+              "N",
+              "NN",
+              "NNN",
+              "NNNN",
+              "NNNNN"
+            ],
+            "description": "NIEM XML HLL is serialized as one to five decimal numeric characters. The value is 0 for vector data, otherwise 10 through 65535."
+          }
+        }
+      }
+    }
+  ]
+}

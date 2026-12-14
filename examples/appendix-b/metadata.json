@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "title": "NIST IR 8616 Appendix B Example",
+    "description": "Field 8.006 exactly as printed in NIST IR 8616 Appendix B (Fig. 8), wrapped in the minimum document needed to build it. The encodings are those listed in Fig. 4 and Fig. 5."
+  },
+  "encodings": [
+    {
+      "id": "traditional",
+      "name": "Traditional ANSI/NIST",
+      "family": "Traditional",
+      "description": "Legacy Binary Format: Positional/fixed-length data.",
+      "notes": "No ASCII field tags or delimiters"
+    },
+    {
+      "id": "niem-xml-4",
+      "name": "NIEM XML 4",
+      "family": "NIEM",
+      "mediaType": "application/xml"
+    }
+  ]
+}
