@@ -1,0 +1,21 @@
+{
+  "id": "ixdtf-suffix-keys",
+  "name": "Timestamp Suffix Tag Keys",
+  "description": "Initial contents of the IANA Timestamp Suffix Tag Keys registry (RFC 9557 Section 6). The registry can grow; this is the content the RFC defines.",
+  "columns": [
+    "key",
+    "status",
+    "description",
+    "changeController",
+    "reference"
+  ],
+  "rows": [
+    [
+      "u-ca",
+      "Permanent",
+      "Preferred Calendar for Presentation",
+      "IETF",
+      "RFC 9557, Section 5"
+    ]
+  ]
+}
