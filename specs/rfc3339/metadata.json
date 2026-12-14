@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "title": "Internet Date/Time Format (RFC 3339, updated by RFC 9557)",
+    "version": "exploration-1",
+    "date": "2026-12-14",
+    "website": "https://www.rfc-editor.org/rfc/rfc3339",
+    "description": "Requirements of RFC 3339 Date and Time on the Internet: Timestamps, with the offset semantics and extended format of RFC 9557 Date and Time on the Internet: Timestamps with Additional Information. This is an exploratory capture; specs/rfc3339/NOTES.md lists what it leaves out."
+  },
+  "encodings": [
+    {
+      "id": "rfc3339",
+      "name": "RFC 3339 date-time",
+      "family": "Internet Date/Time Format",
+      "description": "The date-time string of RFC 3339 Section 5.6.",
+      "notes": "US-ASCII text with no delimiters around it."
+    },
+    {
+      "id": "ixdtf",
+      "name": "IXDTF date-time-ext",
+      "family": "Internet Date/Time Format",
+      "description": "The Internet Extended Date/Time Format of RFC 9557 Section 4: an RFC 3339 date-time followed by an optional suffix.",
+      "notes": "Every RFC 3339 date-time is also an IXDTF string."
+    }
+  ]
+}

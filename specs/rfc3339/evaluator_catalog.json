@@ -1,0 +1,108 @@
+[
+  {
+    "name": "rfc3339.leapSecondAt",
+    "description": "Returns \"inserted\" when the UTC time obtained by subtracting the local offset from the given local date and time falls in the last minute (23:59) of the last day of a month at whose end the IERS inserted a leap second, \"removed\" when it falls in the last minute of a month at whose end a leap second was removed, and \"none\" otherwise. The date may roll over by one day when the offset is subtracted. The authoritative list of leap seconds is the one the IERS publishes in Bulletin C; RFC 3339 Appendix D lists those up to its publication. Leap seconds have so far only been inserted, at the end of June or December.",
+    "args": [
+      {
+        "name": "year",
+        "type": "integer"
+      },
+      {
+        "name": "month",
+        "type": "integer"
+      },
+      {
+        "name": "mday",
+        "type": "integer"
+      },
+      {
+        "name": "hour",
+        "type": "integer"
+      },
+      {
+        "name": "minute",
+        "type": "integer"
+      },
+      {
+        "name": "offsetMinutes",
+        "type": "integer",
+        "description": "Local time minus UTC, in minutes; 0 when the local offset is unknown."
+      }
+    ],
+    "returnType": "string",
+    "returnCardinality": "one",
+    "onMissing": "error",
+    "deterministic": true
+  },
+  {
+    "name": "ixdtf.isKnownZone",
+    "description": "True when the name is an IANA Time Zone in the recipient's copy of the Time Zone Database. Generator and recipient may use different revisions of the database, so the result depends on the recipient's revision; an unknown name is treated like any other inconsistency (RFC 9557 Section 4.1).",
+    "args": [
+      {
+        "name": "zoneName",
+        "type": "string"
+      }
+    ],
+    "returnType": "boolean",
+    "returnCardinality": "one",
+    "onMissing": "error",
+    "deterministic": true
+  },
+  {
+    "name": "ixdtf.zoneOffsetAt",
+    "description": "The UTC offset, in minutes, that the named IANA Time Zone uses at the instant given by the local date, time, and offset, according to the rules current in the recipient's Time Zone Database at the time of interpretation (RFC 9557 Section 1.2, IANA Time Zone).",
+    "args": [
+      {
+        "name": "zoneName",
+        "type": "string"
+      },
+      {
+        "name": "year",
+        "type": "integer"
+      },
+      {
+        "name": "month",
+        "type": "integer"
+      },
+      {
+        "name": "mday",
+        "type": "integer"
+      },
+      {
+        "name": "hour",
+        "type": "integer"
+      },
+      {
+        "name": "minute",
+        "type": "integer"
+      },
+      {
+        "name": "second",
+        "type": "integer"
+      },
+      {
+        "name": "offsetMinutes",
+        "type": "integer",
+        "description": "Local time minus UTC, in minutes; 0 when the local offset is unknown."
+      }
+    ],
+    "returnType": "integer",
+    "returnCardinality": "one",
+    "onMissing": "error",
+    "deterministic": true
+  },
+  {
+    "name": "cldr.isCalendarIdentifier",
+    "description": "True when the value is a Unicode Calendar Identifier as defined by Unicode Technical Standard #35 (the BCP 47 \"ca\" key in CLDR), such as gregory, hebrew, or islamic-civil.",
+    "args": [
+      {
+        "name": "value",
+        "type": "string"
+      }
+    ],
+    "returnType": "boolean",
+    "returnCardinality": "one",
+    "onMissing": "error",
+    "deterministic": true
+  }
+]

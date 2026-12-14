@@ -1,0 +1,2076 @@
+{
+  "id": 1,
+  "name": "Internet Date/Time",
+  "description": "A timestamp in the Internet Date/Time Format of RFC 3339 Section 5.6 (date-time), with the time offset semantics updated by RFC 9557 Section 2, and the optional time zone and suffix tags of the Internet Extended Date/Time Format (IXDTF, date-time-ext) of RFC 9557 Section 4. RFC 3339 says this profile of ISO 8601 SHOULD be used in new Internet protocols. The day of the week is deliberately absent because it is redundant (Section 5.4).",
+  "fields": [
+    {
+      "id": "1.001",
+      "mnemonic": "YEAR",
+      "name": "Full year",
+      "description": "The year of the date, written with exactly four digits (date-fullyear). Internet protocols MUST generate four-digit years (RFC 3339 Section 3), and dates are assumed to be in the current era, between 0000 AD and 9999 AD (Section 1).",
+      "condition": {
+        "type": "Mandatory"
+      },
+      "occurrence": {
+        "fixed": 1
+      },
+      "constraints": {
+        "value": {
+          "min": 0,
+          "max": 9999,
+          "scale": 0,
+          "multipleOf": 1,
+          "rounding": "exact",
+          "description": "Gregorian year 0000 through 9999."
+        }
+      },
+      "representations": {
+        "rfc3339": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NNNN",
+            "length": {
+              "fixed": 4
+            },
+            "lengthUnit": "characters",
+            "description": "Four decimal digits, zero-padded."
+          }
+        },
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NNNN",
+            "length": {
+              "fixed": 4
+            },
+            "lengthUnit": "characters",
+            "description": "Four decimal digits, zero-padded."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.002",
+      "mnemonic": "MON",
+      "name": "Month",
+      "description": "The month of the year (date-month).",
+      "condition": {
+        "type": "Mandatory"
+      },
+      "occurrence": {
+        "fixed": 1
+      },
+      "constraints": {
+        "value": {
+          "min": 1,
+          "max": 12,
+          "scale": 0,
+          "multipleOf": 1,
+          "rounding": "exact",
+          "description": "01 through 12."
+        }
+      },
+      "representations": {
+        "rfc3339": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        },
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.003",
+      "mnemonic": "MDAY",
+      "name": "Day of month",
+      "description": "The day of the month (date-mday). Its maximum depends on the month and, for February, on whether the year is a leap year (RFC 3339 Section 5.7 and Appendix C).",
+      "condition": {
+        "type": "Mandatory"
+      },
+      "occurrence": {
+        "fixed": 1
+      },
+      "constraints": {
+        "conditionalValue": {
+          "kind": "conditional",
+          "resultType": "valueConstraint",
+          "evaluation": "firstMatch",
+          "onNoMatch": "error",
+          "cases": [
+            {
+              "when": {
+                "kind": "comparison",
+                "op": "in",
+                "left": {
+                  "kind": "ref",
+                  "scope": "sameRecord",
+                  "recordType": 1,
+                  "fieldId": "1.002",
+                  "mnemonic": "MON",
+                  "occurrence": "current",
+                  "value": "logical",
+                  "expectedType": "integer",
+                  "cardinality": "one",
+                  "description": "date-month of the same date-time."
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    8,
+                    10,
+                    12
+                  ],
+                  "valueType": "integer",
+                  "cardinality": "many"
+                },
+                "returnType": "boolean",
+                "missingBehavior": "false",
+                "collectionSemantics": "rightCollection",
+                "typeCoercion": "none"
+              },
+              "result": {
+                "min": 1,
+                "max": 31,
+                "scale": 0,
+                "multipleOf": 1,
+                "rounding": "exact",
+                "description": "January, March, May, July, August, October, and December have 31 days."
+              }
+            },
+            {
+              "when": {
+                "kind": "comparison",
+                "op": "in",
+                "left": {
+                  "kind": "ref",
+                  "scope": "sameRecord",
+                  "recordType": 1,
+                  "fieldId": "1.002",
+                  "mnemonic": "MON",
+                  "occurrence": "current",
+                  "value": "logical",
+                  "expectedType": "integer",
+                  "cardinality": "one",
+                  "description": "date-month of the same date-time."
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": [
+                    4,
+                    6,
+                    9,
+                    11
+                  ],
+                  "valueType": "integer",
+                  "cardinality": "many"
+                },
+                "returnType": "boolean",
+                "missingBehavior": "false",
+                "collectionSemantics": "rightCollection",
+                "typeCoercion": "none"
+              },
+              "result": {
+                "min": 1,
+                "max": 30,
+                "scale": 0,
+                "multipleOf": 1,
+                "rounding": "exact",
+                "description": "April, June, September, and November have 30 days."
+              }
+            },
+            {
+              "when": {
+                "kind": "logical",
+                "op": "and",
+                "args": [
+                  {
+                    "kind": "comparison",
+                    "op": "eq",
+                    "left": {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.002",
+                      "mnemonic": "MON",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "description": "date-month of the same date-time."
+                    },
+                    "right": {
+                      "kind": "literal",
+                      "value": 2,
+                      "valueType": "integer",
+                      "cardinality": "one"
+                    },
+                    "returnType": "boolean",
+                    "missingBehavior": "false",
+                    "collectionSemantics": "scalar",
+                    "typeCoercion": "none"
+                  },
+                  {
+                    "kind": "logical",
+                    "op": "or",
+                    "args": [
+                      {
+                        "kind": "logical",
+                        "op": "and",
+                        "args": [
+                          {
+                            "kind": "comparison",
+                            "op": "eq",
+                            "left": {
+                              "kind": "math",
+                              "op": "modulo",
+                              "args": [
+                                {
+                                  "kind": "ref",
+                                  "scope": "sameRecord",
+                                  "recordType": 1,
+                                  "fieldId": "1.001",
+                                  "mnemonic": "YEAR",
+                                  "occurrence": "current",
+                                  "value": "logical",
+                                  "expectedType": "integer",
+                                  "cardinality": "one",
+                                  "description": "date-fullyear of the same date-time."
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": 4,
+                                  "valueType": "integer",
+                                  "cardinality": "one"
+                                }
+                              ],
+                              "returnType": "integer"
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": 0,
+                              "valueType": "integer",
+                              "cardinality": "one"
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          },
+                          {
+                            "kind": "comparison",
+                            "op": "ne",
+                            "left": {
+                              "kind": "math",
+                              "op": "modulo",
+                              "args": [
+                                {
+                                  "kind": "ref",
+                                  "scope": "sameRecord",
+                                  "recordType": 1,
+                                  "fieldId": "1.001",
+                                  "mnemonic": "YEAR",
+                                  "occurrence": "current",
+                                  "value": "logical",
+                                  "expectedType": "integer",
+                                  "cardinality": "one",
+                                  "description": "date-fullyear of the same date-time."
+                                },
+                                {
+                                  "kind": "literal",
+                                  "value": 100,
+                                  "valueType": "integer",
+                                  "cardinality": "one"
+                                }
+                              ],
+                              "returnType": "integer"
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": 0,
+                              "valueType": "integer",
+                              "cardinality": "one"
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          }
+                        ],
+                        "returnType": "boolean",
+                        "shortCircuit": true
+                      },
+                      {
+                        "kind": "comparison",
+                        "op": "eq",
+                        "left": {
+                          "kind": "math",
+                          "op": "modulo",
+                          "args": [
+                            {
+                              "kind": "ref",
+                              "scope": "sameRecord",
+                              "recordType": 1,
+                              "fieldId": "1.001",
+                              "mnemonic": "YEAR",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "integer",
+                              "cardinality": "one",
+                              "description": "date-fullyear of the same date-time."
+                            },
+                            {
+                              "kind": "literal",
+                              "value": 400,
+                              "valueType": "integer",
+                              "cardinality": "one"
+                            }
+                          ],
+                          "returnType": "integer"
+                        },
+                        "right": {
+                          "kind": "literal",
+                          "value": 0,
+                          "valueType": "integer",
+                          "cardinality": "one"
+                        },
+                        "returnType": "boolean",
+                        "missingBehavior": "false",
+                        "collectionSemantics": "scalar",
+                        "typeCoercion": "none"
+                      }
+                    ],
+                    "returnType": "boolean",
+                    "shortCircuit": true
+                  }
+                ],
+                "returnType": "boolean",
+                "shortCircuit": true
+              },
+              "result": {
+                "min": 1,
+                "max": 29,
+                "scale": 0,
+                "multipleOf": 1,
+                "rounding": "exact",
+                "description": "February has 29 days in a leap year: a year divisible by 4, except centennial years not divisible by 400."
+              }
+            },
+            {
+              "when": {
+                "kind": "comparison",
+                "op": "eq",
+                "left": {
+                  "kind": "ref",
+                  "scope": "sameRecord",
+                  "recordType": 1,
+                  "fieldId": "1.002",
+                  "mnemonic": "MON",
+                  "occurrence": "current",
+                  "value": "logical",
+                  "expectedType": "integer",
+                  "cardinality": "one",
+                  "description": "date-month of the same date-time."
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": 2,
+                  "valueType": "integer",
+                  "cardinality": "one"
+                },
+                "returnType": "boolean",
+                "missingBehavior": "false",
+                "collectionSemantics": "scalar",
+                "typeCoercion": "none"
+              },
+              "result": {
+                "min": 1,
+                "max": 28,
+                "scale": 0,
+                "multipleOf": 1,
+                "rounding": "exact",
+                "description": "February has 28 days in any other year."
+              }
+            }
+          ],
+          "description": "Maximum day of month by month and leap year (RFC 3339 Section 5.7)."
+        }
+      },
+      "representations": {
+        "rfc3339": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        },
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.004",
+      "mnemonic": "HOUR",
+      "name": "Hour",
+      "description": "The hour of the day (time-hour). ISO 8601 permits hour 24, but this profile allows only 00 through 23 to reduce confusion (RFC 3339 Section 5.7).",
+      "condition": {
+        "type": "Mandatory"
+      },
+      "occurrence": {
+        "fixed": 1
+      },
+      "constraints": {
+        "value": {
+          "min": 0,
+          "max": 23,
+          "scale": 0,
+          "multipleOf": 1,
+          "rounding": "exact",
+          "description": "00 through 23."
+        }
+      },
+      "representations": {
+        "rfc3339": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        },
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.005",
+      "mnemonic": "MIN",
+      "name": "Minute",
+      "description": "The minute of the hour (time-minute).",
+      "condition": {
+        "type": "Mandatory"
+      },
+      "occurrence": {
+        "fixed": 1
+      },
+      "constraints": {
+        "value": {
+          "min": 0,
+          "max": 59,
+          "scale": 0,
+          "multipleOf": 1,
+          "rounding": "exact",
+          "description": "00 through 59."
+        }
+      },
+      "representations": {
+        "rfc3339": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        },
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.006",
+      "mnemonic": "SEC",
+      "name": "Second",
+      "description": "The second of the minute (time-second). The value 60 is allowed only for an inserted leap second and the maximum is 58 for a removed one. A leap second happens at the same instant worldwide, so with a numeric offset it appears at the local time that corresponds to 23:59 UTC on the last day of the month, for example 1990-12-31T15:59:60-08:00 (RFC 3339 Section 5.7). Leap seconds are announced by the IERS only months in advance, so a timestamp with a future leap second cannot be generated before it is announced.",
+      "condition": {
+        "type": "Mandatory"
+      },
+      "occurrence": {
+        "fixed": 1
+      },
+      "constraints": {
+        "conditionalValue": {
+          "kind": "conditional",
+          "resultType": "valueConstraint",
+          "evaluation": "firstMatch",
+          "onNoMatch": "error",
+          "cases": [
+            {
+              "when": {
+                "kind": "comparison",
+                "op": "eq",
+                "left": {
+                  "kind": "call",
+                  "name": "rfc3339.leapSecondAt",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.001",
+                      "mnemonic": "YEAR",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "description": "date-fullyear of the same date-time."
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.002",
+                      "mnemonic": "MON",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "description": "date-month of the same date-time."
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.003",
+                      "mnemonic": "MDAY",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one"
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.004",
+                      "mnemonic": "HOUR",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one"
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.005",
+                      "mnemonic": "MIN",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one"
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.008",
+                      "mnemonic": "LOFM",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "defaultWhenMissing": 0,
+                      "description": "Local offset in minutes; 0 when the local offset is unknown (Z or -00:00)."
+                    }
+                  ],
+                  "returnType": "string",
+                  "returnCardinality": "one",
+                  "onMissing": "error",
+                  "deterministic": true
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "inserted",
+                  "valueType": "string",
+                  "cardinality": "one"
+                },
+                "returnType": "boolean",
+                "missingBehavior": "false",
+                "collectionSemantics": "scalar",
+                "typeCoercion": "none"
+              },
+              "result": {
+                "min": 0,
+                "max": 60,
+                "scale": 0,
+                "multipleOf": 1,
+                "rounding": "exact",
+                "description": "In the UTC minute that ends with an inserted leap second, seconds run to 60."
+              }
+            },
+            {
+              "when": {
+                "kind": "comparison",
+                "op": "eq",
+                "left": {
+                  "kind": "call",
+                  "name": "rfc3339.leapSecondAt",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.001",
+                      "mnemonic": "YEAR",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "description": "date-fullyear of the same date-time."
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.002",
+                      "mnemonic": "MON",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "description": "date-month of the same date-time."
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.003",
+                      "mnemonic": "MDAY",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one"
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.004",
+                      "mnemonic": "HOUR",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one"
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.005",
+                      "mnemonic": "MIN",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one"
+                    },
+                    {
+                      "kind": "ref",
+                      "scope": "sameRecord",
+                      "recordType": 1,
+                      "fieldId": "1.008",
+                      "mnemonic": "LOFM",
+                      "occurrence": "current",
+                      "value": "logical",
+                      "expectedType": "integer",
+                      "cardinality": "one",
+                      "defaultWhenMissing": 0,
+                      "description": "Local offset in minutes; 0 when the local offset is unknown (Z or -00:00)."
+                    }
+                  ],
+                  "returnType": "string",
+                  "returnCardinality": "one",
+                  "onMissing": "error",
+                  "deterministic": true
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "removed",
+                  "valueType": "string",
+                  "cardinality": "one"
+                },
+                "returnType": "boolean",
+                "missingBehavior": "false",
+                "collectionSemantics": "scalar",
+                "typeCoercion": "none"
+              },
+              "result": {
+                "min": 0,
+                "max": 58,
+                "scale": 0,
+                "multipleOf": 1,
+                "rounding": "exact",
+                "description": "In the UTC minute that ends with a removed leap second, seconds stop at 58."
+              }
+            },
+            {
+              "when": {
+                "kind": "literal",
+                "value": true,
+                "valueType": "boolean",
+                "cardinality": "one"
+              },
+              "result": {
+                "min": 0,
+                "max": 59,
+                "scale": 0,
+                "multipleOf": 1,
+                "rounding": "exact",
+                "description": "In every other minute, seconds run from 00 through 59."
+              }
+            }
+          ],
+          "description": "Maximum second by leap second (RFC 3339 Section 5.7)."
+        }
+      },
+      "representations": {
+        "rfc3339": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        },
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": "NN",
+            "length": {
+              "fixed": 2
+            },
+            "lengthUnit": "characters",
+            "description": "Two decimal digits, zero-padded."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.007",
+      "mnemonic": "SFRC",
+      "name": "Fraction of a second",
+      "description": "The digits of a decimal fraction of a second (time-secfrac), without the leading period. The number of digits is not limited. The digits are kept as written, including trailing zeros, because the count of digits is significant for ordering timestamps as strings (RFC 3339 Section 5.1).",
+      "condition": {
+        "type": "Optional"
+      },
+      "occurrence": {
+        "min": 0,
+        "max": 1
+      },
+      "constraints": {
+        "value": {
+          "patternRef": "decimal-digits",
+          "description": "One or more decimal digits."
+        }
+      },
+      "representations": {
+        "rfc3339": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": ".N+",
+            "length": {
+              "min": 2,
+              "description": "A period followed by at least one digit."
+            },
+            "lengthUnit": "characters",
+            "description": "A period followed by the digits, placed directly after the seconds."
+          }
+        },
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Numeric (N)",
+            "format": ".N+",
+            "length": {
+              "min": 2,
+              "description": "A period followed by at least one digit."
+            },
+            "lengthUnit": "characters",
+            "description": "A period followed by the digits, placed directly after the seconds."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.008",
+      "mnemonic": "TOFF",
+      "name": "Time offset",
+      "description": "The relationship between the local time and UTC (time-offset). Every date-time carries one, because dates and times in Internet protocols MUST be fully qualified (RFC 3339 Sections 3 and 4.4). A numeric offset gives local time minus UTC, so 18:50:00-04:00 is 22:50:00Z (Section 4.2). As updated by RFC 9557 Section 2, Z means that the time in UTC is known but the offset to local time is unknown, which is also what -00:00 means; +00:00 instead means that UTC is the preferred reference point.",
+      "condition": {
+        "type": "Mandatory"
+      },
+      "occurrence": {
+        "fixed": 1
+      },
+      "subfields": [
+        {
+          "name": "Offset",
+          "description": "The logical content of the time offset.",
+          "occurrence": {
+            "fixed": 1
+          },
+          "structure": {
+            "kind": "static"
+          },
+          "position": 0,
+          "informationItems": [
+            {
+              "mnemonic": "LOFK",
+              "name": "Local offset known",
+              "description": "False when the time is known in UTC but the local offset is unknown (Z, z, or -00:00). True for any other numeric offset, including +00:00.",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "fixed": 1
+              },
+              "constraints": {
+                "value": {
+                  "allowedValues": [
+                    true,
+                    false
+                  ]
+                }
+              }
+            },
+            {
+              "mnemonic": "LOFM",
+              "name": "Local offset in minutes",
+              "description": "Local time minus UTC, in minutes. Present only when the local offset is known. A negative zero cannot occur: -00:00 means an unknown offset.",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "kind": "conditional",
+                "resultType": "occurrence",
+                "evaluation": "firstMatch",
+                "onNoMatch": "error",
+                "cases": [
+                  {
+                    "when": {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "scope": "sameSubfield",
+                        "recordType": 1,
+                        "fieldId": "1.008",
+                        "mnemonic": "LOFK",
+                        "occurrence": "current",
+                        "value": "logical",
+                        "expectedType": "boolean",
+                        "cardinality": "one",
+                        "description": "Whether the local offset is known, in the same time-offset."
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": true,
+                        "valueType": "boolean",
+                        "cardinality": "one"
+                      },
+                      "returnType": "boolean",
+                      "missingBehavior": "false",
+                      "collectionSemantics": "scalar",
+                      "typeCoercion": "none"
+                    },
+                    "result": {
+                      "fixed": 1
+                    }
+                  },
+                  {
+                    "when": {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "scope": "sameSubfield",
+                        "recordType": 1,
+                        "fieldId": "1.008",
+                        "mnemonic": "LOFK",
+                        "occurrence": "current",
+                        "value": "logical",
+                        "expectedType": "boolean",
+                        "cardinality": "one",
+                        "description": "Whether the local offset is known, in the same time-offset."
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": false,
+                        "valueType": "boolean",
+                        "cardinality": "one"
+                      },
+                      "returnType": "boolean",
+                      "missingBehavior": "false",
+                      "collectionSemantics": "scalar",
+                      "typeCoercion": "none"
+                    },
+                    "result": {
+                      "fixed": 0
+                    }
+                  }
+                ],
+                "description": "Present exactly when the local offset is known."
+              },
+              "constraints": {
+                "value": {
+                  "min": -1439,
+                  "max": 1439,
+                  "unit": "minutes",
+                  "scale": 0,
+                  "multipleOf": 1,
+                  "rounding": "exact",
+                  "description": "Hours 00 through 23 and minutes 00 through 59, either sign."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "representations": {
+        "rfc3339": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Alphanumeric",
+            "format": [
+              "Z",
+              "z",
+              "+NN:NN",
+              "-NN:NN"
+            ],
+            "length": {
+              "min": 1,
+              "max": 6
+            },
+            "lengthUnit": "characters",
+            "notes": "Z, z, and -00:00 all decode to LOFK false. Any other numeric offset decodes to LOFK true and LOFM = sign x (hours x 60 + minutes). Encoding LOFK false yields Z, which RFC 9557 Section 2.3 says should now be used in place of -00:00. Generators SHOULD use upper case (RFC 3339 Section 5.6).",
+            "description": "Z, or a sign, two-digit hours from 00 to 23, a colon, and two-digit minutes from 00 to 59 (time-offset)."
+          }
+        },
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Alphanumeric",
+            "format": [
+              "Z",
+              "z",
+              "+NN:NN",
+              "-NN:NN"
+            ],
+            "length": {
+              "min": 1,
+              "max": 6
+            },
+            "lengthUnit": "characters",
+            "notes": "Z, z, and -00:00 all decode to LOFK false. Any other numeric offset decodes to LOFK true and LOFM = sign x (hours x 60 + minutes). Encoding LOFK false yields Z, which RFC 9557 Section 2.3 says should now be used in place of -00:00. Generators SHOULD use upper case (RFC 3339 Section 5.6).",
+            "description": "Z, or a sign, two-digit hours from 00 to 23, a colon, and two-digit minutes from 00 to 59 (time-offset)."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.009",
+      "mnemonic": "TZON",
+      "name": "Time zone",
+      "description": "An optional time zone for the timestamp, given as an IANA Time Zone name or as an offset time zone (time-zone, RFC 9557 Section 4.1). It may be marked critical. If the time zone is inconsistent with the time offset, or the recipient does not know the time zone name, a recipient MUST treat a critical time zone as erroneous and MAY act on an elective one (RFC 9557 Sections 3.3 and 3.4). With an offset of Z there is no inconsistency, because Z asserts no local offset.",
+      "condition": {
+        "type": "Optional"
+      },
+      "occurrence": {
+        "kind": "conditional",
+        "resultType": "occurrence",
+        "evaluation": "firstMatch",
+        "onNoMatch": "error",
+        "cases": [
+          {
+            "when": {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "scope": "encoding",
+                "name": "encodingId",
+                "expectedType": "string",
+                "cardinality": "one",
+                "description": "The encoding in which the date-time is being read or written."
+              },
+              "right": {
+                "kind": "literal",
+                "value": "rfc3339",
+                "valueType": "string",
+                "cardinality": "one"
+              },
+              "returnType": "boolean",
+              "missingBehavior": "false",
+              "collectionSemantics": "scalar",
+              "typeCoercion": "none"
+            },
+            "result": {
+              "fixed": 0,
+              "description": "The RFC 3339 date-time format has no suffix."
+            }
+          },
+          {
+            "when": {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "scope": "encoding",
+                "name": "encodingId",
+                "expectedType": "string",
+                "cardinality": "one",
+                "description": "The encoding in which the date-time is being read or written."
+              },
+              "right": {
+                "kind": "literal",
+                "value": "ixdtf",
+                "valueType": "string",
+                "cardinality": "one"
+              },
+              "returnType": "boolean",
+              "missingBehavior": "false",
+              "collectionSemantics": "scalar",
+              "typeCoercion": "none"
+            },
+            "result": {
+              "min": 0,
+              "max": 1
+            }
+          }
+        ],
+        "description": "Only the IXDTF encoding can carry this field."
+      },
+      "subfields": [
+        {
+          "name": "Time zone suffix",
+          "occurrence": {
+            "fixed": 1
+          },
+          "structure": {
+            "kind": "static"
+          },
+          "position": 0,
+          "informationItems": [
+            {
+              "mnemonic": "TZCR",
+              "name": "Critical",
+              "description": "True when the suffix is marked critical with an exclamation mark.",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "fixed": 1
+              },
+              "constraints": {
+                "value": {
+                  "allowedValues": [
+                    true,
+                    false
+                  ]
+                }
+              }
+            },
+            {
+              "mnemonic": "TZKD",
+              "name": "Time zone kind",
+              "description": "Whether the time zone is an IANA Time Zone name or an offset time zone. Offset time zones are strongly discouraged; programs MUST NOT copy the timestamp's offset into an offset time zone to satisfy a program that requires a time zone (RFC 9557 Section 1.2).",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "fixed": 1
+              },
+              "constraints": {
+                "value": {
+                  "allowedValues": [
+                    "name",
+                    "offset"
+                  ]
+                }
+              }
+            },
+            {
+              "mnemonic": "TZNM",
+              "name": "Time zone name",
+              "description": "The name of an IANA Time Zone, such as Europe/Paris (time-zone-name). Parts may not be \".\" or \"..\". The grammar does not limit the length of a part, because the Time Zone Database controls the names.",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "kind": "conditional",
+                "resultType": "occurrence",
+                "evaluation": "firstMatch",
+                "onNoMatch": "error",
+                "cases": [
+                  {
+                    "when": {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "scope": "sameSubfield",
+                        "recordType": 1,
+                        "fieldId": "1.009",
+                        "mnemonic": "TZKD",
+                        "occurrence": "current",
+                        "value": "logical",
+                        "expectedType": "string",
+                        "cardinality": "one",
+                        "description": "Kind of the same time-zone suffix."
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "name",
+                        "valueType": "string",
+                        "cardinality": "one"
+                      },
+                      "returnType": "boolean",
+                      "missingBehavior": "false",
+                      "collectionSemantics": "scalar",
+                      "typeCoercion": "none"
+                    },
+                    "result": {
+                      "fixed": 1
+                    }
+                  },
+                  {
+                    "when": {
+                      "kind": "literal",
+                      "value": true,
+                      "valueType": "boolean",
+                      "cardinality": "one"
+                    },
+                    "result": {
+                      "fixed": 0
+                    }
+                  }
+                ],
+                "description": "Present exactly when the time zone is given as a name."
+              },
+              "constraints": {
+                "conditionalValue": {
+                  "kind": "conditional",
+                  "resultType": "valueConstraint",
+                  "evaluation": "firstMatch",
+                  "onNoMatch": "error",
+                  "cases": [
+                    {
+                      "when": {
+                        "kind": "logical",
+                        "op": "or",
+                        "args": [
+                          {
+                            "kind": "comparison",
+                            "op": "eq",
+                            "left": {
+                              "kind": "ref",
+                              "scope": "sameSubfield",
+                              "recordType": 1,
+                              "fieldId": "1.009",
+                              "mnemonic": "TZCR",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "boolean",
+                              "cardinality": "one",
+                              "description": "Critical flag of the same time-zone suffix."
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": false,
+                              "valueType": "boolean",
+                              "cardinality": "one"
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          },
+                          {
+                            "kind": "comparison",
+                            "op": "eq",
+                            "left": {
+                              "kind": "ref",
+                              "scope": "sameRecord",
+                              "recordType": 1,
+                              "fieldId": "1.008",
+                              "mnemonic": "LOFK",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "boolean",
+                              "cardinality": "one",
+                              "description": "Whether the timestamp's local offset is known."
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": false,
+                              "valueType": "boolean",
+                              "cardinality": "one"
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          },
+                          {
+                            "kind": "logical",
+                            "op": "and",
+                            "args": [
+                              {
+                                "kind": "call",
+                                "name": "ixdtf.isKnownZone",
+                                "args": [
+                                  {
+                                    "kind": "ref",
+                                    "scope": "sameSubfield",
+                                    "recordType": 1,
+                                    "fieldId": "1.009",
+                                    "mnemonic": "TZNM",
+                                    "occurrence": "current",
+                                    "value": "logical",
+                                    "expectedType": "string",
+                                    "cardinality": "one",
+                                    "description": "Time zone name of the same time-zone suffix."
+                                  }
+                                ],
+                                "returnType": "boolean",
+                                "returnCardinality": "one",
+                                "onMissing": "error",
+                                "deterministic": true
+                              },
+                              {
+                                "kind": "comparison",
+                                "op": "eq",
+                                "left": {
+                                  "kind": "call",
+                                  "name": "ixdtf.zoneOffsetAt",
+                                  "args": [
+                                    {
+                                      "kind": "ref",
+                                      "scope": "sameSubfield",
+                                      "recordType": 1,
+                                      "fieldId": "1.009",
+                                      "mnemonic": "TZNM",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "string",
+                                      "cardinality": "one",
+                                      "description": "Time zone name of the same time-zone suffix."
+                                    },
+                                    {
+                                      "kind": "ref",
+                                      "scope": "sameRecord",
+                                      "recordType": 1,
+                                      "fieldId": "1.001",
+                                      "mnemonic": "YEAR",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "integer",
+                                      "cardinality": "one",
+                                      "description": "date-fullyear of the same date-time."
+                                    },
+                                    {
+                                      "kind": "ref",
+                                      "scope": "sameRecord",
+                                      "recordType": 1,
+                                      "fieldId": "1.002",
+                                      "mnemonic": "MON",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "integer",
+                                      "cardinality": "one",
+                                      "description": "date-month of the same date-time."
+                                    },
+                                    {
+                                      "kind": "ref",
+                                      "scope": "sameRecord",
+                                      "recordType": 1,
+                                      "fieldId": "1.003",
+                                      "mnemonic": "MDAY",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "integer",
+                                      "cardinality": "one"
+                                    },
+                                    {
+                                      "kind": "ref",
+                                      "scope": "sameRecord",
+                                      "recordType": 1,
+                                      "fieldId": "1.004",
+                                      "mnemonic": "HOUR",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "integer",
+                                      "cardinality": "one"
+                                    },
+                                    {
+                                      "kind": "ref",
+                                      "scope": "sameRecord",
+                                      "recordType": 1,
+                                      "fieldId": "1.005",
+                                      "mnemonic": "MIN",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "integer",
+                                      "cardinality": "one"
+                                    },
+                                    {
+                                      "kind": "ref",
+                                      "scope": "sameRecord",
+                                      "recordType": 1,
+                                      "fieldId": "1.006",
+                                      "mnemonic": "SEC",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "integer",
+                                      "cardinality": "one"
+                                    },
+                                    {
+                                      "kind": "ref",
+                                      "scope": "sameRecord",
+                                      "recordType": 1,
+                                      "fieldId": "1.008",
+                                      "mnemonic": "LOFM",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "integer",
+                                      "cardinality": "one",
+                                      "defaultWhenMissing": 0,
+                                      "description": "The timestamp's local offset in minutes; 0 when unknown."
+                                    }
+                                  ],
+                                  "returnType": "integer",
+                                  "returnCardinality": "one",
+                                  "onMissing": "error",
+                                  "deterministic": true
+                                },
+                                "right": {
+                                  "kind": "ref",
+                                  "scope": "sameRecord",
+                                  "recordType": 1,
+                                  "fieldId": "1.008",
+                                  "mnemonic": "LOFM",
+                                  "occurrence": "current",
+                                  "value": "logical",
+                                  "expectedType": "integer",
+                                  "cardinality": "one",
+                                  "description": "The timestamp's local offset in minutes."
+                                },
+                                "returnType": "boolean",
+                                "missingBehavior": "false",
+                                "collectionSemantics": "scalar",
+                                "typeCoercion": "none"
+                              }
+                            ],
+                            "returnType": "boolean",
+                            "shortCircuit": true
+                          }
+                        ],
+                        "returnType": "boolean",
+                        "shortCircuit": true
+                      },
+                      "result": {
+                        "patternRef": "ixdtf-time-zone-name",
+                        "description": "An elective time zone, a timestamp with offset Z, or a known time zone that agrees with the offset."
+                      }
+                    }
+                  ],
+                  "description": "A critical time zone name must be known to the recipient and agree with a known local offset. Any other case is an error."
+                }
+              }
+            },
+            {
+              "mnemonic": "TZOF",
+              "name": "Offset time zone",
+              "description": "An offset time zone, in minutes, written like a numeric time offset (time-numoffset). An offset time zone that does not repeat the timestamp's offset is inconsistent.",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "kind": "conditional",
+                "resultType": "occurrence",
+                "evaluation": "firstMatch",
+                "onNoMatch": "error",
+                "cases": [
+                  {
+                    "when": {
+                      "kind": "comparison",
+                      "op": "eq",
+                      "left": {
+                        "kind": "ref",
+                        "scope": "sameSubfield",
+                        "recordType": 1,
+                        "fieldId": "1.009",
+                        "mnemonic": "TZKD",
+                        "occurrence": "current",
+                        "value": "logical",
+                        "expectedType": "string",
+                        "cardinality": "one",
+                        "description": "Kind of the same time-zone suffix."
+                      },
+                      "right": {
+                        "kind": "literal",
+                        "value": "offset",
+                        "valueType": "string",
+                        "cardinality": "one"
+                      },
+                      "returnType": "boolean",
+                      "missingBehavior": "false",
+                      "collectionSemantics": "scalar",
+                      "typeCoercion": "none"
+                    },
+                    "result": {
+                      "fixed": 1
+                    }
+                  },
+                  {
+                    "when": {
+                      "kind": "literal",
+                      "value": true,
+                      "valueType": "boolean",
+                      "cardinality": "one"
+                    },
+                    "result": {
+                      "fixed": 0
+                    }
+                  }
+                ],
+                "description": "Present exactly when the time zone is given as a offset."
+              },
+              "constraints": {
+                "conditionalValue": {
+                  "kind": "conditional",
+                  "resultType": "valueConstraint",
+                  "evaluation": "firstMatch",
+                  "onNoMatch": "error",
+                  "cases": [
+                    {
+                      "when": {
+                        "kind": "logical",
+                        "op": "or",
+                        "args": [
+                          {
+                            "kind": "comparison",
+                            "op": "eq",
+                            "left": {
+                              "kind": "ref",
+                              "scope": "sameSubfield",
+                              "recordType": 1,
+                              "fieldId": "1.009",
+                              "mnemonic": "TZCR",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "boolean",
+                              "cardinality": "one",
+                              "description": "Critical flag of the same time-zone suffix."
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": false,
+                              "valueType": "boolean",
+                              "cardinality": "one"
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          },
+                          {
+                            "kind": "comparison",
+                            "op": "eq",
+                            "left": {
+                              "kind": "ref",
+                              "scope": "sameRecord",
+                              "recordType": 1,
+                              "fieldId": "1.008",
+                              "mnemonic": "LOFK",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "boolean",
+                              "cardinality": "one",
+                              "description": "Whether the timestamp's local offset is known."
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": false,
+                              "valueType": "boolean",
+                              "cardinality": "one"
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          },
+                          {
+                            "kind": "comparison",
+                            "op": "eq",
+                            "left": {
+                              "kind": "ref",
+                              "scope": "sameSubfield",
+                              "recordType": 1,
+                              "fieldId": "1.009",
+                              "mnemonic": "TZOF",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "integer",
+                              "cardinality": "one",
+                              "description": "Offset of the same offset time zone."
+                            },
+                            "right": {
+                              "kind": "ref",
+                              "scope": "sameRecord",
+                              "recordType": 1,
+                              "fieldId": "1.008",
+                              "mnemonic": "LOFM",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "integer",
+                              "cardinality": "one",
+                              "description": "The timestamp's local offset in minutes."
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          }
+                        ],
+                        "returnType": "boolean",
+                        "shortCircuit": true
+                      },
+                      "result": {
+                        "min": -1439,
+                        "max": 1439,
+                        "unit": "minutes",
+                        "scale": 0,
+                        "multipleOf": 1,
+                        "rounding": "exact",
+                        "description": "An elective offset time zone, a timestamp with offset Z, or one that repeats the timestamp's offset."
+                      }
+                    }
+                  ],
+                  "description": "A critical offset time zone must repeat a known local offset. Any other case is an error."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "representations": {
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Alphanumeric",
+            "format": [
+              "[TZNAME]",
+              "[!TZNAME]",
+              "[+NN:NN]",
+              "[-NN:NN]",
+              "[!+NN:NN]",
+              "[!-NN:NN]"
+            ],
+            "length": {
+              "min": 3
+            },
+            "lengthUnit": "characters",
+            "notes": "An offset time zone is written exactly like a numeric time offset; there is no Z form.",
+            "description": "Square brackets around an optional exclamation mark and a time zone name or numeric offset, placed directly after the time offset."
+          }
+        }
+      }
+    },
+    {
+      "id": "1.010",
+      "mnemonic": "SFXT",
+      "name": "Suffix tags",
+      "description": "Optional key and value tags that follow the time zone (suffix-tag, RFC 9557 Section 4.1). Tags are optional to generate and, unless marked critical, elective to consume: a recipient may ignore them. A recipient MUST treat a critical tag that it does not recognize, or whose value is inconsistent, as erroneous (Section 3.3). A recipient that sees the same key twice in elective tags and does not process the inconsistency MUST use the first one.",
+      "condition": {
+        "type": "Optional"
+      },
+      "occurrence": {
+        "kind": "conditional",
+        "resultType": "occurrence",
+        "evaluation": "firstMatch",
+        "onNoMatch": "error",
+        "cases": [
+          {
+            "when": {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "scope": "encoding",
+                "name": "encodingId",
+                "expectedType": "string",
+                "cardinality": "one",
+                "description": "The encoding in which the date-time is being read or written."
+              },
+              "right": {
+                "kind": "literal",
+                "value": "rfc3339",
+                "valueType": "string",
+                "cardinality": "one"
+              },
+              "returnType": "boolean",
+              "missingBehavior": "false",
+              "collectionSemantics": "scalar",
+              "typeCoercion": "none"
+            },
+            "result": {
+              "fixed": 0,
+              "description": "The RFC 3339 date-time format has no suffix."
+            }
+          },
+          {
+            "when": {
+              "kind": "comparison",
+              "op": "eq",
+              "left": {
+                "kind": "ref",
+                "scope": "encoding",
+                "name": "encodingId",
+                "expectedType": "string",
+                "cardinality": "one",
+                "description": "The encoding in which the date-time is being read or written."
+              },
+              "right": {
+                "kind": "literal",
+                "value": "ixdtf",
+                "valueType": "string",
+                "cardinality": "one"
+              },
+              "returnType": "boolean",
+              "missingBehavior": "false",
+              "collectionSemantics": "scalar",
+              "typeCoercion": "none"
+            },
+            "result": {
+              "min": 0,
+              "max": 1
+            }
+          }
+        ],
+        "description": "Only the IXDTF encoding can carry this field."
+      },
+      "subfields": [
+        {
+          "name": "Suffix tag",
+          "description": "One tag, in the order written.",
+          "occurrence": {
+            "min": 1
+          },
+          "structure": {
+            "kind": "repeating"
+          },
+          "informationItems": [
+            {
+              "mnemonic": "SXCR",
+              "name": "Critical",
+              "description": "True when the tag is marked critical with an exclamation mark.",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "fixed": 1
+              },
+              "constraints": {
+                "value": {
+                  "allowedValues": [
+                    true,
+                    false
+                  ]
+                }
+              }
+            },
+            {
+              "mnemonic": "SXKY",
+              "name": "Key",
+              "description": "The tag key (suffix-key). Keys are lower case. Keys that start with an underscore are for experiments in controlled environments: they MUST NOT be used for interchange and MUST be rejected by implementations not configured to take part in the experiment (Section 3.2). Registered keys are listed in the Timestamp Suffix Tag Keys registry.",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "fixed": 1
+              },
+              "constraints": {
+                "conditionalValue": {
+                  "kind": "conditional",
+                  "resultType": "valueConstraint",
+                  "evaluation": "firstMatch",
+                  "onNoMatch": "error",
+                  "cases": [
+                    {
+                      "when": {
+                        "kind": "logical",
+                        "op": "and",
+                        "args": [
+                          {
+                            "kind": "logical",
+                            "op": "or",
+                            "args": [
+                              {
+                                "kind": "logical",
+                                "op": "not",
+                                "args": [
+                                  {
+                                    "kind": "comparison",
+                                    "op": "matches",
+                                    "left": {
+                                      "kind": "ref",
+                                      "scope": "sameSubfield",
+                                      "recordType": 1,
+                                      "fieldId": "1.010",
+                                      "mnemonic": "SXKY",
+                                      "occurrence": "current",
+                                      "value": "logical",
+                                      "expectedType": "string",
+                                      "cardinality": "one",
+                                      "description": "Key of the same suffix tag."
+                                    },
+                                    "right": {
+                                      "kind": "literal",
+                                      "value": "^_",
+                                      "valueType": "string",
+                                      "cardinality": "one"
+                                    },
+                                    "returnType": "boolean",
+                                    "missingBehavior": "false",
+                                    "collectionSemantics": "scalar",
+                                    "typeCoercion": "none"
+                                  }
+                                ],
+                                "returnType": "boolean",
+                                "shortCircuit": true
+                              },
+                              {
+                                "kind": "ref",
+                                "scope": "profile",
+                                "name": "experimentalSuffixKeys",
+                                "expectedType": "boolean",
+                                "cardinality": "one",
+                                "defaultWhenMissing": false,
+                                "description": "True only for an implementation configured to take part in an experiment with underscore keys."
+                              }
+                            ],
+                            "returnType": "boolean",
+                            "shortCircuit": true
+                          },
+                          {
+                            "kind": "logical",
+                            "op": "or",
+                            "args": [
+                              {
+                                "kind": "comparison",
+                                "op": "eq",
+                                "left": {
+                                  "kind": "ref",
+                                  "scope": "sameSubfield",
+                                  "recordType": 1,
+                                  "fieldId": "1.010",
+                                  "mnemonic": "SXCR",
+                                  "occurrence": "current",
+                                  "value": "logical",
+                                  "expectedType": "boolean",
+                                  "cardinality": "one",
+                                  "description": "Critical flag of the same suffix tag."
+                                },
+                                "right": {
+                                  "kind": "literal",
+                                  "value": false,
+                                  "valueType": "boolean",
+                                  "cardinality": "one"
+                                },
+                                "returnType": "boolean",
+                                "missingBehavior": "false",
+                                "collectionSemantics": "scalar",
+                                "typeCoercion": "none"
+                              },
+                              {
+                                "kind": "comparison",
+                                "op": "in",
+                                "left": {
+                                  "kind": "ref",
+                                  "scope": "sameSubfield",
+                                  "recordType": 1,
+                                  "fieldId": "1.010",
+                                  "mnemonic": "SXKY",
+                                  "occurrence": "current",
+                                  "value": "logical",
+                                  "expectedType": "string",
+                                  "cardinality": "one",
+                                  "description": "Key of the same suffix tag."
+                                },
+                                "right": {
+                                  "kind": "ref",
+                                  "scope": "context",
+                                  "name": "recognizedSuffixKeys",
+                                  "expectedType": "string",
+                                  "cardinality": "many",
+                                  "description": "The suffix keys this recipient can process."
+                                },
+                                "returnType": "boolean",
+                                "missingBehavior": "false",
+                                "collectionSemantics": "rightCollection",
+                                "typeCoercion": "none"
+                              }
+                            ],
+                            "returnType": "boolean",
+                            "shortCircuit": true
+                          }
+                        ],
+                        "returnType": "boolean",
+                        "shortCircuit": true
+                      },
+                      "result": {
+                        "patternRef": "ixdtf-suffix-key"
+                      }
+                    }
+                  ],
+                  "description": "An experimental key needs an experiment, and a critical key must be one the recipient recognizes. Any other case is an error."
+                }
+              }
+            },
+            {
+              "mnemonic": "SXVL",
+              "name": "Value",
+              "description": "The tag value: one or more alphanumeric items joined by hyphens (suffix-values). Values are case-sensitive unless the key says otherwise. For the registered key u-ca the value is a Unicode Calendar Identifier, such as hebrew or islamic-civil, naming the calendar in which the date-time is preferably presented (Section 5).",
+              "condition": {
+                "type": "Mandatory"
+              },
+              "occurrence": {
+                "fixed": 1
+              },
+              "constraints": {
+                "conditionalValue": {
+                  "kind": "conditional",
+                  "resultType": "valueConstraint",
+                  "evaluation": "firstMatch",
+                  "onNoMatch": "error",
+                  "cases": [
+                    {
+                      "when": {
+                        "kind": "logical",
+                        "op": "or",
+                        "args": [
+                          {
+                            "kind": "comparison",
+                            "op": "eq",
+                            "left": {
+                              "kind": "ref",
+                              "scope": "sameSubfield",
+                              "recordType": 1,
+                              "fieldId": "1.010",
+                              "mnemonic": "SXCR",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "boolean",
+                              "cardinality": "one",
+                              "description": "Critical flag of the same suffix tag."
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": false,
+                              "valueType": "boolean",
+                              "cardinality": "one"
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          },
+                          {
+                            "kind": "comparison",
+                            "op": "ne",
+                            "left": {
+                              "kind": "ref",
+                              "scope": "sameSubfield",
+                              "recordType": 1,
+                              "fieldId": "1.010",
+                              "mnemonic": "SXKY",
+                              "occurrence": "current",
+                              "value": "logical",
+                              "expectedType": "string",
+                              "cardinality": "one",
+                              "description": "Key of the same suffix tag."
+                            },
+                            "right": {
+                              "kind": "literal",
+                              "value": "u-ca",
+                              "valueType": "string",
+                              "cardinality": "one"
+                            },
+                            "returnType": "boolean",
+                            "missingBehavior": "false",
+                            "collectionSemantics": "scalar",
+                            "typeCoercion": "none"
+                          },
+                          {
+                            "kind": "call",
+                            "name": "cldr.isCalendarIdentifier",
+                            "args": [
+                              {
+                                "kind": "ref",
+                                "scope": "sameSubfield",
+                                "recordType": 1,
+                                "fieldId": "1.010",
+                                "mnemonic": "SXVL",
+                                "occurrence": "current",
+                                "value": "logical",
+                                "expectedType": "string",
+                                "cardinality": "one",
+                                "description": "Value of the same suffix tag."
+                              }
+                            ],
+                            "returnType": "boolean",
+                            "returnCardinality": "one",
+                            "onMissing": "error",
+                            "deterministic": true
+                          }
+                        ],
+                        "returnType": "boolean",
+                        "shortCircuit": true
+                      },
+                      "result": {
+                        "patternRef": "ixdtf-suffix-values"
+                      }
+                    }
+                  ],
+                  "description": "A critical u-ca tag must name a Unicode Calendar Identifier. Any other case is an error."
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "representations": {
+        "ixdtf": {
+          "syntax": {
+            "wireType": "string",
+            "contentEncoding": "none",
+            "characterType": "Alphanumeric",
+            "format": "[KEY=VALUE]",
+            "lengthUnit": "characters",
+            "notes": "Each tag is written as an opening bracket, an optional exclamation mark, the key, an equals sign, the value, and a closing bracket. Tags follow the time zone, if any, with nothing between them.",
+            "description": "Zero or more bracketed tags after the time zone."
+          }
+        }
+      }
+    }
+  ],
+  "representations": {
+    "rfc3339": {
+      "syntax": {
+        "wireType": "string",
+        "contentEncoding": "none",
+        "characterType": "US-ASCII",
+        "format": "YYYY-MM-DDThh:mm:ss[.f]Z|+hh:mm|-hh:mm",
+        "length": {
+          "min": 20
+        },
+        "lengthUnit": "characters",
+        "notes": "Exact grammar: pattern rfc3339-date-time, from the ABNF in RFC 3339 Section 5.6. T and Z may also be written t and z; generators SHOULD use upper case, and a case-sensitive context such as XML MAY require it. Applications may, for readability, separate the date and time with a space instead of T, but that is not this grammar.",
+        "description": "full-date, T, and full-time, with no other characters."
+      }
+    },
+    "ixdtf": {
+      "syntax": {
+        "wireType": "string",
+        "contentEncoding": "none",
+        "characterType": "US-ASCII",
+        "format": "date-time[time-zone][suffix-tag]...",
+        "length": {
+          "min": 20
+        },
+        "lengthUnit": "characters",
+        "notes": "Exact grammar: pattern ixdtf-date-time-ext, from the ABNF in RFC 9557 Section 4.1. The date-time part is the RFC 3339 encoding unchanged.",
+        "description": "An RFC 3339 date-time followed by an optional time zone and any number of suffix tags."
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "decimal-digits": {
+    "regex": "^[0-9]+$",
+    "description": "One or more ASCII decimal digits (1*DIGIT)."
+  },
+  "rfc3339-date-time": {
+    "regex": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:[Zz]|[+-][0-9]{2}:[0-9]{2})$",
+    "description": "The date-time rule of RFC 3339 Section 5.6. ABNF strings are case-insensitive, so T and Z also match t and z. Value ranges are checked by the field constraints, not by this pattern."
+  },
+  "ixdtf-time-zone-name": {
+    "regex": "^(?!\\.\\.?(?:/|$))[A-Za-z._][A-Za-z0-9._+-]*(?:/(?!\\.\\.?(?:/|$))[A-Za-z._][A-Za-z0-9._+-]*)*$",
+    "description": "The time-zone-name rule of RFC 9557 Section 4.1, excluding the parts \".\" and \"..\"."
+  },
+  "ixdtf-suffix-key": {
+    "regex": "^[a-z_][a-z0-9_-]*$",
+    "description": "The suffix-key rule of RFC 9557 Section 4.1. Keys are lower case."
+  },
+  "ixdtf-suffix-values": {
+    "regex": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$",
+    "description": "The suffix-values rule of RFC 9557 Section 4.1."
+  },
+  "ixdtf-date-time-ext": {
+    "regex": "^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:[Zz]|[+-][0-9]{2}:[0-9]{2})(?:\\[!?(?:(?!\\.\\.?(?:/|\\]|$))[A-Za-z._][A-Za-z0-9._+-]*(?:/(?!\\.\\.?(?:/|\\]|$))[A-Za-z._][A-Za-z0-9._+-]*)*|[+-][0-9]{2}:[0-9]{2})\\])?(?:\\[!?[a-z_][a-z0-9_-]*=[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\\])*$",
+    "description": "The date-time-ext rule of RFC 9557 Section 4.1."
+  }
+}
