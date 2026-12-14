@@ -34,6 +34,10 @@ references.
 | `numericExpression` | 7 | `$defs/numericExpression` |
 | `booleanExpression` | 7 | `$defs/booleanExpression` |
 
+One line break in Fig. 7 falls after a hyphen: `referenceExpression` reads
+"value-" then "view semantics". The schema joins it as "value-view", since the
+PDF cannot show whether a space followed the hyphen.
+
 The `callExpression` rules for the paper's own functions (`presence.present`,
 `date.isPartialDate`, `media.isImage`, and the rest) are kept as printed. They
 constrain a call only when it uses one of those names.
@@ -92,8 +96,19 @@ Choices where the paper allows more than one reading:
 - An evaluator catalog entry may set `variadic`, because `presence.present`
   takes one or more arguments.
 - The validator also checks, beyond the schema, that encodings, patterns,
-  tables, and functions referenced in the document are defined, that regular
-  expressions compile, and that record type and field identifiers are unique.
+  tables, and functions referenced in the document are defined and that
+  regular expressions compile.
+- Identifiers are unique across the whole document. The paper says an
+  identifier is unique and is "typically a record type number, a combination
+  of a record type number and field number", so field identifiers are checked
+  across all record types and feature sets, not per record. A `startId` and
+  `endId` range claims every identifier between them, so a field inside a
+  range, or two overlapping ranges, is a duplicate. Ranges compare numerically
+  part by part (`8.200` to `8.900`); identifiers that are not dot-separated
+  numbers are only compared for equality.
+- A reference whose `value` is `encoded` or `wire` must name its `encodingId`.
+  Fig. 7 requires it "when the encoding is not otherwise implied", and nothing
+  else in the document implies one.
 
 ## Not implemented
 

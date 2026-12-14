@@ -29,8 +29,12 @@ def friendly_path(document, path):
     node = document
     for segment in path:
         if isinstance(segment, int):
+            siblings = [label(sibling, index) for index, sibling in enumerate(node)]
+            text = siblings[segment]
+            if siblings.count(text) > 1:
+                text = f"{text} #{segment}"
             node = node[segment]
-            parts.append(f"[{label(node, segment)}]")
+            parts.append(f"[{text}]")
         else:
             node = node[segment]
             parts.append(f".{segment}" if parts else segment)
@@ -117,20 +121,67 @@ def call_problems(call, function):
     return problems
 
 
-def duplicates(values):
-    seen, repeated = set(), []
-    for value in values:
-        if value in seen and value not in repeated:
-            repeated.append(value)
-        seen.add(value)
-    return repeated
+def duplicate_problems(document, collection, key, noun):
+    problems = []
+    seen = {}
+    for index, entry in enumerate(document.get(collection, [])):
+        path = (collection, index)
+        if entry[key] in seen:
+            problems.append((path, f"{noun} {entry[key]} is already defined at {friendly_path(document, seen[entry[key]])}"))
+        else:
+            seen[entry[key]] = path
+    return problems
 
 
-def field_ids(record):
-    for entry in record.get("fields", []):
-        members = entry.get("fields", []) if "fields" in entry else [entry]
-        for field in members:
-            yield field.get("id") or f"{field.get('startId')}-{field.get('endId')}"
+def fields_with_paths(document):
+    for record_index, record in enumerate(document["recordTypes"]):
+        for entry_index, entry in enumerate(record.get("fields", [])):
+            base = ("recordTypes", record_index, "fields", entry_index)
+            if "fields" in entry:
+                for field_index, field in enumerate(entry["fields"]):
+                    yield field, base + ("fields", field_index)
+            else:
+                yield entry, base
+
+
+def id_key(identifier):
+    if re.fullmatch(r"\d+(\.\d+)*", identifier):
+        return tuple(int(part) for part in identifier.split("."))
+    return None
+
+
+def id_label(field):
+    return field["id"] if "id" in field else f"{field['startId']}-{field['endId']}"
+
+
+def field_id_problems(document):
+    problems = []
+    exact = {}
+    spans = []
+    for field, path in fields_with_paths(document):
+        first, last = (field["id"], field["id"]) if "id" in field else (field["startId"], field["endId"])
+        start, end = id_key(first), id_key(last)
+        if start is not None and end is not None:
+            if start > end:
+                problems.append((path, f"field range {id_label(field)} ends before it starts"))
+                continue
+            spans.append((start, end, field, path))
+            continue
+        if (first, last) in exact:
+            problems.append((path, f"field {id_label(field)} is already defined at {exact[(first, last)]}"))
+        else:
+            exact[(first, last)] = friendly_path(document, path)
+
+    spans.sort(key=lambda span: (span[0], span[1]))
+    widest = None
+    for start, end, field, path in spans:
+        if widest is not None and start <= widest[1]:
+            owner = widest[2]
+            verb = "is already defined" if id_label(owner) == id_label(field) else f"overlaps field {id_label(owner)}"
+            problems.append((path, f"field {id_label(field)} {verb} at {friendly_path(document, widest[3])}"))
+        if widest is None or end > widest[1]:
+            widest = (start, end, field, path)
+    return problems
 
 
 def reference_problems(document):
@@ -140,16 +191,11 @@ def reference_problems(document):
     patterns = document.get("patterns", {})
     tables = {table["id"]: table for table in document.get("tables", [])}
 
-    for name in duplicates(function["name"] for function in document.get("evaluatorCatalog", [])):
-        problems.append(((), f"evaluatorCatalog defines {name} more than once"))
-    for identifier in duplicates(encoding["id"] for encoding in document.get("encodings", [])):
-        problems.append(((), f"encoding {identifier} is defined more than once"))
-    for identifier in duplicates(table["id"] for table in document.get("tables", [])):
-        problems.append(((), f"table {identifier} is defined more than once"))
-    for identifier in duplicates(record["id"] for record in document["recordTypes"]):
-        problems.append(((), f"record type {identifier} is defined more than once"))
-    for identifier in duplicates(i for record in document["recordTypes"] for i in field_ids(record)):
-        problems.append(((), f"field {identifier} is defined more than once"))
+    problems.extend(duplicate_problems(document, "evaluatorCatalog", "name", "function"))
+    problems.extend(duplicate_problems(document, "encodings", "id", "encoding"))
+    problems.extend(duplicate_problems(document, "tables", "id", "table"))
+    problems.extend(duplicate_problems(document, "recordTypes", "id", "record type"))
+    problems.extend(field_id_problems(document))
 
     for name, pattern in patterns.items():
         try:
@@ -174,8 +220,11 @@ def reference_problems(document):
                 problems.extend((path, f"{node['name']}: {problem}") for problem in call_problems(node, function))
         if path and path[-1] == "representations":
             problems.extend((path, f"encoding {key} is not declared in encodings") for key in node if key not in encodings)
-        if node.get("kind") == "ref" and "encodingId" in node and node["encodingId"] not in encodings:
-            problems.append((path, f"encoding {node['encodingId']} is not declared in encodings"))
+        if node.get("kind") == "ref":
+            if "encodingId" in node and node["encodingId"] not in encodings:
+                problems.append((path, f"encoding {node['encodingId']} is not declared in encodings"))
+            if node.get("value") in ("encoded", "wire") and "encodingId" not in node:
+                problems.append((path, f"a {node['value']} value reference needs encodingId"))
         if "patternRef" in node and node["patternRef"] not in patterns:
             problems.append((path, f"pattern {node['patternRef']} is not in the pattern library"))
         if isinstance(node.get("tableRef"), dict):
